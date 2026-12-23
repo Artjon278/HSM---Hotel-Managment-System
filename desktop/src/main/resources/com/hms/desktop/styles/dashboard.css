@@ -1,0 +1,305 @@
+/*
+ * HMS admin dashboard.
+ * Brand colours (-hms-btn, -hms-btn-text, -hms-accent, -hms-soft) are set on the root at
+ * runtime from theme/Palette.java. Neutrals and status colours below stay the same in every palette.
+ */
+.root {
+    -hms-btn: #f4c43a;
+    -hms-btn-text: #241b13;
+    -hms-accent: #7c2c66;
+    -hms-soft: #f4e9f1;
+
+    -hms-ink: #241b13;
+    -hms-ink-2: #4a4038;
+    -hms-muted: #6b6259;
+    -hms-bg: #efece6;
+    -hms-surface: #ffffff;
+    -hms-surface-2: #f8f7f4;
+    -hms-hover: #f6f3ee;
+    -hms-line: #ebe6de;
+    -hms-track: #f1ede6;
+    -hms-warm: #fdf6e1;
+    -hms-ok: #21763c;
+    -hms-ok-text: #1d6b36;
+    -hms-ok-bg: #e3f1e7;
+    -hms-error: #ba1e20;
+    -hms-error-bg: #fbe5e5;
+    -hms-orange: #e08a2e;
+    -hms-idle: #b5aca1;
+    -hms-pale: #e3ddd4;
+
+    -fx-font-family: "Figtree", "Segoe UI", system;
+    -fx-font-size: 14px;
+    -fx-text-fill: -hms-ink;
+}
+
+.app { -fx-background-color: -hms-bg; }
+
+.label { -fx-text-fill: -hms-ink; }
+.muted { -fx-text-fill: -hms-muted; -fx-font-size: 14px; }
+.muted-small { -fx-text-fill: -hms-muted; -fx-font-size: 12px; }
+
+.icon { -fx-fill: transparent; -fx-stroke: -hms-ink; -fx-stroke-width: 1.8; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+/* ---------- scroll ---------- */
+.page-scroll, .page-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.page-scroll { -fx-padding: 0; }
+.page-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 10; }
+.page-scroll .scroll-bar .thumb { -fx-background-color: #d6d0c6; -fx-background-radius: 5; }
+.page-scroll .scroll-bar .increment-button, .page-scroll .scroll-bar .decrement-button { -fx-padding: 0; }
+.page-scroll .scroll-bar .increment-arrow, .page-scroll .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
+
+/* ---------- cards ---------- */
+.card {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 18;
+    -fx-padding: 20;
+}
+.card-title { -fx-font-size: 17px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+
+/* ---------- sidebar ---------- */
+.sidebar {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 20;
+    -fx-padding: 22 14 14 14;
+    -fx-spacing: 4;
+}
+.brand-row { -fx-padding: 0 10 22 10; }
+.logo-tile {
+    -fx-background-color: -hms-btn;
+    -fx-text-fill: -hms-btn-text;
+    -fx-background-radius: 10;
+    -fx-font-size: 16px; -fx-font-weight: bold;
+}
+.brand { -fx-font-size: 18px; -fx-font-weight: bold; }
+.brand-sub { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-min-height: 44;
+    -fx-padding: 0 12;
+    -fx-font-size: 15px;
+    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-text-fill: -hms-ink-2;
+    -fx-cursor: hand;
+}
+.nav-item .icon { -fx-stroke: -hms-ink-2; }
+.nav-item .nav-text { -fx-text-fill: -hms-ink-2; -fx-font-size: 15px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.nav-item:hover { -fx-background-color: -hms-hover; }
+.nav-item:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.nav-item:selected .icon { -fx-stroke: -hms-accent; }
+.nav-item:selected .nav-text { -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.nav-item:focus-visible { -fx-border-color: -hms-accent; -fx-border-radius: 12; -fx-border-width: 1.5; }
+
+.badge {
+    -fx-background-color: -hms-error;
+    -fx-background-radius: 11;
+    -fx-text-fill: white;
+    -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-padding: 0 6;
+}
+
+.user-card {
+    -fx-background-color: -hms-surface-2;
+    -fx-background-radius: 14;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+}
+.user-card:hover { -fx-background-color: -hms-hover; }
+.avatar {
+    -fx-background-color: -hms-soft;
+    -fx-text-fill: -hms-accent;
+    -fx-background-radius: 19;
+    -fx-font-size: 15px; -fx-font-weight: bold;
+}
+.user-name { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.menu-header { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+
+/* ---------- header ---------- */
+.header { -fx-padding: 6 4 2 4; }
+.page-title { -fx-font-size: 28px; -fx-font-weight: bold; }
+
+.segmented {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+.segment {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-pref-height: 36;
+    -fx-padding: 0 14;
+    -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-text-fill: -hms-ink-2;
+    -fx-cursor: hand;
+}
+.segment:hover { -fx-background-color: -hms-hover; }
+.segment:selected { -fx-background-color: -hms-accent; -fx-text-fill: white; }
+
+.search {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 12;
+    -fx-pref-height: 44;
+    -fx-min-height: 44;
+    -fx-padding: 0 14;
+}
+.search .icon { -fx-stroke: -hms-muted; }
+.search-input {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: -hms-ink;
+    -fx-prompt-text-fill: -hms-muted;
+    -fx-highlight-fill: -hms-soft;
+    -fx-highlight-text-fill: -hms-ink;
+}
+
+.primary-button, .white-button, .soft-button {
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+}
+.primary-button {
+    -fx-background-color: -hms-btn;
+    -fx-text-fill: -hms-btn-text;
+    -fx-pref-height: 44;
+    -fx-padding: 0 18;
+    -fx-font-size: 15px;
+    -fx-graphic-text-gap: 8;
+}
+.primary-button .icon { -fx-stroke: -hms-btn-text; -fx-stroke-width: 2.2; }
+.primary-button:hover { -fx-background-color: derive(-hms-btn, -6%); }
+.primary-button:pressed { -fx-background-color: derive(-hms-btn, -12%); }
+
+.white-button { -fx-background-color: -hms-surface; }
+.white-button:hover { -fx-background-color: -hms-hover; }
+.icon-button { -fx-pref-width: 44; -fx-pref-height: 44; -fx-min-width: 44; -fx-min-height: 44; -fx-padding: 0; }
+.notify-dot { -fx-background-color: -hms-error; -fx-background-radius: 4; -fx-pref-width: 8; -fx-pref-height: 8; -fx-translate-x: -1; -fx-translate-y: 1; }
+
+.soft-button {
+    -fx-background-color: -hms-soft;
+    -fx-text-fill: -hms-accent;
+    -fx-background-radius: 10;
+    -fx-pref-height: 36;
+    -fx-padding: 0 12;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 6;
+}
+.soft-button .icon { -fx-stroke: -hms-accent; -fx-stroke-width: 2.2; }
+.soft-button:hover { -fx-background-color: derive(-hms-soft, -4%); }
+
+.button:focus-visible, .toggle-button:focus-visible { -fx-border-color: -hms-accent; -fx-border-radius: 12; -fx-border-width: 1.5; }
+
+/* ---------- KPI cards ---------- */
+.kpi-label { -fx-font-size: 14px; -fx-text-fill: -hms-ink-2; }
+.kpi-value { -fx-font-size: 30px; -fx-font-weight: bold; }
+.kpi-note { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
+.kpi-icon {
+    -fx-background-color: -hms-surface-2;
+    -fx-background-radius: 10;
+    -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36;
+}
+.kpi-highlight { -fx-background-color: -hms-soft; }
+.kpi-highlight .kpi-icon { -fx-background-color: white; }
+.kpi-highlight .kpi-icon .icon { -fx-stroke: -hms-accent; }
+
+.trend {
+    -fx-background-radius: 999;
+    -fx-padding: 3 8;
+    -fx-font-size: 13px;
+    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+}
+.trend-up { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
+.trend-down { -fx-background-color: -hms-error-bg; -fx-text-fill: -hms-error; }
+
+/* ---------- occupancy ---------- */
+.tone-accent { -hms-tone: -hms-accent; }
+.tone-button { -hms-tone: -hms-btn; }
+.tone-free { -hms-tone: -hms-ok; }
+.tone-idle { -hms-tone: -hms-idle; }
+.seg { -fx-background-color: -hms-tone; }
+.seg-legend {
+    -fx-border-color: transparent transparent transparent -hms-tone;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 0 0 0 10;
+}
+.seg-legend .muted { -fx-font-size: 13px; }
+.seg-count { -fx-font-size: 26px; -fx-font-weight: bold; }
+
+/* ---------- charts ---------- */
+.grid-line { -fx-stroke: -hms-line; -fx-stroke-dash-array: 4 4; }
+.base-line { -fx-stroke: -hms-line; }
+.axis-text { -fx-fill: -hms-muted; -fx-font-size: 11px; }
+.rev-line { -fx-fill: transparent; -fx-stroke: -hms-accent; -fx-stroke-width: 2.5; }
+.rev-peak-line { -fx-stroke: -hms-accent; -fx-stroke-dash-array: 3 3; }
+.rev-dot { -fx-fill: white; -fx-stroke: -hms-accent; -fx-stroke-width: 2.5; }
+.rev-callout { -fx-fill: -hms-ink; }
+.rev-callout-sub { -fx-fill: #d9d2c7; -fx-font-size: 10px; }
+.rev-callout-value { -fx-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; }
+.hit { -fx-cursor: hand; }
+
+.bar-a { -fx-fill: -hms-accent; -fx-background-color: -hms-accent; }
+.bar-b { -fx-fill: -hms-orange; -fx-background-color: -hms-orange; }
+.bar-a:hover, .bar-b:hover { -fx-opacity: 0.8; }
+
+.swatch {
+    -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10;
+    -fx-background-radius: 3;
+}
+.legend-name { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
+.legend-pct { -fx-font-size: 14px; -fx-font-weight: bold; }
+
+/* donut + legend slice colours */
+.slice { -fx-fill: transparent; }
+.slice-0 { -fx-stroke: -hms-btn; -fx-background-color: -hms-btn; }
+.slice-1 { -fx-stroke: -hms-accent; -fx-background-color: -hms-accent; }
+.slice-2 { -fx-stroke: -hms-ink; -fx-background-color: -hms-ink; }
+.slice-3 { -fx-stroke: -hms-idle; -fx-background-color: -hms-idle; }
+.slice-4 { -fx-stroke: -hms-pale; -fx-background-color: -hms-pale; }
+.slice:hover { -fx-opacity: 0.85; }
+.donut-total { -fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: -hms-ink; }
+.donut-unit { -fx-font-size: 11px; -fx-fill: -hms-muted; }
+
+/* ---------- rating ---------- */
+.score-box {
+    -fx-background-color: -hms-soft;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+}
+.score-value { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.score-of { -fx-font-size: 14px; -fx-text-fill: -hms-accent; }
+.verdict { -fx-font-size: 16px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.rating-name { -fx-text-fill: -hms-ink-2; }
+.rating-val { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.rating-track { -fx-background-color: -hms-track; -fx-background-radius: 4; -fx-pref-height: 8; -fx-max-height: 8; -fx-min-height: 8; }
+.rating-fill { -fx-background-color: -hms-btn; -fx-background-radius: 4; -fx-pref-height: 8; -fx-max-height: 8; }
+
+/* ---------- tasks ---------- */
+.task { -fx-background-radius: 12; -fx-padding: 10 12; -fx-cursor: hand; }
+.task-soft { -fx-background-color: -hms-soft; }
+.task-warm { -fx-background-color: -hms-warm; }
+.task-meta { -fx-font-size: 12px; -fx-text-fill: -hms-ink-2; }
+.task-who { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.task-text { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.task-done { -fx-opacity: 0.55; }
+.task-done .task-text { -fx-strikethrough: true; }
+
+.check-box { -fx-padding: 12 0 0 0; -fx-cursor: hand; }
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #b5aca1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+.check-box:selected .box { -fx-background-color: -hms-accent; -fx-border-color: -hms-accent; }
+.check-box:selected .mark { -fx-background-color: white; }
+.check-box:focused .box { -fx-border-color: -hms-accent; -fx-border-width: 1.5; }
+
+/* ---------- popups ---------- */
+.context-menu { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 6; -fx-effect: dropshadow(gaussian, rgba(36,27,19,0.18), 16, 0, 0, 4); }
+.context-menu .menu-item { -fx-background-radius: 8; -fx-padding: 8 12; }
+.context-menu .menu-item:focused { -fx-background-color: -hms-soft; }
+.context-menu .menu-item:focused .label { -fx-text-fill: -hms-accent; }
+.tooltip { -fx-background-color: -hms-ink; -fx-text-fill: white; -fx-font-size: 12px; -fx-background-radius: 8; -fx-padding: 6 10; }
