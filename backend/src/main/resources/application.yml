@@ -1,0 +1,33 @@
+# Production settings come from environment variables. Local ones are in application-dev.yml.
+spring:
+  application:
+    name: hms-backend
+  datasource:
+    # The app logs in as hms_app, which row level security applies to.
+    url: ${HMS_DB_URL}
+    username: hms_app
+    password: ${HMS_DB_APP_PASSWORD}
+  flyway:
+    # Migrations run as the owner of the tables.
+    user: hms_pronar
+    password: ${HMS_DB_OWNER_PASSWORD}
+  mail:
+    host: ${HMS_SMTP_HOST:}
+    port: ${HMS_SMTP_PORT:587}
+    username: ${HMS_SMTP_USER:}
+    password: ${HMS_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+hms:
+  product-name: ${HMS_PRODUCT_NAME:HMS}
+  trial-days: ${HMS_TRIAL_DAYS:14}
+  secure-cookies: true
+  mail:
+    # smtp sends real mail. log only prints it, for local work.
+    mode: smtp
+    from: ${HMS_MAIL_FROM:}

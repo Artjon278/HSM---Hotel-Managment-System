@@ -1,0 +1,6 @@
+hms:
+  trial-days: 14
+  secure-cookies: false
+  mail:
+    mode: log
+    from: test@localhost

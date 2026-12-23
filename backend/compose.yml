@@ -1,0 +1,14 @@
+# Local database: docker compose up -d
+services:
+  baza:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./baza/rolet.sql:/docker-entrypoint-initdb.d/rolet.sql:ro
+      - baza:/var/lib/postgresql/data
+
+volumes:
+  baza:
