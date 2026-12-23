@@ -33,9 +33,13 @@ public final class ChannelsCard extends VBox {
             legend.getChildren().add(row);
         }
         HBox.setHgrow(legend, Priority.ALWAYS);
-        HBox body = new HBox(18, new DonutChart(data), legend);
+        legend.setAlignment(Pos.CENTER_LEFT);
+        HBox body = new HBox(24, new DonutChart(data), legend);
         body.setAlignment(Pos.CENTER_LEFT);
+        VBox.setVgrow(body, Priority.ALWAYS);
 
-        getChildren().addAll(label(data.title(), "card-title"), body);
+        Label title = label(data.title(), "card-title");
+        title.setWrapText(true);
+        getChildren().addAll(title, body);
     }
 }

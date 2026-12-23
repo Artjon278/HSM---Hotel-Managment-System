@@ -16,45 +16,57 @@ import java.util.List;
 
 import static com.hms.desktop.ui.Ui.*;
 
-/** Today's and tomorrow's to-dos; ticking one strikes it through. */
+/** Today's and tomorrow's to-dos; ticking one strikes it through and updates the count left. */
 public final class TasksCard extends VBox {
 
-    private final VBox list = new VBox(12);
+    private final VBox list = new VBox(8);
+    private final Label left = label("", "pill");
 
     public TasksCard(List<TaskItem> tasks) {
-        super(12);
+        super(14);
         getStyleClass().add("card");
         setMinWidth(0);
 
-        Button add = new Button(null, Icons.of(Icon.PLUS, 18));
-        add.getStyleClass().addAll("primary-button", "icon-button");
+        Button add = new Button("Shto", Icons.of(Icon.PLUS, 16));
+        add.getStyleClass().add("soft-button");
         add.setAccessibleText("Shto detyrë");
         add.setOnAction(e -> promptNewTask());
-        HBox head = new HBox(label("Detyrat", "card-title"), hgrow(), add);
+        HBox head = new HBox(10, label("Detyrat", "card-title"), left, hgrow(), add);
         head.setAlignment(Pos.CENTER_LEFT);
 
         tasks.forEach(this::addTask);
         getChildren().addAll(head, list);
+        updateCount();
     }
 
     private void addTask(TaskItem t) {
-        int index = list.getChildren().size();
         CheckBox done = new CheckBox();
         done.setAccessibleText(t.text());
-        HBox meta = new HBox(label(t.when(), "task-meta"), hgrow(), label(t.who(), "task-meta", "task-who"));
         Label text = label(t.text(), "task-text");
         text.setWrapText(true);
-        VBox body = new VBox(4, meta, text);
-        body.getStyleClass().addAll("task", index % 2 == 0 ? "task-soft" : "task-warm");
+        Label when = label(t.when(), "task-meta");
+        Label who = label(t.who(), "task-who");
+        HBox meta = new HBox(8, when, who);
+        meta.setAlignment(Pos.CENTER_LEFT);
+        VBox body = new VBox(4, text, meta);
         HBox.setHgrow(body, Priority.ALWAYS);
-        body.setOnMouseClicked(e -> done.setSelected(!done.isSelected()));
-        done.selectedProperty().addListener((o, was, now) -> {
-            if (now) body.getStyleClass().add("task-done");
-            else body.getStyleClass().remove("task-done");
-        });
+
         HBox row = new HBox(12, done, body);
         row.setAlignment(Pos.TOP_LEFT);
+        row.getStyleClass().add("task");
+        done.setOnMouseClicked(e -> e.consume()); // the box toggles itself; don't toggle it twice
+        row.setOnMouseClicked(e -> done.setSelected(!done.isSelected()));
+        done.selectedProperty().addListener((o, was, now) -> {
+            if (now) row.getStyleClass().add("task-done");
+            else row.getStyleClass().remove("task-done");
+            updateCount();
+        });
         list.getChildren().add(row);
+    }
+
+    private void updateCount() {
+        long open = list.getChildren().stream().filter(n -> !n.getStyleClass().contains("task-done")).count();
+        left.setText(open == 0 ? "Të gjitha u kryen" : open + " të mbetura");
     }
 
     private void promptNewTask() {
@@ -62,7 +74,12 @@ public final class TasksCard extends VBox {
         d.setTitle("Detyrë e re");
         d.setHeaderText("Shto një detyrë");
         d.setContentText("Detyra:");
+        if (getScene() != null) d.initOwner(getScene().getWindow());
+        com.hms.desktop.ui.kit.Kit.styleDialog(d, this);
         d.showAndWait().map(String::strip).filter(s -> !s.isEmpty())
-                .ifPresent(s -> addTask(new TaskItem("Sot", "Admin", s)));
+                .ifPresent(s -> {
+                    addTask(new TaskItem("Sot", "Admin", s));
+                    updateCount();
+                });
     }
 }

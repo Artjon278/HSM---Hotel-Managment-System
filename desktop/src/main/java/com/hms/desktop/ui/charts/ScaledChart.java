@@ -6,17 +6,22 @@ import javafx.scene.layout.Region;
 import javafx.scene.transform.Scale;
 
 /**
- * Draws content in a fixed design-space box (like an SVG viewBox) and scales it to the
- * available width, keeping the aspect ratio.
+ * Draws a chart in a design-space box (like an SVG viewBox) and scales it to the available width.
+ * The scale is capped, so on wide cards the chart is not blown up: it is drawn wider instead.
+ * Subclasses draw in {@link #draw(double)}, using the given design-space width; the height
+ * is always {@code designHeight}.
  */
-public class ScaledChart extends Region {
+public abstract class ScaledChart extends Region {
+
+    private static final double MAX_SCALE = 1.1;
 
     private final double designWidth;
     private final double designHeight;
     private final Group content = new Group();
     private final Scale scale = new Scale(1, 1, 0, 0);
+    private double drawnWidth = -1;
 
-    public ScaledChart(double designWidth, double designHeight) {
+    protected ScaledChart(double designWidth, double designHeight) {
         this.designWidth = designWidth;
         this.designHeight = designHeight;
         content.getTransforms().add(scale);
@@ -28,6 +33,19 @@ public class ScaledChart extends Region {
 
     protected Group content() {
         return content;
+    }
+
+    /** Builds the chart for a design-space width of at least {@code designWidth}. */
+    protected abstract void draw(double width);
+
+    /** Draws again, e.g. after a colour change that CSS can't follow. */
+    protected void redraw() {
+        drawnWidth = -1;
+        requestLayout();
+    }
+
+    private double scaleFor(double width) {
+        return Math.min(width / designWidth, MAX_SCALE);
     }
 
     @Override
@@ -43,7 +61,7 @@ public class ScaledChart extends Region {
     @Override
     protected double computePrefHeight(double width) {
         double w = width > 0 ? width : designWidth;
-        return w * designHeight / designWidth;
+        return designHeight * scaleFor(w);
     }
 
     @Override
@@ -53,7 +71,15 @@ public class ScaledChart extends Region {
 
     @Override
     protected void layoutChildren() {
-        double k = getWidth() / designWidth;
+        double w = getWidth();
+        if (w <= 0) return;
+        double k = scaleFor(w);
+        double logical = Math.max(designWidth, w / k);
+        if (Math.abs(logical - drawnWidth) > 0.5) {
+            content.getChildren().clear();
+            draw(logical);
+            drawnWidth = logical;
+        }
         scale.setX(k);
         scale.setY(k);
     }
