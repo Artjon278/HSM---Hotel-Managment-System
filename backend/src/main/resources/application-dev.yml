@@ -1,0 +1,13 @@
+# Local work only. The passwords match baza/rolet.sql.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/klientet
+    password: hms_app
+  flyway:
+    password: hms_pronar
+
+hms:
+  secure-cookies: false
+  mail:
+    mode: log
+    from: hms@localhost
