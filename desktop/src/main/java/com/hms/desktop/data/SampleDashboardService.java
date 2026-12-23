@@ -3,6 +3,7 @@ package com.hms.desktop.data;
 import com.hms.desktop.model.Dashboard;
 import com.hms.desktop.model.Dashboard.*;
 import com.hms.desktop.model.Icon;
+import com.hms.desktop.model.Section;
 import com.hms.desktop.model.VenueType;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public final class SampleDashboardService implements DashboardService {
             case HOTEL -> hotel();
             case RESTAURANT -> restaurant();
             case CAFE_BAR -> cafeBar();
+            case SERVICE -> service();
         };
     }
 
@@ -33,14 +35,14 @@ public final class SampleDashboardService implements DashboardService {
                 "Hotel Vjosa · Vlorë",
                 "Kërko dhomë, mysafir, rezervim…",
                 "Rezervim i ri",
-                List.of(nav("Kreu", Icon.HOME), nav("Rezervimet", Icon.RESERVATIONS), nav("Dhomat", Icon.ROOMS),
-                        nav("Mesazhet", Icon.MESSAGES, 7), nav("Pastrimi", Icon.HOUSEKEEPING), nav("Stoku", Icon.STOCK),
-                        nav("Kalendari", Icon.CALENDAR), nav("Financat", Icon.CASH), nav("Vlerësimet", Icon.STAR),
-                        nav("Stafi", Icon.STAFF)),
-                List.of(new Kpi("Rezervime të reja", "296", Icon.CALENDAR, up("8,7%"), VS_LAST_WEEK),
-                        new Kpi("Check-in", "84", Icon.CHECK_IN, up("3,6%"), VS_LAST_WEEK),
-                        new Kpi("Check-out", "71", Icon.CHECK_OUT, down("1,1%"), VS_LAST_WEEK),
-                        new Kpi("Të ardhurat totale", "2,31 mln L", Icon.CASH, up("5,7%"), VS_LAST_WEEK)),
+                List.of(nav(Section.HOME), nav(Section.RESERVATIONS), nav(Section.ROOMS),
+                        nav(Section.CALENDAR), nav(Section.MESSAGES, 5), nav(Section.HOUSEKEEPING), nav(Section.SHIFTS),
+                        manage(Section.STOCK), manage(Section.FINANCE), manage(Section.REVIEWS),
+                        manage(Section.STAFF)),
+                List.of(new Kpi("Rezervime të reja", "296", Icon.CALENDAR, up("8,7%"), VS_LAST_WEEK, List.of(34, 38, 36, 41, 40, 47, 60)),
+                        new Kpi("Check-in", "84", Icon.CHECK_IN, up("3,6%"), VS_LAST_WEEK, List.of(10, 12, 11, 9, 13, 14, 15)),
+                        new Kpi("Check-out", "71", Icon.CHECK_OUT, down("1,1%"), VS_LAST_WEEK, List.of(12, 11, 10, 11, 9, 9, 9)),
+                        new Kpi("Të ardhurat", "2,31 mln L", Icon.CASH, up("5,7%"), VS_LAST_WEEK, List.of(28, 30, 29, 33, 34, 37, 40))),
                 new Occupancy("Disponueshmëria e dhomave", "62 dhoma", List.of(
                         new Segment("Të zëna", 38, Tone.ACCENT), new Segment("Të rezervuara", 9, Tone.BUTTON),
                         new Segment("Të lira", 11, Tone.FREE), new Segment("Jo gati", 4, Tone.IDLE))),
@@ -66,14 +68,14 @@ public final class SampleDashboardService implements DashboardService {
                 "Restorant Deti · Durrës",
                 "Kërko tavolinë, rezervim, pjatë…",
                 "Rezervim i ri",
-                List.of(nav("Kreu", Icon.HOME), nav("Rezervimet", Icon.RESERVATIONS, 4), nav("Tavolinat", Icon.TABLE),
-                        nav("Porositë", Icon.ORDER), nav("Kuzhina", Icon.KITCHEN), nav("Menuja", Icon.MENU),
-                        nav("Stoku", Icon.STOCK), nav("Stafi", Icon.STAFF), nav("Financat", Icon.CASH),
-                        nav("Vlerësimet", Icon.STAR)),
-                List.of(new Kpi("Rezervime të reja", "184", Icon.CALENDAR, up("6,2%"), VS_LAST_WEEK),
-                        new Kpi("Mysafirë sot", "236", Icon.CHECK_IN, up("4,1%"), VS_LAST_MONDAY),
-                        new Kpi("Llogari të mbyllura", "142", Icon.CHECK_OUT, down("2,3%"), VS_LAST_MONDAY),
-                        new Kpi("Të ardhurat totale", "486.000 L", Icon.CASH, up("5,7%"), VS_LAST_WEEK)),
+                List.of(nav(Section.HOME), nav(Section.TABLES, 4),
+                        nav(Section.ORDERS), nav(Section.KITCHEN), nav(Section.SHIFTS), manage(Section.MENU),
+                        manage(Section.STOCK), manage(Section.STAFF), manage(Section.FINANCE),
+                        manage(Section.REVIEWS)),
+                List.of(new Kpi("Rezervime të reja", "184", Icon.CALENDAR, up("6,2%"), VS_LAST_WEEK, List.of(20, 22, 21, 25, 24, 30, 42)),
+                        new Kpi("Mysafirë sot", "236", Icon.CHECK_IN, up("4,1%"), VS_LAST_MONDAY, List.of(180, 196, 170, 210, 228, 260, 236)),
+                        new Kpi("Llogari të mbyllura", "142", Icon.CHECK_OUT, down("2,3%"), VS_LAST_MONDAY, List.of(150, 148, 151, 146, 145, 143, 142)),
+                        new Kpi("Të ardhurat", "486.000 L", Icon.CASH, up("5,7%"), VS_LAST_WEEK, List.of(60, 64, 62, 68, 70, 75, 80))),
                 new Occupancy("Gjendja e tavolinave", "36 tavolina", List.of(
                         new Segment("Të zëna", 18, Tone.ACCENT), new Segment("Të rezervuara", 6, Tone.BUTTON),
                         new Segment("Të lira", 10, Tone.FREE), new Segment("Për pastrim", 2, Tone.IDLE))),
@@ -99,14 +101,14 @@ public final class SampleDashboardService implements DashboardService {
                 "Kafe Agimi · Shkodër",
                 "Kërko tavolinë, porosi, artikull…",
                 "Porosi e re",
-                List.of(nav("Kreu", Icon.HOME), nav("Tavolinat", Icon.TABLE), nav("Porositë", Icon.ORDER, 3),
-                        nav("Arka", Icon.CASH), nav("Menuja", Icon.MENU), nav("Stoku", Icon.STOCK),
-                        nav("Turnet", Icon.SHIFTS), nav("Stafi", Icon.STAFF), nav("Financat", Icon.CASH),
-                        nav("Vlerësimet", Icon.STAR)),
-                List.of(new Kpi("Porosi të reja", "412", Icon.ORDER, up("9,4%"), VS_LAST_MONDAY),
-                        new Kpi("Tavolina të hapura", "14", Icon.CHECK_IN, new Trend("+2", true), "më shumë se dje"),
-                        new Kpi("Llogari të mbyllura", "388", Icon.CHECK_OUT, up("7,8%"), VS_LAST_MONDAY),
-                        new Kpi("Të ardhurat totale", "214.000 L", Icon.CASH, down("1,9%"), VS_LAST_WEEK)),
+                List.of(nav(Section.HOME), nav(Section.TABLES), nav(Section.ORDERS, 3),
+                        nav(Section.REGISTER), nav(Section.SHIFTS), manage(Section.MENU),
+                        manage(Section.STOCK), manage(Section.STAFF), manage(Section.FINANCE),
+                        manage(Section.REVIEWS)),
+                List.of(new Kpi("Porosi të reja", "412", Icon.ORDER, up("9,4%"), VS_LAST_MONDAY, List.of(48, 52, 50, 57, 55, 62, 66)),
+                        new Kpi("Tavolina të hapura", "14", Icon.CHECK_IN, new Trend("+2", true), "më shumë se dje", List.of(8, 10, 9, 11, 12, 12, 14)),
+                        new Kpi("Llogari të mbyllura", "388", Icon.CHECK_OUT, up("7,8%"), VS_LAST_MONDAY, List.of(44, 47, 46, 50, 53, 55, 58)),
+                        new Kpi("Të ardhurat", "214.000 L", Icon.CASH, down("1,9%"), VS_LAST_WEEK, List.of(34, 33, 35, 32, 31, 31, 30))),
                 new Occupancy("Gjendja e tavolinave", "28 tavolina", List.of(
                         new Segment("Të zëna", 14, Tone.ACCENT), new Segment("Presin porosinë", 3, Tone.BUTTON),
                         new Segment("Të lira", 9, Tone.FREE), new Segment("Për pastrim", 2, Tone.IDLE))),
@@ -126,11 +128,47 @@ public final class SampleDashboardService implements DashboardService {
                         new TaskItem("Nesër, 09:00", "Banaku", "Kontrollo printerin e banakut")));
     }
 
-    private static NavItem nav(String label, Icon icon) {
-        return new NavItem(label, icon, 0);
+    /** A service business (barber, salon…): its own service page stands in for rooms or tables. */
+    private static Dashboard service() {
+        return new Dashboard(
+                VenueType.SERVICE,
+                "Berber Arti · Tiranë",
+                "Kërko klient, shitje…",
+                "Shitje e re",
+                List.of(nav(Section.HOME), nav(Section.SERVICE), nav(Section.SHIFTS),
+                        manage(Section.STOCK), manage(Section.STAFF), manage(Section.FINANCE), manage(Section.REVIEWS)),
+                List.of(new Kpi("Klientë sot", "38", Icon.USER, up("6,1%"), VS_LAST_MONDAY, List.of(28, 31, 30, 33, 34, 36, 38)),
+                        new Kpi("Me termin", "24", Icon.CALENDAR, up("4,0%"), VS_LAST_MONDAY, List.of(18, 19, 20, 21, 22, 23, 24)),
+                        new Kpi("Pa termin", "14", Icon.CHECK_IN, down("2,0%"), VS_LAST_MONDAY, List.of(16, 15, 15, 14, 15, 14, 14)),
+                        new Kpi("Të ardhurat", "46.500 L", Icon.CASH, up("5,2%"), VS_LAST_WEEK, List.of(36, 38, 40, 41, 42, 44, 46))),
+                new Occupancy("Gjendja e vendeve", "6 vende", List.of(
+                        new Segment("Të zëna", 4, Tone.ACCENT), new Segment("Të lira", 2, Tone.FREE))),
+                new Revenue(MONTHS, List.of(0.9, 1.0, 1.1, 1.05, 1.2, 1.35), 2,
+                        List.of("2 mln", "1,5 mln", "1 mln", "0,5 mln"), "1,35 mln L"),
+                new Activity("Klientët", "Me termin", "Pa termin", DAYS,
+                        List.of(18, 20, 19, 22, 26, 30, 24), List.of(10, 12, 9, 11, 14, 18, 14), 30),
+                new Channels("Si erdhën klientët", "38", "klientë", List.of(
+                        new Share("Me termin", 63), new Share("Pa termin", 37))),
+                new RatingSummary(4.8, "Shkëlqyer", "nga 212 vlerësime", List.of(
+                        new Rating("Puna", 4.9), new Rating("Sjellja", 4.8), new Rating("Pastërtia", 4.7),
+                        new Rating("Koha e pritjes", 4.5), new Rating("Çmimi", 4.6))),
+                List.of(new TaskItem("Sot, 09:00", "Recepsioni", "Konfirmo terminet e pasdites"),
+                        new TaskItem("Sot, 13:00", "Stafi", "Pastro dhe dezinfekto veglat"),
+                        new TaskItem("Nesër, 10:00", "Menaxheri", "Porosit produkte për flokët")));
     }
 
-    private static NavItem nav(String label, Icon icon, int badge) {
-        return new NavItem(label, icon, badge);
+    private static final String DAILY = "Puna e ditës";
+    private static final String MANAGE = "Menaxhimi";
+
+    private static NavItem nav(Section section) {
+        return new NavItem(DAILY, section, 0);
+    }
+
+    private static NavItem nav(Section section, int badge) {
+        return new NavItem(DAILY, section, badge);
+    }
+
+    private static NavItem manage(Section section) {
+        return new NavItem(MANAGE, section, 0);
     }
 }

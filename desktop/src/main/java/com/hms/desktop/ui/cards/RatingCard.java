@@ -37,7 +37,7 @@ public final class RatingCard extends VBox {
         HBox head = new HBox(14, scoreBox, verdict);
         head.setAlignment(Pos.CENTER_LEFT);
 
-        getChildren().addAll(label("Vlerësimi i përgjithshëm", "card-title"), head);
+        getChildren().addAll(label("Vlerësimet", "card-title"), head);
         for (Rating r : data.parts()) {
             Label name = label(r.label(), "rating-name");
             name.setMinWidth(100);

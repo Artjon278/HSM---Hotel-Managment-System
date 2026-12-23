@@ -1,150 +1,257 @@
 package com.hms.desktop.ui;
 
 import com.hms.desktop.data.DashboardService;
+import com.hms.desktop.data.Workspace;
+import com.hms.desktop.model.Business;
 import com.hms.desktop.model.Dashboard;
-import com.hms.desktop.model.VenueType;
-import com.hms.desktop.ui.cards.*;
-import com.hms.desktop.ui.charts.ActivityChart;
-import com.hms.desktop.ui.charts.RevenueChart;
+import com.hms.desktop.model.Section;
+import com.hms.desktop.ui.pages.PageSpec;
+import com.hms.desktop.ui.pages.Pages;
+import javafx.animation.PauseTransition;
+import javafx.beans.property.ReadOnlyStringProperty;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.*;
-
-import static com.hms.desktop.ui.Ui.*;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.input.ScrollEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 /**
- * The admin home ("Kreu"). Lays out like the design: sidebar, main column of KPIs and charts,
- * and a right column with rating and tasks. Below 1080 px of content width the right column drops under the main one.
+ * The app shell: sidebar on the left, and on the right the header over the open page.
+ * Clicking a section opens its page; switching business or role reloads the menu and data.
+ * With no business yet it shows the welcome screen instead.
+ * Start-up flags: {@code -Dhms.page=ROOMS} (a Section name), {@code -Dhms.scroll=0.6}
+ * (scrolls the page after it opens, for screenshots), and those in {@link Workspace}.
  */
 public final class DashboardView extends BorderPane {
 
-    private static final double WIDE = 1080;
-
     private final DashboardService service;
-    private final Sidebar sidebar = new Sidebar("Artjon", "Admin");
+    private final Workspace ws = Workspace.get();
+    private final Sidebar sidebar = new Sidebar("Artjon");
     private final HeaderBar header = new HeaderBar();
-    private final GridPane kpis = new GridPane();
-    private final GridPane rowOne = new GridPane();
-    private final GridPane rowTwo = new GridPane();
-    private final VBox aside = new VBox(16);
-    private final VBox main = new VBox(16, header, kpis, rowOne, rowTwo);
-    private final Pane body = new Pane();
-    private final HBox wideLayout = new HBox(16);
-    private final VBox narrowLayout = new VBox(16);
+    private final VBox page = new VBox(24);
+    private final ScrollPane scroll = new ScrollPane(page);
+    private final ReadOnlyStringWrapper title = new ReadOnlyStringWrapper("Kreu");
+    private Dashboard data;
+    /** True right after a page opens: keep it at the top while it settles, until the user scrolls. */
+    private boolean pinTop;
+    private boolean firstOpen = true;
+    private PageSpec spec;
+    /** "G" was pressed at this time: the next letter opens a page. */
+    private long gAt;
+    private final java.util.Map<Character, Section> goKeys = new java.util.LinkedHashMap<>();
+    private final javafx.event.EventHandler<KeyEvent> onKey = this::key;
+    private final javafx.event.EventHandler<KeyEvent> onTyped = this::typed;
 
     public DashboardView(DashboardService service) {
         this.service = service;
         getStyleClass().add("app");
 
-        for (GridPane g : new GridPane[]{kpis, rowOne, rowTwo}) {
-            g.setHgap(16);
-            g.setVgap(16);
-        }
-        split(rowOne, 34);
-        split(rowTwo, 60);
-        HBox.setHgrow(main, Priority.ALWAYS);
-        main.setMinWidth(0);
-        aside.setMinWidth(300);
-        aside.setPrefWidth(320);
-        aside.setMaxWidth(360);
-
-        ScrollPane scroll = new ScrollPane();
+        page.setPadding(new Insets(16, 20, 24, 4));
         scroll.setFitToWidth(true);
         scroll.getStyleClass().add("page-scroll");
-        StackPane content = new StackPane();
-        content.setPadding(new Insets(16, 16, 16, 0));
-        scroll.setContent(content);
-
-        scroll.viewportBoundsProperty().addListener((o, a, b) -> arrange(content, b.getWidth()));
-
+        // a new page grows while it lays out (tile grids, charts) and focus can pull the view down
+        page.heightProperty().addListener((o, a, h) -> { if (pinTop) scroll.setVvalue(0); });
+        scroll.vvalueProperty().addListener((o, a, v) -> { if (pinTop && v.doubleValue() != 0) scroll.setVvalue(0); });
+        scroll.addEventFilter(ScrollEvent.SCROLL, e -> pinTop = false);
+        scroll.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> pinTop = false);
+        scroll.addEventFilter(KeyEvent.KEY_PRESSED, e -> pinTop = false);
         BorderPane.setMargin(sidebar, new Insets(16));
+
+        String start = System.getProperty("hms.page");
+        if (start != null) {
+            try {
+                sidebar.sectionProperty().set(Section.valueOf(start.trim().toUpperCase()));
+            } catch (IllegalArgumentException ignored) {
+                // unknown name: stay on Kreu
+            }
+        }
+        sidebar.sectionProperty().addListener((o, a, s) -> open(s));
+        sidebar.setOnReopen(() -> open(Section.SERVICE));
+        String svc = System.getProperty("hms.service");   // check flag: open this service's page
+        if (svc != null) { ws.openServiceProperty().set(svc); sidebar.sectionProperty().set(Section.SERVICE); }
+        header.onGo(s -> {
+            if (sidebar.sectionProperty().get() == s) open(s); else sidebar.sectionProperty().set(s);
+        });
+        sceneProperty().addListener((o, a, b) -> {
+            if (a != null) { a.removeEventFilter(KeyEvent.KEY_PRESSED, onKey); a.removeEventFilter(KeyEvent.KEY_TYPED, onTyped); }
+            if (b != null) { b.addEventFilter(KeyEvent.KEY_PRESSED, onKey); b.addEventFilter(KeyEvent.KEY_TYPED, onTyped); }
+        });
+        ws.currentProperty().addListener((o, a, b) -> load());
+        ws.roleProperty().addListener((o, a, r) -> load());
+        ws.modulesChangedProperty().addListener((o, a, b) -> load());
+        load();
+    }
+
+    /** "Kreu", "Dhomat"…, for the window title. */
+    public ReadOnlyStringProperty titleProperty() {
+        return title.getReadOnlyProperty();
+    }
+
+    private void load() {
+        Business b = ws.currentProperty().get();
+        if (b == null) {
+            data = null;
+            setLeft(null);
+            setCenter(new WelcomeView());
+            title.set("Mirë se erdhe");
+            return;
+        }
         setLeft(sidebar);
         setCenter(scroll);
-
-        header.venueTypeProperty().addListener((o, a, t) -> load(t));
-        load(header.venueTypeProperty().get());
-        arrange(content, 1200);
+        data = service.load(b.type()).named(b.fullName());
+        sidebar.show(b, data.nav());
+        assignGoKeys();
+        open(sidebar.sectionProperty().get());
     }
 
-    private void load(VenueType type) {
-        Dashboard d = service.load(type);
-        sidebar.show(d.venueName(), d.nav());
-        header.show(d.searchHint(), d.primaryAction());
-
-        kpis.getChildren().clear();
-        for (int i = 0; i < d.kpis().size(); i++) {
-            kpis.add(new KpiCard(d.kpis().get(i), i == 0), i, 0);
+    private void open(Section s) {
+        if (data == null) return;
+        if (!ws.isOn(s)) {
+            // a link to a page whose module is off: say so, and stay where we are
+            com.hms.desktop.model.Module m = com.hms.desktop.model.Module.owning(s);
+            com.hms.desktop.ui.kit.Kit.toast(this, m.label() + " është e fikur për këtë biznes. E ndez te menyja e biznesit, \u201cModulet\u201d.");
+            Section back = spec == null ? Section.HOME : java.util.Arrays.stream(Section.values())
+                    .filter(x -> x.label().equals(spec.title())).findFirst().orElse(Section.HOME);
+            if (sidebar.sectionProperty().get() != back) sidebar.sectionProperty().set(back);
+            return;
         }
-        layoutKpis(kpis.getColumnConstraints().isEmpty() ? 4 : kpis.getColumnConstraints().size());
-
-        OccupancyCard occupancy = new OccupancyCard(d.occupancy());
-        ChartCard revenue = new ChartCard("Të ardhurat", "6 muajt e fundit", new RevenueChart(d.revenue()));
-        rowOne.getChildren().clear();
-        rowOne.addRow(0, occupancy, revenue);
-
-        HBox legend = new HBox(16, legendItem("bar-a", d.activity().seriesA()), legendItem("bar-b", d.activity().seriesB()));
-        ChartCard activity = new ChartCard(d.activity().title(), "7 ditët e fundit", legend, new ActivityChart(d.activity()));
-        ChannelsCard channels = new ChannelsCard(d.channels());
-        rowTwo.getChildren().clear();
-        rowTwo.addRow(0, activity, channels);
-
-        aside.getChildren().setAll(new RatingCard(d.rating()), new TasksCard(d.tasks()));
+        com.hms.desktop.ui.kit.Kit.pageOpened(ws.currentProperty().get().name() + "/" + s.name());
+        spec = Pages.create(s, data, sidebar.sectionProperty()::set);
+        header.show(spec);
+        page.getChildren().setAll(header, spec.view());
+        title.set(spec.title());
+        pinTop = true;
+        scroll.setVvalue(0);
+        PauseTransition settle = new PauseTransition(Duration.millis(800));
+        settle.setOnFinished(e -> {
+            pinTop = false;
+            String to = System.getProperty("hms.scroll");
+            if (firstOpen && to != null) scroll.setVvalue(Double.parseDouble(to));
+            // check flags: open the bell, or open the n-th titled section large
+            if (firstOpen && Boolean.getBoolean("hms.notes")) header.openNotes();
+            String pal = System.getProperty("hms.cmdk");
+            if (firstOpen && pal != null) openPalette(pal);
+            if (firstOpen && Boolean.getBoolean("hms.sheet")) showShortcuts();
+            if (firstOpen && Boolean.getBoolean("hms.modules")) javafx.application.Platform.runLater(() -> ModulePicker.edit(this, ws.currentProperty().get()));
+            String script = System.getProperty("hms.script");
+            if (firstOpen && script != null) CheckScript.run(script, page);
+            Integer n = Integer.getInteger("hms.expand");
+            if (firstOpen && n != null) {
+                var cards = page.lookupAll(".card").stream()
+                        .filter(c -> c.lookup(".card-title") != null && c instanceof javafx.scene.layout.Region).toList();
+                if (n < cards.size()) Focus.expand((javafx.scene.layout.Region) cards.get(n));
+            }
+            firstOpen = false;
+        });
+        settle.play();
     }
 
-    private void arrange(StackPane content, double width) {
-        boolean wide = width >= WIDE;
-        layoutKpis(width >= 900 ? 4 : 2);
-        if (wide && content.getChildren().contains(wideLayout)) return;
-        if (!wide && content.getChildren().contains(narrowLayout)) return;
-        wideLayout.getChildren().clear();
-        narrowLayout.getChildren().clear();
-        if (wide) {
-            aside.setMaxWidth(360);
-            wideLayout.getChildren().addAll(main, aside);
-            content.getChildren().setAll(wideLayout);
-        } else {
-            aside.setMaxWidth(Double.MAX_VALUE);
-            narrowLayout.getChildren().addAll(main, aside);
-            content.getChildren().setAll(narrowLayout);
+    // ---------- keyboard ----------
+
+    private java.util.Set<Section> openSections() {
+        java.util.Set<Section> set = java.util.EnumSet.noneOf(Section.class);
+        if (data != null) data.nav().forEach(n -> { if (n.section().visibleTo(ws.role()) && ws.isOn(n.section())) set.add(n.section()); });
+        return set;
+    }
+
+    /** G then a letter: the first letter of the page's name, or the next free one. */
+    private void assignGoKeys() {
+        goKeys.clear();
+        java.util.Map<Section, String> prefer = java.util.Map.of(Section.HOME, "H", Section.RESERVATIONS, "R", Section.ROOMS, "D",
+                Section.CALENDAR, "K", Section.KITCHEN, "K", Section.HOUSEKEEPING, "P", Section.REGISTER, "A", Section.ORDERS, "O");
+        for (Section s : openSections()) {
+            String want = prefer.getOrDefault(s, "") + s.label().toUpperCase(com.hms.desktop.ui.kit.Kit.SQ).replaceAll("[^A-Z]", "");
+            for (char c : want.toCharArray()) if (!goKeys.containsKey(c)) { goKeys.put(c, s); break; }
         }
     }
 
-    private void layoutKpis(int columns) {
-        kpis.getColumnConstraints().clear();
-        for (int c = 0; c < columns; c++) {
-            ColumnConstraints cc = new ColumnConstraints();
-            cc.setPercentWidth(100.0 / columns);
-            cc.setHgrow(Priority.ALWAYS);
-            kpis.getColumnConstraints().add(cc);
-        }
-        for (int i = 0; i < kpis.getChildren().size(); i++) {
-            Node n = kpis.getChildren().get(i);
-            GridPane.setConstraints(n, i % columns, i / columns);
-            GridPane.setFillHeight(n, true);
-            ((Region) n).setMaxHeight(Double.MAX_VALUE);
-        }
+    private String goKeyOf(Section s) {
+        return goKeys.entrySet().stream().filter(e -> e.getValue() == s).map(e -> "G " + e.getKey()).findFirst().orElse(null);
     }
 
-    /** Two columns, the first taking {@code firstPercent} of the width; cards stretch to equal height. */
-    private static void split(GridPane g, double firstPercent) {
-        ColumnConstraints a = new ColumnConstraints();
-        a.setPercentWidth(firstPercent);
-        ColumnConstraints b = new ColumnConstraints();
-        b.setPercentWidth(100 - firstPercent);
-        RowConstraints r = new RowConstraints();
-        r.setFillHeight(true);
-        r.setValignment(javafx.geometry.VPos.TOP);
-        g.getColumnConstraints().setAll(a, b);
-        g.getRowConstraints().setAll(r);
+    private void go(Section s) {
+        if (sidebar.sectionProperty().get() == s) open(s); else sidebar.sectionProperty().set(s);
     }
 
-    private static Node legendItem(String styleClass, String text) {
-        Region sw = new Region();
-        sw.getStyleClass().addAll("swatch", styleClass);
-        HBox h = new HBox(6, sw, label(text, "legend-name"));
-        h.setAlignment(Pos.CENTER_LEFT);
-        return h;
+    private boolean busy() {
+        return Palette.isOpen() || Focus.isOpen() || Notifications.isOpen() || data == null;
+    }
+
+    private boolean typing(KeyEvent e) {
+        return getScene() != null && getScene().getFocusOwner() instanceof javafx.scene.control.TextInputControl;
+    }
+
+    private void key(KeyEvent e) {
+        if (e.getCode() == javafx.scene.input.KeyCode.K && e.isShortcutDown()) {
+            if (Palette.isOpen()) Palette.close(); else if (data != null) openPalette("");
+            e.consume();
+            return;
+        }
+        if (busy() || typing(e) || e.isShortcutDown() || e.isAltDown() || e.isMetaDown()) return;
+        String code = e.getCode().name();
+        if (System.currentTimeMillis() - gAt < 1500 && code.length() == 1) {
+            gAt = 0;
+            Section s = goKeys.get(code.charAt(0));
+            if (s != null) go(s);
+            e.consume();
+            return;
+        }
+        if (code.equals("G")) { gAt = System.currentTimeMillis(); e.consume(); return; }
+        if (code.equals("N") && spec != null && spec.primaryAction() != null) { header.firePrimary(); e.consume(); return; }
+        Runnable own = spec == null ? null : spec.keys().get(code);
+        if (own != null) { own.run(); e.consume(); }
+    }
+
+    private void typed(KeyEvent e) {
+        if (busy() || typing(e)) return;
+        if ("/".equals(e.getCharacter())) { if (header.focusSearch()) e.consume(); }
+        else if ("?".equals(e.getCharacter())) { showShortcuts(); e.consume(); }
+    }
+
+    private void openPalette(String start) {
+        java.util.List<Palette.Item> fixed = new java.util.ArrayList<>();
+        if (spec != null && spec.primaryAction() != null)
+            fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.PLUS, spec.primaryAction(), "Veprimi kryesor i kësaj faqeje", "N", header::firePrimary));
+        boolean dark = com.hms.desktop.theme.Theme.get().isDark();
+        fixed.add(new Palette.Item("Veprime", dark ? com.hms.desktop.model.Icon.SUN : com.hms.desktop.model.Icon.MOON,
+                dark ? "Pamja e çelët" : "Pamja e errët", "Ndrysho ngjyrat e app-it", null,
+                () -> com.hms.desktop.theme.Theme.get().darkProperty().set(!dark)));
+        boolean motion = com.hms.desktop.ui.kit.Kit.motion();
+        fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.PLAY, motion ? "Pa lëvizje" : "Me lëvizje",
+                motion ? "Ndalo animacionet kur ndryshon gjendja" : "Kthe animacionet", null,
+                () -> com.hms.desktop.ui.kit.Kit.motionProperty().set(!motion)));
+        fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.BUILDING, "Shto biznes", "Një biznes tjetër në të njëjtin app", null,
+                () -> BusinessForm.ask(this).ifPresent(ws::add)));
+        if (ws.role() == com.hms.desktop.model.Role.OWNER)
+            fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.FILTER, "Modulet e biznesit", "Ndiz ose fik faqet që përdor", null,
+                    () -> ModulePicker.edit(this, ws.currentProperty().get())));
+        fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.SEARCH, "Shkurtesat e tastierës", "Lista e plotë", "?", this::showShortcuts));
+        for (Section s : openSections())
+            fixed.add(new Palette.Item("Faqet", s.icon(), s.label(), null, goKeyOf(s), () -> go(s)));
+        java.util.Set<Section> open = openSections();
+        Palette.open(fixed, q -> com.hms.desktop.ui.pages.Finder.find(data.type(), open, q).stream()
+                .map(h -> new Palette.Item(h.group(), h.icon(), h.title(), h.sub(), null, () -> {
+                    go(h.section());
+                    header.searchFor(h.query());
+                })).toList(), start);
+    }
+
+    private void showShortcuts() {
+        java.util.List<String[]> rows = new java.util.ArrayList<>(java.util.List.of(
+                new String[]{"Ctrl K", "Kërko ose bëj diçka, nga çdo faqe"},
+                new String[]{"N", "Veprimi kryesor i faqes" + (spec != null && spec.primaryAction() != null ? " (" + spec.primaryAction() + ")" : "")},
+                new String[]{"/", "Kërkimi i faqes"},
+                new String[]{"Esc", "Mbyll dritaren e hapur"}));
+        if (spec != null && spec.keys().containsKey("LEFT")) rows.add(new String[]{"← →", "Java e kaluar / tjetër"});
+        if (spec != null && spec.keys().containsKey("T")) rows.add(new String[]{"T", "Kthehu te sot"});
+        if (spec != null && spec.keys().containsKey("DIGIT1")) rows.add(new String[]{"1 … 9", "Kalo porosinë e n-të te hapi tjetër"});
+        rows.add(new String[]{"?", "Kjo listë"});
+        java.util.List<String[]> pages = new java.util.ArrayList<>();
+        for (var en : goKeys.entrySet()) pages.add(new String[]{"G " + en.getKey(), en.getValue().label()});
+        Focus.show(Palette.sheet(rows, pages));
     }
 }

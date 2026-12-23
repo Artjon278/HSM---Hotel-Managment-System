@@ -20,10 +20,20 @@ public record Dashboard(
         RatingSummary rating,
         List<TaskItem> tasks) {
 
-    /** Sidebar entry. {@code badge} 0 means no badge. */
-    public record NavItem(String label, Icon icon, int badge) {}
+    /** The same dashboard under another business's name (a business the user added). */
+    public Dashboard named(String name) {
+        return new Dashboard(type, name, searchHint, primaryAction, nav, kpis, occupancy, revenue,
+                activity, channels, rating, tasks);
+    }
 
-    public record Kpi(String label, String value, Icon icon, Trend trend, String note) {}
+    /** Sidebar entry. {@code group} is the heading it sits under; {@code badge} 0 means no badge. */
+    public record NavItem(String group, Section section, int badge) {
+        public String label() { return section.label(); }
+        public Icon icon() { return section.icon(); }
+    }
+
+    /** Headline number. {@code week} holds the last seven daily values, drawn as a small line. */
+    public record Kpi(String label, String value, Icon icon, Trend trend, String note, List<Integer> week) {}
 
     /** {@code positive} decides the colour (green or red), not the arrow text. */
     public record Trend(String text, boolean positive) {

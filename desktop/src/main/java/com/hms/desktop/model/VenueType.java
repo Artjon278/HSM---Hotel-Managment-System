@@ -4,7 +4,9 @@ package com.hms.desktop.model;
 public enum VenueType {
     HOTEL("Hotel"),
     RESTAURANT("Restorant"),
-    CAFE_BAR("Kafe & Bar");
+    CAFE_BAR("Kafe & Bar"),
+    /** A business that sells its own service (barber, salon, car wash): places and sales, no rooms or tables. */
+    SERVICE("Shërbim");
 
     private final String label;
 

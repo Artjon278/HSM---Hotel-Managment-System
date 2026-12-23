@@ -5,6 +5,7 @@ import com.hms.desktop.theme.Theme;
 import com.hms.desktop.ui.DashboardView;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -19,14 +20,17 @@ public class HmsApp extends Application {
             Font.loadFont(HmsApp.class.getResourceAsStream("fonts/Figtree-" + w + ".ttf"), 14);
         }
 
-        DashboardView root = new DashboardView(new SampleDashboardService());
+        DashboardView view = new DashboardView(new SampleDashboardService());
+        StackPane root = new StackPane(view); // the extra layer holds short messages (Kit.toast)
         Theme.get().bind(root);
+        com.hms.desktop.ui.Focus.install(root);
 
-        Scene scene = new Scene(root, 1440, 900);
+        int w = Integer.getInteger("hms.width", 1440), h = Integer.getInteger("hms.height", 900);
+        Scene scene = new Scene(root, w, h);
         scene.getStylesheets().add(Objects.requireNonNull(
                 HmsApp.class.getResource("styles/dashboard.css")).toExternalForm());
 
-        stage.setTitle("HMS · Kreu");
+        stage.titleProperty().bind(view.titleProperty().map(t -> "HMS · " + t));
         stage.setMinWidth(1100);
         stage.setMinHeight(700);
         stage.setScene(scene);
