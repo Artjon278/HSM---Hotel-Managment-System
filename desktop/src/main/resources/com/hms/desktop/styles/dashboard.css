@@ -9,35 +9,35 @@
     -hms-accent: #6a2a9e;
     -hms-soft: #f8daff;
 
-    -hms-ink: #170714;
-    -hms-ink-2: #45354a;
-    -hms-muted: #6c5f73;
-    -hms-bg: #f4e6fa;
+    -hms-ink: #18181b;
+    -hms-ink-2: #3f3f46;
+    -hms-muted: #71717a;
+    -hms-bg: #f7f7f8;
     -hms-surface: #ffffff;
-    -hms-surface-2: #fbf3fe;
-    -hms-hover: #f4e4fb;
-    -hms-line: #eedcf4;
-    -hms-track: #f1e2f7;
-    -hms-warm: #fbf3e6;
+    -hms-surface-2: #fafafa;
+    -hms-hover: #f2f2f4;
+    -hms-line: #e9e9ec;
+    -hms-track: #efeff1;
+    -hms-warm: #fafafa;
     -hms-ok: #21763c;
     -hms-ok-text: #1d6b36;
-    -hms-ok-bg: #e3f1e7;
+    -hms-ok-bg: #ecf5ef;
     -hms-error: #ba1e20;
-    -hms-error-bg: #fbe5e5;
+    -hms-error-bg: #fbeceb;
     -hms-orange: #e08a2e;
-    -hms-idle: #b3a8ba;
-    -hms-pale: #e2dbe7;
+    -hms-idle: #b4b4bb;
+    -hms-pale: #e4e4e7;
     -hms-warn: #a86a00;
-    -hms-warn-bg: #fbefd5;
+    -hms-warn-bg: #fbf3e2;
     -hms-info: #2f5fa8;
-    -hms-info-bg: #e5edf9;
+    -hms-info-bg: #edf2fa;
     -hms-on-strong: #ffffff;
-    -hms-inverse: #170714;
+    -hms-inverse: #18181b;
     -hms-on-inverse: #ffffff;
-    -hms-on-inverse-2: #d8c9e0;
-    -hms-thumb: #d5cbdc;
-    -hms-box-line: #b3a8ba;
-    -hms-shadow: rgba(23,7,20,0.18);
+    -hms-on-inverse-2: #d4d4d8;
+    -hms-thumb: #d4d4d8;
+    -hms-box-line: #b4b4bb;
+    -hms-shadow: rgba(24,24,27,0.10);
 
     -fx-font-family: "Figtree", "Segoe UI", system;
     -fx-font-size: 14px;
@@ -46,34 +46,34 @@
 
 /* Dark mode: Theme adds .dark to the root. Brand colours come from Palette (dark variants). */
 .root.dark {
-    -hms-ink: #f6eefa;
-    -hms-ink-2: #d9cbe0;
-    -hms-muted: #a593ad;
-    -hms-bg: #170714;
-    -hms-surface: #221220;
-    -hms-surface-2: #2c1a2a;
-    -hms-hover: #362333;
-    -hms-line: #3d2a3b;
-    -hms-track: #3d2a3b;
-    -hms-warm: #3a2c1f;
+    -hms-ink: #f4f4f5;
+    -hms-ink-2: #d4d4d8;
+    -hms-muted: #a1a1aa;
+    -hms-bg: #111113;
+    -hms-surface: #1a1a1d;
+    -hms-surface-2: #202024;
+    -hms-hover: #27272b;
+    -hms-line: #2e2e33;
+    -hms-track: #2e2e33;
+    -hms-warm: #202024;
     -hms-ok: #5cc07e;
     -hms-ok-text: #86d9a0;
     -hms-ok-bg: #1d3626;
     -hms-error: #f0625d;
     -hms-error-bg: #44201f;
     -hms-orange: #f0a050;
-    -hms-idle: #7f6f84;
-    -hms-pale: #4e3c4f;
+    -hms-idle: #71717a;
+    -hms-pale: #3f3f46;
     -hms-warn: #f2b84b;
     -hms-warn-bg: #3d2f14;
     -hms-info: #86aeea;
     -hms-info-bg: #1f2c42;
-    -hms-on-strong: #170714;
-    -hms-inverse: #f6eefa;
-    -hms-on-inverse: #170714;
-    -hms-on-inverse-2: #6c5f73;
-    -hms-thumb: #4e3c4f;
-    -hms-box-line: #7f6f84;
+    -hms-on-strong: #18181b;
+    -hms-inverse: #f4f4f5;
+    -hms-on-inverse: #18181b;
+    -hms-on-inverse-2: #71717a;
+    -hms-thumb: #3f3f46;
+    -hms-box-line: #71717a;
     -hms-shadow: rgba(0,0,0,0.5);
 }
 
@@ -653,7 +653,7 @@
 /* ================= v2: businesses, roles, doors, tables, charts ================= */
 
 /* status fills shared by doors, tables, bars */
-.root { -hms-free: -hms-ok; -hms-taken: -hms-error; -hms-booked: #e0a106; -hms-dirty: -hms-idle; -hms-booked-bg: #fdf1cf; }
+.root { -hms-free: -hms-ok; -hms-taken: -hms-error; -hms-booked: #d4a017; -hms-dirty: -hms-idle; -hms-booked-bg: #fdf1cf; }
 .root.dark { -hms-booked: #f2b84b; -hms-booked-bg: #3d2f14; }
 
 /* forms and dialogs */
@@ -1103,25 +1103,6 @@
 
 
 /* ================= v3: palette in use, focus view, business steps ================= */
-
-/* the sidebar is Raisin Blue in both modes; its own colours are set here so everything inside follows */
-.sidebar {
-    -fx-background-color: #170714;
-    -hms-ink: #f8daff;
-    -hms-ink-2: #e6cdee;
-    -hms-muted: #a58fae;
-    -hms-surface-2: #261322;
-    -hms-hover: #2f1a2b;
-    -hms-soft: #3a2140;
-    -hms-accent: #e3c2ff;
-    -fx-effect: dropshadow(gaussian, rgba(23,7,20,0.22), 18, 0, 0, 6);
-}
-.root.dark .sidebar { -fx-background-color: #0f040d; -fx-effect: null; -fx-border-color: #2c1a2a; -fx-border-radius: 20; }
-.sidebar .nav-item:selected { -fx-background-color: #c17cff; }
-.sidebar .nav-item:selected .icon { -fx-stroke: #170714; }
-.sidebar .nav-item:selected .nav-text { -fx-text-fill: #170714; }
-.sidebar .nav-item:selected .badge { -fx-background-color: #170714; -fx-text-fill: #f8daff; }
-.sidebar .avatar { -fx-background-color: #c17cff; -fx-text-fill: #170714; }
 
 /* the page header speaks in the brand colour: a short violet bar under the title */
 .page-title { -fx-text-fill: -hms-ink; }
@@ -1662,3 +1643,172 @@
 .welcome-scroll, .welcome-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; -fx-background-insets: 0; }
 .floor-row { -fx-padding: 4 6 4 12; }
 .preview-place { -fx-background-color: -hms-btn; -fx-background-radius: 8; -fx-text-fill: -hms-btn-text; -fx-font-weight: bold; -fx-font-size: 12px; }
+
+
+/* ================= v4: minimal ================= */
+/* Calm by default: neutral greys, thin borders, no shadows or tinted cards.
+   The brand colour marks only what is selected or what to press. */
+
+.card, .card:hover {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: -hms-line;
+    -fx-border-width: 1;
+    -fx-effect: null;
+    -fx-padding: 20 22;
+}
+.root.dark .card { -fx-border-color: -hms-line; }
+.card-title { -fx-font-size: 15px; }
+.section-title { -fx-font-size: 13px; -fx-text-fill: -hms-muted; -fx-font-family: "Figtree Medium"; }
+.page-title { -fx-font-size: 24px; }
+
+/* sidebar: white column with a hairline, selected item in light grey */
+.sidebar {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -hms-line;
+    -fx-border-radius: 12;
+    -fx-effect: null;
+}
+.logo-tile { -fx-background-color: -hms-ink; -fx-text-fill: -hms-surface; -fx-background-radius: 8; }
+.venue-card { -fx-background-color: transparent; -fx-border-color: -hms-line; -fx-border-radius: 10; -fx-background-radius: 10; }
+.nav-group { -fx-font-size: 11px; -fx-text-fill: -hms-muted; }
+.nav-item { -fx-background-radius: 8; -fx-min-height: 38; }
+.nav-item .icon { -fx-stroke: -hms-muted; }
+.nav-item .nav-text { -fx-text-fill: -hms-ink-2; }
+.nav-item:hover { -fx-background-color: -hms-hover; }
+.nav-item:selected, .sidebar .nav-item:selected { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink; }
+.nav-item:selected .icon, .sidebar .nav-item:selected .icon { -fx-stroke: -hms-accent; }
+.nav-item:selected .nav-text, .sidebar .nav-item:selected .nav-text { -fx-text-fill: -hms-ink; }
+.badge, .sidebar .nav-item:selected .badge { -fx-background-color: -hms-ink-2; -fx-text-fill: -hms-surface; -fx-font-size: 11px; }
+.avatar, .sidebar .avatar { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink-2; }
+
+/* buttons: one filled style for the main action, everything else quiet */
+.primary-button { -fx-background-radius: 8; -fx-font-size: 13px; -fx-pref-height: 40; -fx-effect: null; }
+.soft-button, .mini-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -hms-line;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -hms-ink-2;
+}
+.soft-button .icon, .mini-button .icon { -fx-stroke: -hms-ink-2; }
+.soft-button:hover, .mini-button:hover { -fx-background-color: -hms-hover; -fx-border-color: -hms-line; }
+.white-button { -fx-background-color: transparent; -fx-border-color: -hms-line; -fx-border-radius: 8; -fx-background-radius: 8; }
+.white-button:hover { -fx-background-color: -hms-hover; }
+.search { -fx-background-radius: 8; -fx-border-color: -hms-line; -fx-border-radius: 8; }
+
+/* numbers: no icon tiles, sparklines or pills */
+.kpi { -fx-padding: 18 20; }
+.kpi-label { -fx-font-size: 13px; -fx-text-fill: -hms-muted; }
+.kpi-value { -fx-font-size: 26px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.kpi-note { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
+.kpi-change { -fx-font-size: 12px; -fx-font-family: "Figtree Medium"; }
+.kpi-change.up { -fx-text-fill: -hms-ok-text; }
+.kpi-change.down { -fx-text-fill: -hms-error; }
+.trend, .trend-up, .trend-down { -fx-background-color: transparent; -fx-padding: 0; }
+
+/* labels and statuses: text with a soft wash, never loud */
+.pill, .chip { -fx-background-radius: 6; }
+.chip { -fx-background-color: transparent; -fx-border-color: -hms-line; -fx-border-radius: 6; }
+.chip:selected { -fx-background-color: -hms-ink; -fx-text-fill: -hms-surface; -fx-border-color: -hms-ink; }
+.status-accent { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink-2; }
+
+/* selections and today markers use grey, with the accent only on the edge */
+.trow-selected, .trow-selected:hover, .conv-selected, .conv-selected:hover, .bar-row-on, .bar-row-on:hover { -fx-background-color: -hms-hover; }
+.tile-selected, .tile-selected:hover { -fx-background-color: -hms-surface; -fx-border-color: -hms-accent; }
+.tab:selected, .notes-tab:selected { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink; }
+.context-menu .menu-item:focused, .combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink; }
+.context-menu .menu-item:focused .label { -fx-text-fill: -hms-ink; }
+.kind-card:hover { -fx-background-color: -hms-hover; -fx-border-color: -hms-line; }
+.kind-card:selected { -fx-background-color: -hms-surface; -fx-border-color: -hms-accent; }
+.product:hover, .quick-reply:hover, .expand-button:hover, .note-x:hover, .photo-button:hover, .more-button:hover { -fx-background-color: -hms-hover; -fx-border-color: -hms-line; -fx-text-fill: -hms-ink; }
+
+/* tasks: plain rows */
+.task-soft, .task-warm, .task { -fx-background-color: transparent; }
+
+/* the "Fillo këtu" card is a plain checklist */
+.start-card { -fx-background-color: -hms-surface; -fx-border-color: -hms-line; }
+.start-row { -fx-background-color: -hms-surface-2; -fx-border-color: -hms-line; -fx-border-radius: 10; -fx-background-radius: 10; }
+.start-row:hover { -fx-background-color: -hms-hover; }
+.start-dot-todo { -fx-background-color: -hms-surface; -fx-border-color: -hms-line; -fx-border-radius: 999; -fx-text-fill: -hms-ink-2; }
+
+/* no glows or floating shadows on the page; menus and dialogs keep a light one */
+.door-selected, .door-lamp-free, .door-lamp-occupied, .door-lamp-reserved, .note-dot, .stay-picked, .table-top, .welcome-card { -fx-effect: null; }
+.context-menu, .combo-box-popup .list-view, .tooltip { -fx-effect: dropshadow(gaussian, -hms-shadow, 12, 0, 0, 3); }
+.in-focus { -fx-effect: dropshadow(gaussian, rgba(24,24,27,0.18), 30, 0, 0, 8); }
+.focus-layer { -fx-background-color: rgba(24,24,27,0.28); }
+.focus-close { -fx-background-color: -hms-surface; -fx-border-color: -hms-line; -fx-border-radius: 999; -fx-effect: null; }
+.focus-close .icon { -fx-stroke: -hms-ink; }
+.focus-close:hover { -fx-background-color: -hms-hover; }
+.focus-close:hover .icon { -fx-stroke: -hms-ink; }
+.root.dark .focus-close { -fx-background-color: -hms-surface; }
+.root.dark .focus-close .icon { -fx-stroke: -hms-ink; }
+.table-ring { -fx-fill: transparent; -fx-stroke: -hms-accent; }
+.bar-band-pin { -fx-fill: -hms-hover; -fx-stroke: -hms-accent; }
+
+/* status colours stay (green free, amber booked, red taken) but only as small marks */
+.table-mini { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 5; }
+.state-card { -fx-background-color: -hms-surface; -fx-border-color: -hms-line; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: null; }
+.state-card .stat-value { -fx-font-size: 22px; }
+.occ-pct { -fx-font-size: 32px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink; }
+.seg-item { -fx-background-color: transparent; -fx-padding: 4 0; }
+.seg-count { -fx-font-size: 14px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.task-who, .pill { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink-2; }
+.book-time { -fx-text-fill: -hms-ink; -fx-font-size: 16px; }
+.book-card { -fx-background-color: -hms-surface-2; -fx-border-color: -hms-line; -fx-border-radius: 10; -fx-background-radius: 10; }
+.zone { -fx-background-color: transparent; -fx-border-color: -hms-line; -fx-border-radius: 12; -fx-background-radius: 12; }
+.table-top { -fx-stroke-width: 2; -fx-effect: null; }
+.table-top.tbl-reserved, .table-top.tbl-occupied { -fx-fill: -hms-surface; }
+.kind-icon-small, .kind-card:selected .kind-icon, .kind-card:hover .kind-icon, .kind-tile:hover .kind-icon, .kind-tile .kind-icon { -fx-background-color: -hms-hover; }
+.kind-icon-small .icon, .kind-card:selected .kind-icon .icon, .kind-card:hover .kind-icon .icon { -fx-stroke: -hms-ink-2; }
+.door-tag-occupied { -fx-background-color: -hms-ink; -fx-text-fill: -hms-surface; }
+.kpi:hover, .stat:hover, .stock-card:hover, .dish:hover, .state-card:hover, .book-card:hover, .pick-tile:hover { -fx-effect: null; -fx-translate-y: 0; }
+
+/* rooms: plain tiles instead of drawn doors */
+.room-tile {
+    -fx-background-color: -hms-surface;
+    -fx-border-color: -hms-line;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+    -fx-cursor: hand;
+}
+.room-tile:hover { -fx-background-color: -hms-hover; }
+.room-tile:focus-visible { -fx-border-color: -hms-accent; }
+.room-selected, .room-selected:hover { -fx-border-color: -hms-accent; -fx-border-width: 1.5; }
+.room-number { -fx-font-family: "Figtree SemiBold"; -fx-font-size: 18px; }
+.room-state { -fx-font-size: 12px; -fx-text-fill: -hms-ink-2; }
+.room-dot { -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8; -fx-background-radius: 4; }
+
+/* money: numbers in ink; colour only says which way it went */
+.money-icon, .money-in-card .money-icon, .money-out-card .money-icon, .money-profit-card .money-icon, .money-loss-card .money-icon { -fx-background-color: -hms-hover; }
+.money-icon .icon, .money-in-card .money-icon .icon, .money-out-card .money-icon .icon, .money-profit-card .money-icon .icon, .money-loss-card .money-icon .icon { -fx-stroke: -hms-ink-2; }
+.money-value, .money-in-card .money-value, .money-out-card .money-value { -fx-text-fill: -hms-ink; -fx-font-size: 26px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.money-profit-card, .money-loss-card { -fx-background-color: -hms-surface; }
+.money-profit-card .card-title, .money-loss-card .card-title { -fx-text-fill: -hms-ink; }
+.money-profit-card .money-value { -fx-text-fill: -hms-ok-text; }
+.money-loss-card .money-value { -fx-text-fill: -hms-error; }
+.money-card-in, .money-card-out { -fx-border-color: -hms-line; -fx-border-width: 1; -fx-border-radius: 12; }
+
+/* charts: the accent for what comes in, grey for what goes out */
+.bar.bar-ok, .bar.bar-profit.bar-pos, .bar.bar-profit { -fx-fill: -hms-accent; }
+.bar.bar-danger { -fx-fill: -hms-pale; }
+.bar.bar-profit.bar-neg { -fx-fill: -hms-error; }
+.bar-ok { -fx-background-color: -hms-accent; }
+.bar-danger { -fx-background-color: -hms-pale; }
+.fill-danger { -fx-background-color: -hms-idle; }
+.bar.bar-b { -fx-fill: -hms-pale; }
+.bar-b { -fx-background-color: -hms-pale; -fx-fill: -hms-pale; }
+.bar-loss { -fx-background-color: -hms-error; }
+
+/* work boards (kitchen, cleaning): same white columns, grey icons */
+.col-queue, .col-working, .col-done { -fx-border-color: -hms-line; -fx-border-width: 1; -fx-border-radius: 12; }
+.col-queue .col-icon, .col-working .col-icon, .col-done .col-icon { -fx-background-color: -hms-hover; }
+.col-queue .col-icon .icon, .col-working .col-icon .icon, .col-done .col-icon .icon { -fx-stroke: -hms-ink-2; }
+.col-count { -fx-font-size: 18px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.clean-working { -fx-border-color: -hms-line; -fx-border-width: 1; }
+
+/* revenue line: no fill under it, no callout box */
+.rev-area { -fx-opacity: 0; }
+.rev-point { -fx-opacity: 0; }

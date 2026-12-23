@@ -5,10 +5,9 @@ import javafx.scene.paint.Color;
 /**
  * The brand colours. Every brand colour in the app comes from here, in light and dark mode.
  *
- * <p>VIOLET is the chosen palette:
- * Raisin Blue {@code #170714} (text, dark background), Sugar Pill Violet {@code #F8DAFF} (soft tint),
- * Illicit Purple {@code #C17CFF} (buttons). The accent is a deeper violet so text in it stays readable
- * on white; in dark mode Illicit Purple itself is the accent.
+ * <p>VIOLET is the chosen palette, used sparingly (minimal style): a deep violet {@code #6a2a9e}
+ * for the main button and selection, with white text on it, and only a faint violet-grey tint.
+ * The brighter Illicit Purple {@code #C17CFF} is the accent in dark mode, where it reads well.
  *
  * <ul>
  *   <li>{@code button}: main buttons, logo tile, rating bars</li>
@@ -19,7 +18,7 @@ import javafx.scene.paint.Color;
  * </ul>
  */
 public enum Palette {
-    VIOLET("Vjollcë", "#c17cff", "#170714", "#6a2a9e", "#c17cff", "#f8daff");
+    VIOLET("Vjollcë", "#6a2a9e", "#ffffff", "#6a2a9e", "#c17cff", "#f3eff6");
 
     /** Card colour in dark mode; keep in step with -hms-surface in .root.dark (dashboard.css). */
     private static final Color DARK_SURFACE = Color.web("#221220");

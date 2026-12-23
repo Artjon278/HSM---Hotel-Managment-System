@@ -121,7 +121,7 @@ final class FinancePage {
             for (double v = pTop; v >= pLow - 1e-9; v -= step) pAxis.add(Math.abs(v) < 1e-9 ? "0" : mln(v));
             Bars net = new Bars(MONTHS, List.of(new Bars.Series("Fitimi", "bar-profit", profit)), pLow, pTop, pAxis, FinancePage::signed, 5);
             HBox flowLegend = flow.legend();
-            HBox netLegend = new HBox(16, HomePage.legendItem("bar-ok", "Fitim"), HomePage.legendItem("bar-danger", "Humbje"));
+            HBox netLegend = new HBox(16, HomePage.legendItem("bar-ok", "Fitim"), HomePage.legendItem("bar-loss", "Humbje"));
             charts.getChildren().setAll(new Columns(HomePage.STACK, new double[]{1, 1},
                     new ChartCard("Hyrje dhe dalje", "6 muajt e fundit, në milionë lekë", flowLegend, flow),
                     new ChartCard("Fitimi ose humbja", "Çdo muaj: të ardhurat minus shpenzimet", netLegend, net)));

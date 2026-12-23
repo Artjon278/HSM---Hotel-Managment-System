@@ -14,7 +14,7 @@ import static com.hms.desktop.ui.Ui.*;
 
 /**
  * Kreu, read from top to bottom: "Sot" (today's numbers, rooms or tables, tasks),
- * then "Si po shkon biznesi" (revenue, channels, the week, rating).
+ * then "Biznesi" (revenue and rating). Kept short on purpose.
  */
 final class HomePage extends VBox {
 
@@ -63,9 +63,9 @@ final class HomePage extends VBox {
             getChildren().addAll(today, new VBox(16, section("Java"), activity));
             return;
         }
-        VBox business = new VBox(16, section("Si po shkon biznesi"),
-                new Columns(STACK, new double[]{8, 5}, revenue, new ChannelsCard(d.channels())),
-                new Columns(STACK, new double[]{8, 5}, activity, new RatingCard(d.rating())));
+        // one row only: how money is going and what guests think; details live on their own pages
+        VBox business = new VBox(16, section("Biznesi"),
+                new Columns(STACK, new double[]{8, 5}, revenue, new RatingCard(d.rating())));
 
         getChildren().addAll(today, business);
     }

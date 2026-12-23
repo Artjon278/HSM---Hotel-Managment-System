@@ -7,15 +7,10 @@ import com.hms.desktop.ui.Icons;
 import com.hms.desktop.ui.kit.Kit;
 import com.hms.desktop.ui.kit.Kit.Tone;
 import com.hms.desktop.ui.pages.HotelData.*;
-import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 import java.time.format.DateTimeFormatter;
@@ -25,8 +20,8 @@ import java.util.function.Consumer;
 import static com.hms.desktop.ui.Ui.*;
 
 /**
- * Dhomat: every room is a door, coloured by its state (green free, red taken, yellow booked
- * for today, grey waiting for a clean), floor by floor. A door opens a little under the mouse.
+ * Dhomat: every room is a plain tile with a small state dot (green free, red taken, yellow booked
+ * for today, grey waiting for a clean), floor by floor.
  * Click one to see the guest and what to do next; that card stays in view while scrolling.
  */
 final class RoomsPage {
@@ -89,7 +84,7 @@ final class RoomsPage {
         box.getChildren().clear();
         for (RoomState st : RoomState.values()) {
             Region mini = new Region();
-            mini.getStyleClass().addAll("door-mini", "door-" + st.name().toLowerCase());
+            mini.getStyleClass().addAll("room-dot", "door-" + st.name().toLowerCase());
             VBox text = new VBox(2, label(st.label, "stat-label"), Kit.countUp(label(String.valueOf(h.count(st)), "stat-value"), "rooms:" + st.label));
             HBox g = new HBox(14, mini, text);
             g.setAlignment(Pos.CENTER_LEFT);
@@ -113,7 +108,7 @@ final class RoomsPage {
         HBox l = new HBox(14);
         for (RoomState st : RoomState.values()) {
             Region d = new Region();
-            d.getStyleClass().addAll("legend-door", "door-" + st.name().toLowerCase());
+            d.getStyleClass().addAll("room-dot", "door-" + st.name().toLowerCase());
             HBox item = new HBox(6, d, label(st.label, "muted-small"));
             item.setAlignment(Pos.CENTER_LEFT);
             l.getChildren().add(item);
@@ -122,135 +117,25 @@ final class RoomsPage {
         return l;
     }
 
-    private static final double LEAF_W = 68, LEAF_H = 100;
-
     /**
-     * A modern flat door: a slim frame, the room behind, a leaf with two grooves, a bar handle and a
-     * number plate, and a small light above that shows the state. Under the mouse it answers by state:
-     * a free room opens wide (the room is lit), a booked one opens half, a taken one stays shut and its
-     * "Mos shqetëso" tag swings, a room waiting for a clean stays shut and its tag swings too.
+     * A room as a plain tile: the number, a small dot and word for its state, and its type.
+     * The tooltip says who is in it or what it costs.
      */
     static Node door(Room r, boolean selected, Runnable onClick) {
         String st = r.state.name().toLowerCase();
-
-        Region inside = new Region();
-        inside.getStyleClass().addAll("door-inside", "door-inside-" + st);
-        Region floorLight = new Region();
-        floorLight.getStyleClass().add("door-floor-light");
-        floorLight.setMaxHeight(14);
-        StackPane.setAlignment(floorLight, Pos.BOTTOM_CENTER);
-        floorLight.setOpacity(0);
-        StackPane room = new StackPane(inside, floorLight);
-
-        // the leaf
-        Region groove1 = new Region(), groove2 = new Region();
-        groove1.getStyleClass().add("door-groove");
-        groove2.getStyleClass().add("door-groove");
-        groove1.setPrefSize(LEAF_W - 22, 34);
-        groove2.setPrefSize(LEAF_W - 22, 34);
-        groove1.setMaxSize(LEAF_W - 22, 34);
-        groove2.setMaxSize(LEAF_W - 22, 34);
-        StackPane.setAlignment(groove1, Pos.TOP_CENTER);
-        StackPane.setAlignment(groove2, Pos.BOTTOM_CENTER);
-        StackPane.setMargin(groove1, new javafx.geometry.Insets(30, 0, 0, 0));
-        StackPane.setMargin(groove2, new javafx.geometry.Insets(0, 0, 10, 0));
-        Label plate = label(r.number, "door-number");
-        StackPane.setAlignment(plate, Pos.TOP_CENTER);
-        StackPane.setMargin(plate, new javafx.geometry.Insets(8, 0, 0, 0));
-        Region handle = new Region();
-        handle.getStyleClass().add("door-handle");
-        handle.setMaxSize(4, 22);
-        handle.setPrefSize(4, 22);
-        StackPane.setAlignment(handle, Pos.CENTER_RIGHT);
-        StackPane.setMargin(handle, new javafx.geometry.Insets(6, 7, 0, 0));
-        StackPane leaf = new StackPane(groove1, groove2, plate, handle);
-        leaf.getStyleClass().addAll("door-leaf", "door-" + st);
-        leaf.setMinSize(LEAF_W, LEAF_H);
-        leaf.setPrefSize(LEAF_W, LEAF_H);
-        leaf.setMaxSize(LEAF_W, LEAF_H);
-        StackPane.setAlignment(leaf, Pos.TOP_LEFT);
-
-        // the tag on the handle, for rooms that should stay closed
-        Label tag = null;
-        if (r.state == RoomState.OCCUPIED || r.state == RoomState.DIRTY) {
-            tag = label(r.state == RoomState.OCCUPIED ? "Mos\nshqetëso" : "Për\npastrim", "door-tag", "door-tag-" + st);
-            tag.setAlignment(Pos.CENTER);
-            tag.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
-            tag.setMinSize(34, 26);
-            tag.setMaxSize(34, 26);
-            StackPane.setAlignment(tag, Pos.CENTER_RIGHT);
-            StackPane.setMargin(tag, new javafx.geometry.Insets(40, -10, 0, 0));
-        }
-
-        StackPane frame = new StackPane(room, leaf);
-        if (tag != null) frame.getChildren().add(tag);
-        frame.getStyleClass().add("door-frame");
-        if (selected) frame.getStyleClass().add("door-selected");
-        frame.setMinSize(LEAF_W + 8, LEAF_H + 8);
-        frame.setPrefSize(LEAF_W + 8, LEAF_H + 8);
-        frame.setMaxSize(LEAF_W + 8, LEAF_H + 8);
-
-        Region lamp = new Region();
-        lamp.getStyleClass().addAll("door-lamp", "door-lamp-" + st);
-        lamp.setMinSize(18, 4);
-        lamp.setMaxSize(18, 4);
-
-        Label state = label(r.state.label, "door-state", "door-state-" + st);
-        Label kind = label(r.kind, "muted-small");
-        VBox box = new VBox(5, lamp, frame, state, kind);
-        box.setAlignment(Pos.TOP_CENTER);
-        box.getStyleClass().add("door");
+        Region dot = new Region();
+        dot.getStyleClass().addAll("room-dot", "door-" + st);
+        Label number = label(r.number, "room-number");
+        HBox state = new HBox(6, dot, label(r.state.label, "room-state"));
+        state.setAlignment(Pos.CENTER_LEFT);
+        VBox box = new VBox(6, number, state, label(r.kind, "muted-small"));
+        box.getStyleClass().add("room-tile");
+        if (selected) box.getStyleClass().add("room-selected");
         box.setFocusTraversable(true);
         box.setAccessibleRole(javafx.scene.AccessibleRole.BUTTON);
         box.setAccessibleText("Dhoma " + r.number + ", " + r.state.label);
-        box.setPrefWidth(96);
-
-        // the swing: a perspective so the leaf comes towards you as it opens
-        javafx.beans.property.DoubleProperty open = new javafx.beans.property.SimpleDoubleProperty(0);
-        javafx.scene.effect.ColorAdjust shade = new javafx.scene.effect.ColorAdjust();
-        javafx.scene.effect.PerspectiveTransform pt = new javafx.scene.effect.PerspectiveTransform();
-        pt.setInput(shade);
-        Runnable apply = () -> {
-            double p = open.get();
-            if (p <= 0.001) { leaf.setEffect(null); floorLight.setOpacity(0); return; }
-            double right = LEAF_W * (1 - 0.86 * p);
-            double lift = 9 * p;
-            pt.setUlx(0); pt.setUly(0);
-            pt.setLlx(0); pt.setLly(LEAF_H);
-            pt.setUrx(right); pt.setUry(-lift);
-            pt.setLrx(right); pt.setLry(LEAF_H + lift);
-            shade.setBrightness(-0.28 * p);
-            leaf.setEffect(pt);
-            floorLight.setOpacity(p);
-        };
-        open.addListener((o, x, y) -> apply.run());
-
-        double target = switch (r.state) { case FREE -> 1.0; case RESERVED -> 0.5; default -> 0; };
-        Timeline[] anim = {null};
-        Label swingTag = tag;
-        javafx.scene.transform.Rotate tagTurn = new javafx.scene.transform.Rotate(0, 17, 0);
-        if (swingTag != null) swingTag.getTransforms().add(tagTurn);
-        box.setOnMouseEntered(e -> {
-            if (anim[0] != null) anim[0].stop();
-            if (target > 0) {
-                anim[0] = new Timeline(new KeyFrame(Duration.millis(380), new KeyValue(open, target, Interpolator.SPLINE(0.2, 0.8, 0.2, 1))));
-            } else {
-                // stays shut: the tag swings and the door gives a small locked shake
-                anim[0] = new Timeline(
-                        new KeyFrame(Duration.ZERO, new KeyValue(tagTurn.angleProperty(), 0), new KeyValue(frame.translateXProperty(), 0)),
-                        new KeyFrame(Duration.millis(90), new KeyValue(tagTurn.angleProperty(), 14), new KeyValue(frame.translateXProperty(), 1.5)),
-                        new KeyFrame(Duration.millis(200), new KeyValue(tagTurn.angleProperty(), -10), new KeyValue(frame.translateXProperty(), -1.5)),
-                        new KeyFrame(Duration.millis(320), new KeyValue(tagTurn.angleProperty(), 6), new KeyValue(frame.translateXProperty(), 0.8)),
-                        new KeyFrame(Duration.millis(460), new KeyValue(tagTurn.angleProperty(), 0, Interpolator.EASE_OUT), new KeyValue(frame.translateXProperty(), 0)));
-            }
-            anim[0].play();
-        });
-        box.setOnMouseExited(e -> {
-            if (target <= 0) return;
-            if (anim[0] != null) anim[0].stop();
-            anim[0] = new Timeline(new KeyFrame(Duration.millis(260), new KeyValue(open, 0, Interpolator.EASE_IN)));
-            anim[0].play();
-        });
+        box.setPrefWidth(112);
+        box.setMinWidth(112);
         box.setOnMouseClicked(e -> { box.requestFocus(); onClick.run(); });
         box.setOnKeyPressed(e -> {
             switch (e.getCode()) {
@@ -258,7 +143,6 @@ final class RoomsPage {
                 default -> { }
             }
         });
-        if (Boolean.getBoolean("hms.doors")) open.set(target); // check flag: show every door as under the mouse
         String tip = HotelData.get().current(r).map(s -> s.guest + " · " + DAY.format(s.from) + " – " + DAY.format(s.to))
                 .orElse(r.state == RoomState.FREE ? "E lirë · " + Kit.lek(r.price) + " nata" : r.state.label);
         Tooltip t = new Tooltip(tip);

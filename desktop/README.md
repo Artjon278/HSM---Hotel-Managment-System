@@ -72,9 +72,9 @@ Design only: every page runs on sample data in memory; buttons change the screen
 
 | Section | Venues | What it shows |
 | --- | --- | --- |
-| Kreu | all | today's KPIs with 7-day lines, rooms/tables now, tasks; revenue line, channels donut, week bars, rating |
+| Kreu | all | today's four numbers, rooms/tables now, tasks; revenue line and rating |
 | Rezervimet | hotel | today: arriving / in the house / leaving with check-in and check-out; arrivals vs departures and occupancy charts; table + sticky detail |
-| Dhomat | hotel | rooms drawn as doors (green free, red taken, yellow booked, grey not ready), floor filter, sticky detail with actions |
+| Dhomat | hotel | rooms as plain tiles with a state dot (green free, red taken, yellow booked, grey not ready), floor filter, sticky detail with actions |
 | Kalendari | hotel | 14-day plan; grey = left, yellow = staying now, green = coming; drag to move or stretch |
 | Pastrimi | hotel | queue ordered by who arrives first → being cleaned (who, since when) → done |
 | Mesazhet | hotel | conversations with tabs, chat with quick replies, guest panel |
@@ -91,10 +91,11 @@ Design only: every page runs on sample data in memory; buttons change the screen
 
 ## Colours
 
-The brand palette is final: **Raisin Blue `#170714`** (text, dark background), **Sugar Pill Violet
-`#F8DAFF`** (soft tint) and **Illicit Purple `#C17CFF`** (buttons). They live in
-[`theme/Palette.java`](src/main/java/com/hms/desktop/theme/Palette.java); the accent is a deeper violet
-(`#6A2A9E`) so text in it stays readable on white, and in dark mode Illicit Purple is the accent.
+The style is minimal: neutral greys, white cards with a thin border, no shadows or tinted cards.
+Violet is used sparingly, only for the main button, the selected item and charts: a deep violet
+(`#6A2A9E`) with white text in light mode, and **Illicit Purple `#C17CFF`** as the accent in dark mode.
+They live in [`theme/Palette.java`](src/main/java/com/hms/desktop/theme/Palette.java). Status colours
+(green free, amber booked, red taken) appear only as small dots and short labels.
 
 Neutrals, status colours and the dark-mode values are in
 [`styles/dashboard.css`](src/main/resources/com/hms/desktop/styles/dashboard.css) (`.root` and
@@ -114,7 +115,7 @@ com.hms.desktop
     ├── DashboardView        shell: welcome screen, or sidebar + header + the open page
     ├── WelcomeView, BusinessForm, Sidebar, HeaderBar, Columns, Sticky, Icons, Ui
     ├── cards/               Kreu cards
-    ├── charts/              Bars (generic interactive bars), RevenueChart, DonutChart, sparklines
+    ├── charts/              Bars (generic interactive bars), RevenueChart, DonutChart
     ├── kit/                 Kit (pills, chips, stats, dialogs, toast), Picture, DataTable, Board
     └── pages/               Pages (section → page); one class per page, HotelData shared by hotel pages
 ```

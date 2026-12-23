@@ -75,6 +75,7 @@ public final class RevenueChart extends ScaledChart {
         }
         area.getElements().addAll(new LineTo(xs[n - 1], BASE), new LineTo(xs[0], BASE), new ClosePath());
         area.setStroke(null);
+        area.getStyleClass().add("rev-area");
         paintArea();
         g.addAll(area, line);
 
