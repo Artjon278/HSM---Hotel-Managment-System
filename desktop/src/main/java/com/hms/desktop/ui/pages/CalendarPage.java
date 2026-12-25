@@ -135,7 +135,29 @@ final class CalendarPage {
         Label hint = label("Kliko ose tërhiq mbi ditët e lira të një dhome për rezervim të ri. Tërhiq një rezervim për ta lëvizur, skajin për ta zgjatur.", "muted-small");
         hint.setWrapText(true);
         VBox calendar = card(16, bar, floorRow, hint, grid);
-        VBox view = new VBox(24, summaryBox, new Columns(1100, new double[]{9, 3.4}, calendar, detail));
+        // the calendar takes the whole width; the booking panel opens on the right only when one is picked
+        Button hide = Kit.button("Mbyll panelin", Icon.CLOSE, "link-button");
+        HBox hideRow = new HBox(hgrow(), hide);
+        hideRow.setAlignment(Pos.CENTER_RIGHT);
+        VBox side = new VBox(8, hideRow, detail);
+        side.setMinWidth(0);
+        StackPane area = new StackPane();
+        Runnable place = () -> {
+            boolean open = !(detail.getChildren().size() == 1 && detail.getChildren().get(0) instanceof Label l && l.getStyleClass().contains("muted"));
+            Node want = open ? new Columns(1100, new double[]{9, 3.4}, calendar, side) : calendar;
+            if (area.getChildren().isEmpty() || (open != (area.getChildren().get(0) != calendar))) area.getChildren().setAll(want);
+        };
+        detail.getChildren().addListener((javafx.collections.ListChangeListener<Node>) c -> place.run());
+        hide.setOnAction(e -> {
+            Label empty = label("Kliko një rezervim në kalendar për ta parë.", "muted");
+            empty.setWrapText(true);
+            detail.show(empty);
+        });
+        place.run();
+        if (Boolean.getBoolean("hms.calshow"))   // check runs only: open the panel with a booking
+            javafx.application.Platform.runLater(() -> h.stays.stream().filter(x -> x.state == StayState.CONFIRMED).findFirst()
+                    .ifPresent(x -> ReservationsPage.show(detail, x, go, render[0])));
+        VBox view = new VBox(24, summaryBox, area);
         return PageSpec.of("Kalendari", view)
                 .search("Kërko mysafir ose dhomë…", q -> { query[0] = q; render[0].run(); })
                 .action("Rezervim i ri", () -> book(grid, h, null, TODAY, TODAY.plusDays(1), made -> {

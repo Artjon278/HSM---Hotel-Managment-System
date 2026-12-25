@@ -221,6 +221,9 @@ public final class Sidebar extends VBox {
                 MenuItem mods = new MenuItem("Modulet e " + cur.name(), Icons.of(Icon.FILTER, 16));
                 mods.setOnAction(e -> ModulePicker.edit(card, cur));
                 menu.getItems().add(mods);
+                MenuItem conf = new MenuItem("Konfigurimi (stoku, kontakti, kostot)", Icons.of(Icon.EDIT, 16));
+                conf.setOnAction(e -> SetupPanel.edit(card, cur));
+                menu.getItems().add(conf);
                 MenuItem remove = new MenuItem("Hiq " + cur.name(), Icons.of(Icon.TRASH, 16));
                 remove.setOnAction(e -> confirmRemove(card, cur));
                 menu.getItems().add(remove);
@@ -239,15 +242,10 @@ public final class Sidebar extends VBox {
     }
 
     private void confirmRemove(Node owner, Business b) {
-        Alert a = new Alert(Alert.AlertType.NONE);
-        a.setTitle("Hiq biznesin");
-        a.setHeaderText("Ta heq " + b.name() + "?");
-        a.setContentText("Biznesi hiqet nga lista. Mund ta shtosh përsëri kur të duash.");
-        ButtonType yes = new ButtonType("Hiqe", ButtonBar.ButtonData.OK_DONE);
-        a.getButtonTypes().setAll(new ButtonType("Anulo", ButtonBar.ButtonData.CANCEL_CLOSE), yes);
-        if (owner.getScene() != null) a.initOwner(owner.getScene().getWindow());
-        Kit.styleDialog(a, owner);
-        a.showAndWait().filter(r -> r == yes).ifPresent(r -> ws.remove(b));
+        Label text = label("Biznesi hiqet nga lista. Mund ta shtosh përsëri kur të duash.", "muted");
+        text.setWrapText(true);
+        text.setPrefWidth(380);
+        if (Kit.ask(owner, "Hiq biznesin", "Ta heq " + b.name() + "?", text, "Hiqe")) ws.remove(b);
     }
 
     /** The signed-in person. Clicking it switches between the owner's and the staff's view. */

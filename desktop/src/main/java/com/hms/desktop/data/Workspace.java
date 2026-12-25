@@ -217,6 +217,16 @@ public final class Workspace {
         if (s == null || s.isEmpty()) setups.remove(b); else setups.put(b, s.copy());
     }
 
+    /** "Konfigurimi" from the business menu: keep the new setup and reload the pages that use it. */
+    public void saveSetup(Business b, com.hms.desktop.model.Setup s) {
+        if (s == null || s.isEmpty()) setups.put(b, new com.hms.desktop.model.Setup()); else setups.put(b, s.copy());
+        if (!flagged) {
+            if (s == null || s.isEmpty()) prefs.remove("setup:" + b.name());
+            else prefs.put("setup:" + b.name(), s.encode());
+        }
+        modulesChanged.set(modulesChanged.get() + 1);
+    }
+
     /** Check runs only ({@code -Dhms.setupdemo=true}): what a user might type, to see the pages with it. */
     private static com.hms.desktop.model.Setup demoSetup(Business b) {
         com.hms.desktop.model.Setup s = new com.hms.desktop.model.Setup();

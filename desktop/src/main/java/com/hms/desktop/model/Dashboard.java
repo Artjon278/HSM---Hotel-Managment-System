@@ -68,5 +68,7 @@ public record Dashboard(
 
     public record Rating(String label, double value) {}
 
-    public record TaskItem(String when, String who, String text) {}
+    public record TaskItem(String when, String who, String text, String note) {
+        public TaskItem(String when, String who, String text) { this(when, who, text, ""); }
+    }
 }

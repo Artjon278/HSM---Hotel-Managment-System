@@ -2258,3 +2258,111 @@
 .toast-text { -fx-font-size: 14.5px; }
 .tooltip { -fx-font-size: 13px; -fx-padding: 8 12; -fx-background-radius: 10; }
 .label { -fx-text-overrun: ellipsis; }
+
+/* ================= v11: quiet buttons always readable (dark mode too) ======== */
+.white-button { -fx-text-fill: -hms-ink-2; }
+.white-button .icon { -fx-stroke: -hms-ink-2; }
+.white-button:hover { -fx-text-fill: -hms-ink; }
+/* dark mode: combo arrow, sideways scroll bars and the "Mbaruar" swatch */
+.root.dark .combo-box .arrow-button { -fx-background-color: transparent; }
+.root.dark .combo-box .arrow-button:hover { -fx-background-color: -hms-hover; -fx-background-radius: 0 10 10 0; }
+.root.dark .scroll-bar { -fx-background-color: transparent; }
+.root.dark .scroll-bar .track, .root.dark .scroll-bar .track-background { -fx-background-color: transparent; -fx-border-color: transparent; }
+.root.dark .scroll-bar .thumb { -fx-background-color: -hms-thumb; -fx-background-radius: 5; }
+.root.dark .scroll-bar .increment-button, .root.dark .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+.root.dark .scroll-bar .increment-arrow, .root.dark .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
+.root.dark .stay-swatch.stay-left { -fx-background-color: -hms-surface-2; -fx-border-color: #8a7f92; }
+
+/* ================= v12: every dialog is a card of the app ================== */
+.dialog-pane.app-dialog {
+    -fx-background-color: -hms-surface;
+    -fx-background-radius: 24;
+    -fx-background-insets: 28;
+    -fx-border-color: -hms-line;
+    -fx-border-radius: 24;
+    -fx-border-insets: 28;
+    -fx-padding: 36 36 32 36;
+    -fx-effect: dropshadow(gaussian, rgba(23, 7, 20, 0.32), 44, 0.05, 0, 14);
+}
+.root.dark .dialog-pane.app-dialog, .dialog-pane.app-dialog.dark { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 44, 0.05, 0, 14); }
+.dialog-pane.app-dialog > .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 10 14 6 14;
+    -fx-border-color: transparent;
+    -fx-cursor: move;
+}
+.dialog-pane.app-dialog > .header-panel .label { -fx-font-size: 22px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
+.dialog-pane.app-dialog > .content { -fx-padding: 12 14 6 14; }
+.dialog-pane.app-dialog > .button-bar > .container { -fx-padding: 14 14 6 14; }
+.dialog-pane.app-dialog .button-bar .button {
+    -fx-pref-height: 44; -fx-min-height: 44; -fx-padding: 0 22;
+    -fx-background-radius: 12; -fx-border-radius: 12;
+    -fx-font-size: 14.5px; -fx-font-family: "Aileron SemiBold";
+    -fx-background-color: transparent; -fx-border-color: -hms-line; -fx-text-fill: -hms-ink-2;
+    -fx-cursor: hand;
+}
+.dialog-pane.app-dialog .button-bar .button:hover { -fx-background-color: -hms-hover; }
+.dialog-pane.app-dialog .button-bar .button:default {
+    -fx-background-color: -hms-btn; -fx-text-fill: -hms-btn-text; -fx-border-color: transparent;
+    -fx-font-family: "Aileron Bold";
+    -fx-effect: dropshadow(gaussian, rgba(106, 42, 158, 0.28), 14, 0, 0, 4);
+}
+.dialog-pane.app-dialog .button-bar .button:default:disabled { -fx-opacity: 0.45; }
+.dialog-pane .text-area.form-input { -fx-background-color: transparent; -fx-padding: 0; }
+.dialog-pane .text-area .content { -fx-background-color: -hms-surface-2; -fx-background-radius: 12; -fx-padding: 10 12; }
+.dialog-pane .text-area { -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: -hms-line; -fx-text-fill: -hms-ink; -fx-prompt-text-fill: -hms-muted; -fx-font-size: 14px; }
+.dialog-pane .text-area:focused { -fx-border-color: -hms-accent; }
+.dialog-pane .text-area .scroll-pane, .dialog-pane .text-area .viewport { -fx-background-color: transparent; }
+.task-note { -fx-font-size: 13.5px; -fx-text-fill: -hms-ink-2; -fx-line-spacing: 2; }
+
+/* ================= v13: dialogs in the brand colours ======================
+   Raisin Blue #170714 · Sugar Pill Violet #F8DAFF · Illicit Purple #C17CFF */
+.dialog-pane.app-dialog {
+    -fx-background-color: linear-gradient(to bottom, #fdf6ff 0%, #f8daff 100%);
+    -fx-border-color: rgba(193, 124, 255, 0.55);
+}
+.dialog-pane.app-dialog > .header-panel .label { -fx-text-fill: #170714; }
+.dialog-pane.app-dialog .label, .dialog-pane.app-dialog .form-label { -fx-text-fill: #170714; }
+.dialog-pane.app-dialog .muted, .dialog-pane.app-dialog .muted-small { -fx-text-fill: #5b3f63; }
+.dialog-pane.app-dialog .form-input, .dialog-pane.app-dialog .text-field, .dialog-pane.app-dialog .combo-box,
+.dialog-pane.app-dialog .date-picker, .dialog-pane.app-dialog .spinner {
+    -fx-background-color: #ffffff; -fx-border-color: rgba(193, 124, 255, 0.45); -fx-text-fill: #170714; -fx-prompt-text-fill: #8a7494;
+}
+.dialog-pane.app-dialog .date-picker .text-field, .dialog-pane.app-dialog .combo-box .text-field, .dialog-pane.app-dialog .spinner .text-field {
+    -fx-background-color: transparent; -fx-border-color: transparent;
+}
+.dialog-pane.app-dialog .form-input:focused, .dialog-pane.app-dialog .text-field:focused, .dialog-pane.app-dialog .combo-box:focused,
+.dialog-pane.app-dialog .date-picker:focused { -fx-border-color: #c17cff; }
+.dialog-pane.app-dialog .text-area { -fx-border-color: rgba(193, 124, 255, 0.45); -fx-text-fill: #170714; -fx-prompt-text-fill: #8a7494; }
+.dialog-pane.app-dialog .text-area .content { -fx-background-color: #ffffff; }
+.dialog-pane.app-dialog .text-area:focused { -fx-border-color: #c17cff; }
+.dialog-pane.app-dialog .button-bar .button { -fx-border-color: rgba(23, 7, 20, 0.18); -fx-text-fill: #170714; }
+.dialog-pane.app-dialog .button-bar .button:hover { -fx-background-color: rgba(193, 124, 255, 0.18); }
+.dialog-pane.app-dialog .button-bar .button:default {
+    -fx-background-color: #c17cff; -fx-text-fill: #170714; -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(193, 124, 255, 0.45), 16, 0, 0, 4);
+}
+.dialog-pane.app-dialog .button-bar .button:default:hover { -fx-background-color: #b067f5; }
+
+/* dark: Raisin Blue card, Sugar Pill text, Illicit Purple action */
+.dialog-pane.app-dialog.dark {
+    -fx-background-color: linear-gradient(to bottom, #221020 0%, #170714 100%);
+    -fx-border-color: rgba(193, 124, 255, 0.35);
+}
+.dialog-pane.app-dialog.dark > .header-panel .label, .dialog-pane.app-dialog.dark .label,
+.dialog-pane.app-dialog.dark .form-label { -fx-text-fill: #f8daff; }
+.dialog-pane.app-dialog.dark .muted, .dialog-pane.app-dialog.dark .muted-small { -fx-text-fill: #c9aed3; }
+.dialog-pane.app-dialog.dark .form-input, .dialog-pane.app-dialog.dark .text-field, .dialog-pane.app-dialog.dark .combo-box,
+.dialog-pane.app-dialog.dark .date-picker, .dialog-pane.app-dialog.dark .spinner {
+    -fx-background-color: #2a1428; -fx-border-color: rgba(193, 124, 255, 0.30); -fx-text-fill: #f8daff; -fx-prompt-text-fill: #9c86a6;
+}
+.dialog-pane.app-dialog.dark .date-picker .text-field, .dialog-pane.app-dialog.dark .combo-box .text-field,
+.dialog-pane.app-dialog.dark .spinner .text-field { -fx-background-color: transparent; -fx-border-color: transparent; }
+.dialog-pane.app-dialog.dark .text-area { -fx-border-color: rgba(193, 124, 255, 0.30); -fx-text-fill: #f8daff; -fx-prompt-text-fill: #9c86a6; }
+.dialog-pane.app-dialog.dark .text-area .content { -fx-background-color: #2a1428; }
+.dialog-pane.app-dialog.dark .combo-box .list-cell { -fx-text-fill: #f8daff; }
+.dialog-pane.app-dialog.dark .button-bar .button { -fx-border-color: rgba(248, 218, 255, 0.25); -fx-text-fill: #f8daff; }
+.dialog-pane.app-dialog.dark .button-bar .button:default { -fx-text-fill: #170714; -fx-border-color: transparent; }
+.dialog-pane.app-dialog .combo-box .arrow-button, .dialog-pane.app-dialog .date-picker .arrow-button { -fx-background-color: transparent; }
+.dialog-pane.app-dialog .combo-box .arrow-button > .arrow, .dialog-pane.app-dialog .date-picker .arrow-button > .arrow { -fx-background-color: #170714; }
+.dialog-pane.app-dialog.dark .combo-box .arrow-button > .arrow, .dialog-pane.app-dialog.dark .date-picker .arrow-button > .arrow { -fx-background-color: #f8daff; }

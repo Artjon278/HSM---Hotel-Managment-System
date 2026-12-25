@@ -136,6 +136,7 @@ public final class DashboardView extends BorderPane {
             String pal = System.getProperty("hms.cmdk");
             if (firstOpen && pal != null) openPalette(pal);
             if (firstOpen && Boolean.getBoolean("hms.sheet")) showShortcuts();
+            if (firstOpen && Boolean.getBoolean("hms.setupedit")) javafx.application.Platform.runLater(() -> SetupPanel.edit(this, ws.currentProperty().get()));
             if (firstOpen && Boolean.getBoolean("hms.modules")) javafx.application.Platform.runLater(() -> ModulePicker.edit(this, ws.currentProperty().get()));
             String script = System.getProperty("hms.script");
             if (firstOpen && script != null) CheckScript.run(script, page);
@@ -226,9 +227,12 @@ public final class DashboardView extends BorderPane {
                 () -> com.hms.desktop.ui.kit.Kit.motionProperty().set(!motion)));
         fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.BUILDING, "Shto biznes", "Një biznes tjetër në të njëjtin app", null,
                 () -> BusinessForm.ask(this).ifPresent(ws::add)));
-        if (ws.role() == com.hms.desktop.model.Role.OWNER)
+        if (ws.role() == com.hms.desktop.model.Role.OWNER) {
             fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.FILTER, "Modulet e biznesit", "Ndiz ose fik faqet që përdor", null,
                     () -> ModulePicker.edit(this, ws.currentProperty().get())));
+            fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.EDIT, "Konfigurimi", "Stoku, kontakti me klientët dhe kostot", null,
+                    () -> SetupPanel.edit(this, ws.currentProperty().get())));
+        }
         fixed.add(new Palette.Item("Veprime", com.hms.desktop.model.Icon.SEARCH, "Shkurtesat e tastierës", "Lista e plotë", "?", this::showShortcuts));
         for (Section s : openSections())
             fixed.add(new Palette.Item("Faqet", s.icon(), s.label(), null, goKeyOf(s), () -> go(s)));

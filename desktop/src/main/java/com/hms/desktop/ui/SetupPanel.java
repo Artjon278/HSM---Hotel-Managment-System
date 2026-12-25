@@ -58,6 +58,20 @@ final class SetupPanel extends VBox {
         show(0);
     }
 
+    /** "Konfigurimi" from the business menu: change the stock, contact and costs after adding the business. */
+    static void edit(Node owner, Business b) {
+        com.hms.desktop.data.Workspace ws = com.hms.desktop.data.Workspace.get();
+        Setup now = ws.setup(b);
+        Setup work = now == null ? new Setup() : now.copy();
+        SetupPanel p = new SetupPanel(b, b.type(), ws.modules(b), work);
+        p.setPrefWidth(620);
+        p.setPadding(new javafx.geometry.Insets(6, 10, 4, 10));
+        if (!Kit.ask(owner, "Konfigurimi", "Stoku, kontakti dhe kostot e " + b.name(), p, "Ruaj")) return;
+        work.replies.removeIf(String::isBlank);
+        ws.saveSetup(b, work);
+        Kit.toast(owner, "Konfigurimi u ruajt");
+    }
+
     int count() { return tabs.size(); }
     int index() { return at; }
     boolean isLast() { return at == tabs.size() - 1; }

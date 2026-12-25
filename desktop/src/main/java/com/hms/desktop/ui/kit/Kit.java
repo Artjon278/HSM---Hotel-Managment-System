@@ -381,12 +381,19 @@ public final class Kit {
 
     /** A dialog with the app's look, the given content and an OK button; true when OK was pressed. */
     public static boolean ask(Node owner, String title, String header, Node content, String okText) {
+        return ask(owner, title, header, content, okText, null);
+    }
+
+    /** As {@link #ask}, with the OK button off while {@code valid} is false. */
+    public static boolean ask(Node owner, String title, String header, Node content, String okText,
+                              javafx.beans.value.ObservableBooleanValue valid) {
         Dialog<ButtonType> d = new Dialog<>();
         d.setTitle(title);
         d.setHeaderText(header);
         ButtonType ok = new ButtonType(okText, ButtonBar.ButtonData.OK_DONE);
         d.getDialogPane().getButtonTypes().addAll(new ButtonType("Anulo", ButtonBar.ButtonData.CANCEL_CLOSE), ok);
         d.getDialogPane().setContent(content);
+        if (valid != null) d.getDialogPane().lookupButton(ok).disableProperty().bind(javafx.beans.binding.Bindings.not(valid));
         if (owner.getScene() != null) d.initOwner(owner.getScene().getWindow());
         styleDialog(d, owner);
         return d.showAndWait().filter(b -> b == ok).isPresent();
@@ -455,5 +462,37 @@ public final class Kit {
             p.setStyle(owner.getScene().getRoot().getStyle());
         }
         if (Theme.get().isDark()) p.getStyleClass().add("dark");
+        // no Windows title bar: a rounded card of the app, the page behind it blurred and dimmed
+        p.getStyleClass().add("app-dialog");
+        p.setGraphic(null);
+        if (!d.isShowing()) {
+            try { d.initStyle(javafx.stage.StageStyle.TRANSPARENT); } catch (IllegalStateException ignored) { }
+        }
+        // the title was in the Windows bar; without it, show it as the heading (the business form has its own)
+        boolean ownHeading = p.getContent() != null && p.getContent().getClass().getSimpleName().equals("BusinessForm");
+        if (d.getHeaderText() == null && d.getTitle() != null && !d.getTitle().isBlank() && !ownHeading) d.setHeaderText(d.getTitle());
+        Parent behind = owner.getScene() == null ? null : owner.getScene().getRoot();
+        javafx.scene.effect.Effect before = behind == null ? null : behind.getEffect();
+        d.setOnShowing(e -> {
+            if (p.getScene() != null) p.getScene().setFill(javafx.scene.paint.Color.TRANSPARENT);
+            // "Anulo" first, the main action last on the right
+            if (p.lookup(".button-bar") instanceof ButtonBar bb) bb.setButtonOrder(ButtonBar.BUTTON_ORDER_MAC_OS);
+            if (behind != null) {
+                javafx.scene.effect.ColorAdjust dim = new javafx.scene.effect.ColorAdjust(0, 0, Theme.get().isDark() ? -0.25 : -0.12, 0);
+                dim.setInput(new javafx.scene.effect.GaussianBlur(10));
+                behind.setEffect(dim);
+            }
+        });
+        d.setOnHidden(e -> { if (behind != null) behind.setEffect(before); });
+        // drag the card to move it
+        double[] at = new double[2];
+        p.setOnMousePressed(e -> { at[0] = e.getScreenX() - p.getScene().getWindow().getX(); at[1] = e.getScreenY() - p.getScene().getWindow().getY(); });
+        p.setOnMouseDragged(e -> {
+            if (!(e.getTarget() instanceof Node n) || n.getStyleClass().contains("header-panel") || n == p || n.getParent() != null && n.getParent().getStyleClass().contains("header-panel")) {
+                p.getScene().getWindow().setX(e.getScreenX() - at[0]);
+                p.getScene().getWindow().setY(e.getScreenY() - at[1]);
+            }
+        });
     }
+
 }
