@@ -2366,3 +2366,29 @@
 .dialog-pane.app-dialog .combo-box .arrow-button, .dialog-pane.app-dialog .date-picker .arrow-button { -fx-background-color: transparent; }
 .dialog-pane.app-dialog .combo-box .arrow-button > .arrow, .dialog-pane.app-dialog .date-picker .arrow-button > .arrow { -fx-background-color: #170714; }
 .dialog-pane.app-dialog.dark .combo-box .arrow-button > .arrow, .dialog-pane.app-dialog.dark .date-picker .arrow-button > .arrow { -fx-background-color: #f8daff; }
+
+/* ================= v14: apps gathered in Mesazhet ========================= */
+.ch-violet { -fx-background-color: rgba(193, 124, 255, 0.20); -fx-text-fill: #6a2a9e; }
+.root.dark .ch-violet { -fx-text-fill: #c17cff; }
+.app-tile {
+    -fx-background-color: -hms-surface; -fx-background-radius: 16;
+    -fx-border-color: -hms-line; -fx-border-radius: 16;
+    -fx-padding: 10 14 10 10; -fx-min-width: 0;
+    -fx-cursor: hand;
+}
+.app-tile:hover { -fx-background-color: -hms-hover; -fx-translate-y: -1; }
+.app-tile:focused { -fx-border-color: -hms-accent; }
+.app-tile-off { -fx-background-color: transparent; -fx-border-style: segments(5, 4); }
+.app-tile-off .app-mono { -fx-opacity: 0.75; }
+.app-tile-picked, .app-tile-picked:hover { -fx-background-color: rgba(193, 124, 255, 0.22); -fx-border-color: #c17cff; -fx-border-width: 1.5; }
+.app-mono { -fx-background-radius: 12; -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; }
+.app-name { -fx-font-size: 14.5px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
+.app-state { -fx-font-size: 12.5px; -fx-text-fill: -hms-muted; }
+.app-state-new { -fx-font-size: 12.5px; -fx-font-family: "Aileron Bold"; -fx-text-fill: #6a2a9e; }
+.root.dark .app-state-new { -fx-text-fill: #c17cff; }
+.app-state-link { -fx-font-size: 12.5px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
+.app-row { -fx-padding: 10 12; -fx-background-radius: 14; -fx-background-color: rgba(255, 255, 255, 0.55); }
+.dialog-pane.app-dialog.dark .app-row { -fx-background-color: rgba(248, 218, 255, 0.06); }
+.dialog-pane.app-dialog .app-name { -fx-text-fill: #170714; }
+.dialog-pane.app-dialog.dark .app-name { -fx-text-fill: #f8daff; }
+.channel { -fx-padding: 2 8 2 3; -fx-background-radius: 8; }

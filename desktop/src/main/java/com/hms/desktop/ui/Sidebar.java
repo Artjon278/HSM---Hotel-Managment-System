@@ -54,10 +54,8 @@ public final class Sidebar extends VBox {
         setPrefWidth(240);
         setMaxWidth(240);
 
-        Label logo = label("H", "logo-tile");
-        logo.setMinSize(34, 34);
-        logo.setAlignment(Pos.CENTER);
-        HBox brand = new HBox(10, logo, label("HMS", "brand"));
+        Node logo = Logos.astro(36);
+        HBox brand = new HBox(10, logo, label("Astro System", "brand"));
         brand.setAlignment(Pos.CENTER_LEFT);
         brand.getStyleClass().add("brand-row");
 

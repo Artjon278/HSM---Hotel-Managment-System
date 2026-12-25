@@ -44,7 +44,11 @@ final class ReservationsPage {
                 new Col<>("Mysafiri", 2.6, false, s -> Kit.withAvatar(s.guest, s.country + " · " + s.guests + (s.guests == 1 ? " person" : " persona"))),
                 new Col<>("Dhoma", 1.0, false, s -> Kit.twoLine(s.room, s.code)),
                 new Col<>("Datat", 1.5, false, s -> Kit.twoLine(DAY.format(s.from) + " – " + DAY.format(s.to), s.nights() + (s.nights() == 1 ? " natë" : " netë"))),
-                Col.text("Kanali", 1.3, s -> s.channel),
+                new Col<>("Kanali", 1.3, false, s -> {
+                    HBox c = new HBox(MessagesPage.channelBadge(s.channel));
+                    c.setAlignment(Pos.CENTER_LEFT);
+                    return c;
+                }),
                 Col.number("Shuma", 1.2, s -> Kit.lek(s.total)),
                 new Col<>("Statusi", 1.3, false, s -> Kit.pill(s.state.label, s.state.tone)));
         DataTable<Stay> table = new DataTable<>(cols).emptyText("Asnjë rezervim");
@@ -151,7 +155,12 @@ final class ReservationsPage {
             int limit = big ? Integer.MAX_VALUE : 4;
             FlowPane grid = new FlowPane(8, 8);
             for (Stay s : pick.stream().limit(limit).toList()) {
-                HBox row = new HBox(10, label(s.room, "room-chip"), Kit.twoLine(s.guest, s.channel), hgrow());
+                Label who = label(s.guest, "td-strong");
+                who.setMinWidth(0);
+                HBox ch = new HBox(MessagesPage.channelBadge(s.channel));
+                VBox twoLine = new VBox(4, who, ch);
+                twoLine.setMinWidth(0);
+                HBox row = new HBox(10, label(s.room, "room-chip"), twoLine, hgrow());
                 row.setAlignment(Pos.CENTER_LEFT);
                 row.getStyleClass().add("today-row");
                 if (action != null) {

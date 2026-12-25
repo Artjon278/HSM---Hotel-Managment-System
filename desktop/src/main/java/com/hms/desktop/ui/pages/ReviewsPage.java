@@ -131,9 +131,7 @@ final class ReviewsPage {
     private static Node platformCards(List<Platform> platforms, Runnable render) {
         List<Node> cards = new ArrayList<>();
         for (Platform p : platforms) {
-            Label mark = label(p.name.substring(0, 1), "platform-mark", p.name.startsWith("Google") ? "platform-google" : "platform-booking");
-            mark.setMinSize(44, 44);
-            mark.setAlignment(Pos.CENTER);
+            Node mark = com.hms.desktop.ui.Logos.app(p.name.startsWith("Google") ? "Google" : p.name, 44);
             VBox title = new VBox(2, label(p.name, "card-title"),
                     p.connected ? Kit.pill("E lidhur · sinkronizuar sot 08:00", Tone.OK) : Kit.pill("Nuk është lidhur", Tone.NEUTRAL));
             HBox head = new HBox(12, mark, title);
@@ -145,7 +143,7 @@ final class ReviewsPage {
                 scoreRow.setAlignment(Pos.BASELINE_LEFT);
                 body.getChildren().addAll(scoreRow, starRow(p.scale.equals("5") ? p.score : p.score / 2, 18));
             } else {
-                Label hint = label("Lidhe llogarinë që vlerësimet të vijnë këtu vetë dhe t'u përgjigjesh nga HMS.", "muted-small");
+                Label hint = label("Lidhe llogarinë që vlerësimet të vijnë këtu vetë dhe t'u përgjigjesh nga Astro System.", "muted-small");
                 hint.setWrapText(true);
                 Button connect = Kit.button("Lidh " + p.name, Icon.LINK, "soft-button");
                 connect.setOnAction(e -> Kit.toast(connect, "Lidhja me " + p.name + " bëhet kur të jetë gati backend-i"));
@@ -155,7 +153,10 @@ final class ReviewsPage {
             body.setMinWidth(0);
             cards.add(body);
         }
-        VBox add = new VBox(10, Icons.of(Icon.PLUS, 22), label("Shto platformë", "card-title"),
+        HBox logos = new HBox(8, com.hms.desktop.ui.Logos.app("TripAdvisor", 30), com.hms.desktop.ui.Logos.app("Airbnb", 30),
+                com.hms.desktop.ui.Logos.app("Expedia", 30));
+        logos.setAlignment(Pos.CENTER);
+        VBox add = new VBox(10, logos, label("Shto platformë", "card-title"),
                 label("TripAdvisor, Airbnb, Expedia…", "muted-small"));
         add.setAlignment(Pos.CENTER);
         add.getStyleClass().addAll("card", "platform-add");

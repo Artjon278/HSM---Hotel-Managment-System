@@ -14,10 +14,8 @@ public final class WelcomeView extends StackPane {
 
     public WelcomeView() {
         getStyleClass().add("welcome");
-        Label logo = label("H", "logo-tile");
-        logo.setMinSize(44, 44);
-        logo.setAlignment(Pos.CENTER);
-        HBox brand = new HBox(12, logo, new VBox(0, label("HMS", "brand"), label("Menaxhimi i biznesit tënd", "muted-small")));
+        javafx.scene.Node logo = Logos.astro(46);
+        HBox brand = new HBox(12, logo, new VBox(0, label("Astro System", "brand"), label("Menaxhimi i biznesit tënd", "muted-small")));
         brand.setAlignment(Pos.CENTER_LEFT);
         Label title = label("Mirë se erdhe", "welcome-title");
         Label sub = label("Shto biznesin tënd për të filluar. Më vonë mund të shtosh të tjerë dhe kalon nga njëri "

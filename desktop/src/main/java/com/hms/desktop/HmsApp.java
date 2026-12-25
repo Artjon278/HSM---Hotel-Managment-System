@@ -37,7 +37,19 @@ public class HmsApp extends Application {
         scene.getStylesheets().add(Objects.requireNonNull(
                 HmsApp.class.getResource("styles/dashboard.css")).toExternalForm());
 
-        stage.titleProperty().bind(view.titleProperty().map(t -> "HMS · " + t));
+        stage.titleProperty().bind(view.titleProperty().map(t -> "Astro System · " + t));
+        // the Astro mark on the window and the taskbar
+        for (int px : new int[]{16, 24, 32, 48, 64, 128, 256}) {
+            javafx.scene.Node mark = com.hms.desktop.ui.Logos.astro(px);
+            javafx.scene.SnapshotParameters sp = new javafx.scene.SnapshotParameters();
+            sp.setFill(javafx.scene.paint.Color.TRANSPARENT);
+            javafx.scene.Group holder = new javafx.scene.Group(mark);
+            new Scene(holder, px, px, javafx.scene.paint.Color.TRANSPARENT);
+            holder.applyCss();
+            holder.layout();
+            javafx.scene.image.WritableImage img = mark.snapshot(sp, null);
+            stage.getIcons().add(img);
+        }
         stage.setMinWidth(1100);
         stage.setMinHeight(700);
         stage.setScene(scene);
