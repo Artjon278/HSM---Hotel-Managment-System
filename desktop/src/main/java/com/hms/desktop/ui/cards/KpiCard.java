@@ -38,4 +38,20 @@ public final class KpiCard extends VBox {
 
         getChildren().addAll(title, value, bottom);
     }
+
+    /** Makes the card open its detail window: click, Enter or Space. */
+    public KpiCard onOpen(Runnable action) {
+        getStyleClass().add("kpi-clickable");
+        getChildren().add(label("Shiko analizën  →", "kpi-open"));
+        setFocusTraversable(true);
+        setOnMouseClicked(e -> action.run());
+        setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case ENTER, SPACE -> { action.run(); e.consume(); }
+                default -> { }
+            }
+        });
+        setAccessibleText(getAccessibleText() + " — hap analizën");
+        return this;
+    }
 }

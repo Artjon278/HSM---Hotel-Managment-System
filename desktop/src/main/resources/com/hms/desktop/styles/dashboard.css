@@ -39,7 +39,7 @@
     -hms-box-line: #b4b4bb;
     -hms-shadow: rgba(24,24,27,0.10);
 
-    -fx-font-family: "Figtree", "Segoe UI", system;
+    -fx-font-family: "Aileron", "Segoe UI", system;
     -fx-font-size: 14px;
     -fx-text-fill: -hms-ink;
 }
@@ -99,7 +99,7 @@
     -fx-background-radius: 18;
     -fx-padding: 20;
 }
-.card-title { -fx-font-size: 17px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.card-title { -fx-font-size: 17px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* ---------- sidebar ---------- */
 .sidebar {
@@ -119,22 +119,22 @@
 .venue-card:hover { -fx-background-color: -hms-hover; }
 .venue-card:focus-visible { -fx-border-color: -hms-accent; -fx-border-radius: 12; -fx-border-width: 1.5; }
 .venue-card .icon { -fx-stroke: -hms-muted; }
-.venue-kind { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.venue-kind { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .venue-name { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
 
 .nav-group {
     -fx-font-size: 12px;
     -fx-text-fill: -hms-muted;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-padding: 16 12 6 12;
 }
 .logo-tile {
     -fx-background-color: -hms-btn;
     -fx-text-fill: -hms-btn-text;
     -fx-background-radius: 10;
-    -fx-font-size: 16px; -fx-font-weight: bold;
+    -fx-font-size: 16px; -fx-font-family: "Aileron Bold";
 }
-.brand { -fx-font-size: 18px; -fx-font-weight: bold; }
+.brand { -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; }
 .brand-sub { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
 
 .nav-item {
@@ -143,23 +143,23 @@
     -fx-min-height: 40;
     -fx-padding: 0 12;
     -fx-font-size: 15px;
-    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-text-fill: -hms-ink-2;
     -fx-cursor: hand;
 }
 .nav-item .icon { -fx-stroke: -hms-ink-2; }
-.nav-item .nav-text { -fx-text-fill: -hms-ink-2; -fx-font-size: 15px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.nav-item .nav-text { -fx-text-fill: -hms-ink-2; -fx-font-size: 15px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .nav-item:hover { -fx-background-color: -hms-hover; }
-.nav-item:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.nav-item:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .nav-item:selected .icon { -fx-stroke: -hms-accent; }
-.nav-item:selected .nav-text { -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.nav-item:selected .nav-text { -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .nav-item:focus-visible { -fx-border-color: -hms-accent; -fx-border-radius: 12; -fx-border-width: 1.5; }
 
 .badge {
     -fx-background-color: -hms-error;
     -fx-background-radius: 11;
     -fx-text-fill: -hms-on-strong;
-    -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-padding: 0 6;
 }
 
@@ -174,15 +174,15 @@
     -fx-background-color: -hms-soft;
     -fx-text-fill: -hms-accent;
     -fx-background-radius: 19;
-    -fx-font-size: 15px; -fx-font-weight: bold;
+    -fx-font-size: 15px; -fx-font-family: "Aileron Bold";
 }
-.user-name { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.menu-header { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.user-name { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.menu-header { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* ---------- header ---------- */
 .header { -fx-padding: 6 4 2 4; }
-.page-title { -fx-font-size: 28px; -fx-font-weight: bold; }
-.section-title { -fx-font-size: 19px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink-2; }
+.page-title { -fx-font-size: 28px; -fx-font-family: "Aileron Bold"; }
+.section-title { -fx-font-size: 19px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink-2; }
 
 .pill {
     -fx-background-color: -hms-surface-2;
@@ -190,7 +190,7 @@
     -fx-padding: 3 10;
     -fx-font-size: 12px;
     -fx-text-fill: -hms-ink-2;
-    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
 }
 
 .segmented {
@@ -203,7 +203,7 @@
     -fx-background-radius: 9;
     -fx-pref-height: 36;
     -fx-padding: 0 14;
-    -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-text-fill: -hms-ink-2;
     -fx-cursor: hand;
 }
@@ -231,7 +231,7 @@
 .primary-button, .white-button, .soft-button {
     -fx-background-radius: 12;
     -fx-cursor: hand;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .primary-button {
     -fx-background-color: -hms-btn;
@@ -266,7 +266,7 @@
 
 /* ---------- KPI cards ---------- */
 .kpi-label { -fx-font-size: 14px; -fx-text-fill: -hms-ink-2; }
-.kpi-value { -fx-font-size: 30px; -fx-font-weight: bold; }
+.kpi-value { -fx-font-size: 30px; -fx-font-family: "Aileron Bold"; }
 .kpi-note { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
 .kpi-icon {
     -fx-background-color: -hms-surface-2;
@@ -291,7 +291,7 @@
     -fx-background-radius: 999;
     -fx-padding: 3 8;
     -fx-font-size: 13px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .trend-up { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
 .trend-down { -fx-background-color: -hms-error-bg; -fx-text-fill: -hms-error; }
@@ -302,7 +302,7 @@
 .tone-free { -hms-tone: -hms-ok; }
 .tone-idle { -hms-tone: -hms-idle; }
 .seg { -fx-background-color: -hms-tone; }
-.occ-pct { -fx-font-size: 44px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.occ-pct { -fx-font-size: 44px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
 .seg-item {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 10;
@@ -314,7 +314,7 @@
     -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10;
 }
 .seg-name { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
-.seg-count { -fx-font-size: 18px; -fx-font-weight: bold; }
+.seg-count { -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; }
 
 /* ---------- charts ---------- */
 .grid-line { -fx-stroke: -hms-line; -fx-stroke-dash-array: 4 4; }
@@ -325,7 +325,7 @@
 .rev-dot { -fx-fill: -hms-surface; -fx-stroke: -hms-accent; -fx-stroke-width: 2.5; }
 .rev-callout { -fx-fill: -hms-inverse; }
 .rev-callout-sub { -fx-fill: -hms-on-inverse-2; -fx-font-size: 10px; }
-.rev-callout-value { -fx-fill: -hms-on-inverse; -fx-font-size: 13px; -fx-font-weight: bold; }
+.rev-callout-value { -fx-fill: -hms-on-inverse; -fx-font-size: 13px; -fx-font-family: "Aileron Bold"; }
 .hit { -fx-cursor: hand; }
 
 .bar-a { -fx-fill: -hms-accent; -fx-background-color: -hms-accent; }
@@ -337,7 +337,7 @@
     -fx-background-radius: 3;
 }
 .legend-name { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
-.legend-pct { -fx-font-size: 14px; -fx-font-weight: bold; }
+.legend-pct { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; }
 
 /* donut + legend slice colours */
 .slice { -fx-fill: transparent; }
@@ -348,7 +348,7 @@
 .slice-4 { -fx-stroke: -hms-idle; -fx-background-color: -hms-idle; }
 .slice-5 { -fx-stroke: -hms-info; -fx-background-color: -hms-info; }
 .slice:hover { -fx-opacity: 0.85; }
-.donut-total { -fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: -hms-ink; }
+.donut-total { -fx-font-size: 22px; -fx-font-family: "Aileron Bold"; -fx-fill: -hms-ink; }
 .donut-unit { -fx-font-size: 11px; -fx-fill: -hms-muted; }
 
 /* ---------- rating ---------- */
@@ -357,11 +357,11 @@
     -fx-background-radius: 12;
     -fx-padding: 10 14;
 }
-.score-value { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.score-value { -fx-font-size: 30px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
 .score-of { -fx-font-size: 14px; -fx-text-fill: -hms-accent; }
-.verdict { -fx-font-size: 16px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.verdict { -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .rating-name { -fx-text-fill: -hms-ink-2; }
-.rating-val { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.rating-val { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .rating-track { -fx-background-color: -hms-track; -fx-background-radius: 4; -fx-pref-height: 8; -fx-max-height: 8; -fx-min-height: 8; }
 .rating-fill { -fx-background-color: -hms-btn; -fx-background-radius: 4; -fx-pref-height: 8; -fx-max-height: 8; }
 
@@ -380,9 +380,9 @@
     -fx-padding: 1 8;
     -fx-font-size: 12px;
     -fx-text-fill: -hms-accent;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
-.task-text { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.task-text { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .task-done { -fx-opacity: 0.55; }
 .task-done .task-text { -fx-strikethrough: true; }
 
@@ -410,7 +410,7 @@
 /* dialogs (e.g. "Shto detyrë") get this stylesheet and the dark class from Ui.styleDialog */
 .dialog-pane { -fx-background-color: -hms-surface; -fx-padding: 4; }
 .dialog-pane > .header-panel { -fx-background-color: -hms-surface-2; -fx-padding: 16 20; }
-.dialog-pane > .header-panel .label { -fx-text-fill: -hms-ink; -fx-font-size: 16px; -fx-font-family: "Figtree SemiBold"; }
+.dialog-pane > .header-panel .label { -fx-text-fill: -hms-ink; -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; }
 .dialog-pane .label { -fx-text-fill: -hms-ink; }
 .dialog-pane .text-field {
     -fx-background-color: -hms-surface-2;
@@ -436,7 +436,7 @@
     -fx-background-radius: 999;
     -fx-padding: 3 10;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .status-ok { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
 .status-warn { -fx-background-color: -hms-warn-bg; -fx-text-fill: -hms-warn; }
@@ -456,7 +456,7 @@
 
 .stat { -fx-padding: 16 18; }
 .stat-label { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
-.stat-value { -fx-font-size: 24px; -fx-font-weight: bold; }
+.stat-value { -fx-font-size: 24px; -fx-font-family: "Aileron Bold"; }
 
 /* filter chips */
 .chip {
@@ -464,7 +464,7 @@
     -fx-background-radius: 999;
     -fx-padding: 6 14;
     -fx-font-size: 13px;
-    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-text-fill: -hms-ink-2;
     -fx-cursor: hand;
 }
@@ -477,19 +477,19 @@
     -fx-background-radius: 10;
     -fx-pref-height: 36;
     -fx-cursor: hand;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .ghost-danger:hover { -fx-background-color: -hms-error-bg; }
 
 /* tables */
 .thead { -fx-padding: 0 12 8 12; -fx-border-color: transparent transparent -hms-line transparent; -fx-border-width: 0 0 1 0; }
-.th { -fx-font-size: 12px; -fx-text-fill: -hms-muted; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.th { -fx-font-size: 12px; -fx-text-fill: -hms-muted; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .trow { -fx-padding: 10 12; -fx-background-radius: 10; -fx-cursor: hand; -fx-min-height: 48; }
 .trow:hover { -fx-background-color: -hms-hover; }
 .trow-selected, .trow-selected:hover { -fx-background-color: -hms-soft; }
 .td { -fx-font-size: 14px; -fx-text-fill: -hms-ink; }
-.td-strong { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.num { -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.td-strong { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.num { -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .money-in { -fx-text-fill: -hms-ok-text; }
 .money-out { -fx-text-fill: -hms-ink; }
 .level-track { -fx-background-color: -hms-track; -fx-background-radius: 4; -fx-pref-height: 8; -fx-max-height: 8; -fx-min-height: 8; }
@@ -498,16 +498,16 @@
 .level-fill.status-warn { -fx-background-color: -hms-warn; }
 .level-fill.status-danger { -fx-background-color: -hms-error; }
 
-.empty-title { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.empty-title { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* detail side card */
-.detail-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+.detail-title { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; }
 .kv { -fx-padding: 9 0; -fx-border-color: transparent transparent -hms-line transparent; -fx-border-width: 0 0 1 0; }
 .kv-key { -fx-text-fill: -hms-muted; -fx-font-size: 13px; -fx-min-width: 90; }
-.kv-value { -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; -fx-text-alignment: right; }
+.kv-value { -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; -fx-text-alignment: right; }
 
 /* tiles (rooms, tables) */
-.group-title { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.group-title { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .tile {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 12;
@@ -520,39 +520,39 @@
 .tile:hover { -fx-background-color: -hms-hover; }
 .tile-selected, .tile-selected:hover { -fx-border-color: -hms-accent; -fx-background-color: -hms-soft; }
 .tile-bar { -fx-background-color: -hms-tone; -fx-min-height: 4; -fx-max-height: 4; -fx-background-radius: 0 0 3 3; -fx-padding: 0; }
-.tile-name { -fx-font-size: 20px; -fx-font-weight: bold; }
-.tile-who { -fx-font-size: 13px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; -fx-text-fill: -hms-ink-2; }
-.tile-state { -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-tone; }
+.tile-name { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; }
+.tile-who { -fx-font-size: 13px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink-2; }
+.tile-state { -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-text-fill: -hms-tone; }
 .tone-button.tile-state { -fx-text-fill: derive(-hms-btn, -35%); }
 .dark .tone-button.tile-state { -fx-text-fill: -hms-btn; }
 
 /* boards */
 .board-col { -fx-background-color: -hms-surface; -fx-background-radius: 18; -fx-padding: 16; }
-.board-title { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.board-title { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .board-empty { -fx-padding: 24 0; }
 .bcard { -fx-background-color: -hms-surface-2; -fx-background-radius: 12; -fx-padding: 12; }
-.bcard-title { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.bcard-title { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .bcard-lines { -fx-padding: 6 0 2 0; }
 .bcard-line { -fx-font-size: 13px; -fx-text-fill: -hms-ink; }
-.bcard-note { -fx-font-size: 12px; -fx-text-fill: -hms-warn; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
-.time-late { -fx-font-size: 12px; -fx-text-fill: -hms-error; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.bcard-note { -fx-font-size: 12px; -fx-text-fill: -hms-warn; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
+.time-late { -fx-font-size: 12px; -fx-text-fill: -hms-error; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* week grids */
-.week-range { -fx-font-size: 16px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.week-range { -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .week-head { -fx-padding: 6 0 10 0; -fx-background-radius: 10; }
 .week-today { -fx-background-color: -hms-soft; }
 .week-today .week-day, .week-today .week-num { -fx-text-fill: -hms-accent; }
 .week-day { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
-.week-num { -fx-font-size: 16px; -fx-font-weight: bold; }
+.week-num { -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; }
 .week-cell { -fx-border-color: -hms-line; -fx-border-width: 0 0 1 1; }
 .week-name { -fx-border-width: 0 0 1 0; -fx-padding: 0 8 0 4; }
 .week-today-cell { -fx-background-color: derive(-hms-soft, 0%); -fx-opacity: 1; }
-.week-row-name { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.week-row-name { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .stay, .shift {
     -fx-background-radius: 8;
     -fx-padding: 6 8;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 
@@ -560,7 +560,7 @@
 .conv { -fx-padding: 10; -fx-background-radius: 12; -fx-cursor: hand; }
 .conv:hover { -fx-background-color: -hms-hover; }
 .conv-selected, .conv-selected:hover { -fx-background-color: -hms-soft; }
-.conv-name { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.conv-name { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .conv-preview { -fx-font-size: 13px; -fx-text-fill: -hms-muted; }
 .conv-unread .conv-preview { -fx-text-fill: -hms-ink; }
 .conv-channel { -fx-font-size: 11px; -fx-text-fill: -hms-ink-2; -fx-background-color: -hms-surface-2; -fx-background-radius: 6; -fx-padding: 1 6; -fx-min-width: -fx-pref-width; }
@@ -602,15 +602,15 @@
 .dish:hover { -fx-background-color: -hms-hover; }
 .dish-focus, .dish-focus:hover { -fx-border-color: -hms-accent; }
 .dish-off .dish-name, .dish-off .dish-price { -fx-opacity: 0.5; }
-.dish-name { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.dish-price { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.dish-name { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.dish-price { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
 .switch {
     -fx-background-color: -hms-error-bg;
     -fx-text-fill: -hms-error;
     -fx-background-radius: 999;
     -fx-padding: 5 12;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 .switch:selected { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
@@ -623,7 +623,7 @@
 .product:hover { -fx-background-color: -hms-soft; }
 .product:pressed { -fx-background-color: derive(-hms-soft, -6%); }
 .product:disabled { -fx-opacity: 0.45; }
-.product-name { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.product-name { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .qty-button {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 8;
@@ -632,10 +632,10 @@
     -fx-cursor: hand;
 }
 .qty-button:hover { -fx-background-color: -hms-hover; }
-.qty { -fx-min-width: 18; -fx-alignment: center; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.qty { -fx-min-width: 18; -fx-alignment: center; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .bill-line { -fx-padding: 4 0; }
 .bill-total-row { -fx-padding: 12 0 4 0; -fx-border-color: -hms-line transparent transparent transparent; -fx-border-width: 1 0 0 0; }
-.bill-total { -fx-font-size: 26px; -fx-font-weight: bold; }
+.bill-total { -fx-font-size: 26px; -fx-font-family: "Aileron Bold"; }
 
 /* short message at the bottom of the window */
 .toast {
@@ -644,7 +644,7 @@
     -fx-background-radius: 12;
     -fx-padding: 10 16;
     -fx-font-size: 14px;
-    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-effect: dropshadow(gaussian, -hms-shadow, 18, 0, 0, 4);
 }
 .week-cell { -fx-min-height: 58; }
@@ -657,7 +657,7 @@
 .root.dark { -hms-booked: #f2b84b; -hms-booked-bg: #3d2f14; }
 
 /* forms and dialogs */
-.form-label { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.form-label { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .form-input, .dialog-pane .combo-box, .dialog-pane .spinner, .dialog-pane .date-picker {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 10;
@@ -691,7 +691,7 @@
 }
 .kind-card:hover { -fx-background-color: -hms-hover; }
 .kind-card:selected { -fx-background-color: -hms-soft; -fx-border-color: -hms-accent; }
-.kind-title { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.kind-title { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .kind-icon, .kind-icon-small { -fx-background-color: -hms-surface; -fx-background-radius: 12; }
 .kind-card:selected .kind-icon { -fx-background-color: -hms-btn; }
 .kind-card:selected .kind-icon .icon { -fx-stroke: -hms-btn-text; }
@@ -699,7 +699,7 @@
 .kind-icon-small .icon { -fx-stroke: -hms-btn-text; }
 .welcome { -fx-background-color: -hms-bg; -fx-padding: 32; }
 .welcome-card { -fx-padding: 32; -fx-effect: dropshadow(gaussian, -hms-shadow, 30, 0, 0, 8); }
-.welcome-title { -fx-font-size: 28px; -fx-font-weight: bold; }
+.welcome-title { -fx-font-size: 28px; -fx-font-family: "Aileron Bold"; }
 
 /* tabs */
 .tab {
@@ -707,12 +707,12 @@
     -fx-background-radius: 10;
     -fx-padding: 7 14;
     -fx-font-size: 13px;
-    -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-text-fill: -hms-ink-2;
     -fx-cursor: hand;
 }
 .tab:hover { -fx-background-color: -hms-hover; }
-.tab:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; }
+.tab:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; }
 .tabs-big { -fx-background-color: -hms-surface; -fx-background-radius: 14; -fx-padding: 6; -fx-max-width: -fx-pref-width; }
 .tabs-big .tab { -fx-font-size: 15px; -fx-padding: 9 22; }
 .mini-button {
@@ -723,7 +723,7 @@
     -fx-padding: 4 10;
     -fx-font-size: 12px;
     -fx-text-fill: -hms-accent;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 .mini-button:hover { -fx-background-color: -hms-soft; -fx-border-color: -hms-soft; }
@@ -738,7 +738,7 @@
 .bar-band { -fx-fill: transparent; }
 .bar-band-on { -fx-fill: -hms-surface-2; }
 .bar-band-hover { -fx-fill: -hms-hover; }
-.axis-strong { -fx-fill: -hms-ink; -fx-font-size: 11px; -fx-font-family: "Figtree SemiBold"; }
+.axis-strong { -fx-fill: -hms-ink; -fx-font-size: 11px; -fx-font-family: "Aileron Bold"; }
 .bar { -fx-stroke: transparent; }
 .bar.bar-a { -fx-fill: -hms-accent; }
 .bar.bar-b { -fx-fill: -hms-btn; }
@@ -749,7 +749,7 @@
 .bar-ok { -fx-background-color: -hms-ok; }
 .bar-danger { -fx-background-color: -hms-error; }
 .rev-callout { -fx-effect: dropshadow(gaussian, -hms-shadow, 10, 0, 0, 2); }
-.rev-callout-value-small { -fx-fill: -hms-on-inverse; -fx-font-size: 12px; -fx-font-weight: bold; }
+.rev-callout-value-small { -fx-fill: -hms-on-inverse; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; }
 .rev-point { -fx-fill: -hms-surface; -fx-stroke: -hms-accent; -fx-stroke-width: 2; }
 .slice { -fx-cursor: hand; }
 .hit { -fx-cursor: hand; }
@@ -761,8 +761,8 @@
 .fill-warn { -fx-background-color: -hms-booked; }
 .fill-danger { -fx-background-color: -hms-error; }
 .fill-accent { -fx-background-color: -hms-accent; }
-.hbar-name { -fx-font-size: 13px; -fx-text-fill: -hms-ink; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
-.hbar-value { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.hbar-name { -fx-font-size: 13px; -fx-text-fill: -hms-ink; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
+.hbar-value { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .bar-row { -fx-background-color: transparent; -fx-background-radius: 10; -fx-padding: 6 8; -fx-cursor: hand; }
 .bar-row:hover { -fx-background-color: -hms-hover; }
 .bar-row-on, .bar-row-on:hover { -fx-background-color: -hms-soft; }
@@ -783,7 +783,7 @@
 .state-card:selected:hover { -fx-background-color: -hms-hover; }
 .state-card { -fx-opacity: 0.55; }
 .state-card:selected { -fx-opacity: 1; }
-.floor-title { -fx-font-size: 16px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.floor-title { -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* ---------- doors ---------- */
 .door { -fx-cursor: hand; -fx-padding: 4; -fx-background-radius: 14; }
@@ -810,10 +810,10 @@
     -fx-background-radius: 6;
     -fx-padding: 2 7;
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Aileron Bold";
 }
 .door-knob { -fx-fill: rgba(255,255,255,0.9); -fx-stroke: rgba(0,0,0,0.25); -fx-stroke-width: 1; }
-.door-state { -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.door-state { -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .door-state-free { -fx-text-fill: -hms-ok-text; }
 .door-state-occupied { -fx-text-fill: -hms-error; }
 .door-state-reserved { -fx-text-fill: -hms-warn; }
@@ -823,7 +823,7 @@
 
 /* ---------- today (reservations) ---------- */
 .today-card { -fx-border-width: 0 0 0 0; }
-.today-count { -fx-font-size: 34px; -fx-font-weight: bold; }
+.today-count { -fx-font-size: 34px; -fx-font-family: "Aileron Bold"; }
 .today-icon { -fx-background-radius: 12; }
 .today-green .today-icon { -fx-background-color: -hms-ok-bg; }
 .today-green .today-icon .icon { -fx-stroke: -hms-ok-text; }
@@ -839,7 +839,7 @@
     -fx-background-color: -hms-surface;
     -fx-background-radius: 8;
     -fx-padding: 4 8;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-min-width: 46;
     -fx-alignment: center;
 }
@@ -851,7 +851,7 @@
 .cal-today-head .week-day, .cal-today-head .week-num { -fx-text-fill: -hms-btn-text; }
 .cal-row { -fx-border-color: transparent transparent -hms-line transparent; -fx-border-width: 0 0 1 0; }
 .cal-row:hover { -fx-background-color: -hms-surface-2; }
-.cal-room { -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.cal-room { -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .cal-cell { -fx-border-color: transparent transparent transparent -hms-line; -fx-border-width: 0 0 0 1; }
 .cal-weekend { -fx-background-color: -hms-surface-2; }
 .cal-today { -fx-background-color: -hms-soft; -fx-opacity: 0.7; }
@@ -860,7 +860,7 @@
     -fx-background-radius: 8;
     -fx-padding: 0 8;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
     -fx-border-width: 0 0 0 4;
     -fx-border-radius: 8;
@@ -875,7 +875,7 @@
 
 /* ---------- three-column work boards ---------- */
 .col-icon { -fx-background-radius: 10; }
-.col-count { -fx-font-size: 22px; -fx-font-weight: bold; }
+.col-count { -fx-font-size: 22px; -fx-font-family: "Aileron Bold"; }
 .col-queue .col-icon { -fx-background-color: -hms-info-bg; }
 .col-queue .col-icon .icon { -fx-stroke: -hms-info; }
 .col-working .col-icon { -fx-background-color: -hms-booked-bg; }
@@ -890,7 +890,7 @@
     -fx-background-radius: 10;
     -fx-padding: 6 10;
     -fx-font-size: 18px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Aileron Bold";
 }
 .clean-working { -fx-border-color: -hms-booked; -fx-border-width: 0 0 0 4; -fx-border-radius: 12; }
 .clean-done { -fx-opacity: 0.9; }
@@ -906,10 +906,10 @@
     -fx-background-radius: 10;
     -fx-padding: 6 10;
     -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Aileron Bold";
 }
-.ticket-time { -fx-font-size: 14px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.ticket-late { -fx-font-size: 14px; -fx-text-fill: -hms-on-strong; -fx-background-color: -hms-error; -fx-background-radius: 8; -fx-padding: 2 8; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.ticket-time { -fx-font-size: 14px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.ticket-late { -fx-font-size: 14px; -fx-text-fill: -hms-on-strong; -fx-background-color: -hms-error; -fx-background-radius: 8; -fx-padding: 2 8; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .ticket-urgent { -fx-border-color: -hms-error; -fx-border-width: 0 0 0 4; -fx-border-radius: 12; }
 .ticket-line { -fx-font-size: 14px; -fx-text-fill: -hms-ink; }
 .ticket-line:disabled { -fx-opacity: 1; }
@@ -919,14 +919,14 @@
 .ticket-progress { -fx-pref-height: 8; }
 
 /* ---------- messages ---------- */
-.channel { -fx-font-size: 11px; -fx-background-radius: 6; -fx-padding: 1 7; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.channel { -fx-font-size: 11px; -fx-background-radius: 6; -fx-padding: 1 7; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .ch-blue { -fx-background-color: -hms-info-bg; -fx-text-fill: -hms-info; }
 .ch-red { -fx-background-color: -hms-error-bg; -fx-text-fill: -hms-error; }
 .ch-green { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
 .ch-amber { -fx-background-color: -hms-warn-bg; -fx-text-fill: -hms-warn; }
 .ch-grey { -fx-background-color: -hms-surface-2; -fx-text-fill: -hms-ink-2; }
 .online-dot { -fx-background-color: -hms-btn; -fx-background-radius: 5; -fx-border-color: -hms-surface; -fx-border-width: 2; -fx-border-radius: 5; -fx-min-width: 12; -fx-min-height: 12; }
-.conv-unread .conv-name { -fx-font-family: "Figtree Bold"; }
+.conv-unread .conv-name { -fx-font-family: "Aileron Bold"; }
 .day-sep { -fx-background-color: -hms-surface; -fx-background-radius: 999; -fx-padding: 2 10; -fx-font-size: 11px; -fx-text-fill: -hms-muted; }
 .typing { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-padding: 0 0 0 6; -fx-font-style: italic; }
 .quick-reply {
@@ -965,7 +965,7 @@
     -fx-background-radius: 999;
     -fx-padding: 3 10;
     -fx-font-size: 11px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .pic-badge-off { -fx-background-color: -hms-error; -fx-text-fill: -hms-on-strong; }
 .photo-button {
@@ -988,12 +988,12 @@
 }
 .stock-card:hover { -fx-background-color: -hms-hover; }
 .stock-card-on, .stock-card-on:hover { -fx-border-color: -hms-accent; }
-.qty-big { -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 70; -fx-alignment: center; }
+.qty-big { -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; -fx-min-width: 70; -fx-alignment: center; }
 
 /* ---------- finance ---------- */
 .money-card { -fx-padding: 18 20; -fx-border-width: 0 0 0 0; }
 .money-icon { -fx-background-radius: 12; }
-.money-value { -fx-font-size: 28px; -fx-font-weight: bold; }
+.money-value { -fx-font-size: 28px; -fx-font-family: "Aileron Bold"; }
 .money-in-card .money-icon { -fx-background-color: -hms-ok-bg; }
 .money-in-card .money-icon .icon { -fx-stroke: -hms-ok-text; }
 .money-in-card .money-value { -fx-text-fill: -hms-ok-text; }
@@ -1008,15 +1008,15 @@
 .money-loss-card .money-icon { -fx-background-color: -hms-surface; }
 .money-loss-card .money-icon .icon { -fx-stroke: -hms-error; }
 .money-loss-card .money-value, .money-loss-card .card-title { -fx-text-fill: -hms-error; }
-.math-sign { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -hms-muted; -fx-min-width: 20; -fx-alignment: center; }
+.math-sign { -fx-font-size: 30px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-muted; -fx-min-width: 20; -fx-alignment: center; }
 .money-card-in { -fx-border-color: -hms-ok transparent transparent transparent; -fx-border-width: 4 0 0 0; -fx-border-radius: 18; }
 .money-card-out { -fx-border-color: -hms-error transparent transparent transparent; -fx-border-width: 4 0 0 0; -fx-border-radius: 18; }
 
 /* ---------- reviews ---------- */
-.platform-mark { -fx-background-radius: 12; -fx-font-size: 20px; -fx-font-weight: bold; }
+.platform-mark { -fx-background-radius: 12; -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; }
 .platform-google { -fx-background-color: -hms-surface-2; -fx-text-fill: -hms-info; }
 .platform-booking { -fx-background-color: -hms-info; -fx-text-fill: -hms-on-strong; }
-.platform-score { -fx-font-size: 34px; -fx-font-weight: bold; }
+.platform-score { -fx-font-size: 34px; -fx-font-family: "Aileron Bold"; }
 .platform-add {
     -fx-background-color: transparent;
     -fx-border-color: -hms-box-line;
@@ -1033,12 +1033,12 @@
     -fx-text-fill: -hms-on-strong;
     -fx-background-radius: 8 8 8 0;
     -fx-padding: 4 8;
-    -fx-font-weight: bold;
+    -fx-font-family: "Aileron Bold";
 }
 
 /* ---------- staff ---------- */
 .person-card { -fx-background-color: -hms-surface-2; -fx-padding: 16; }
-.shift-chip { -fx-background-radius: 8; -fx-padding: 4 10; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.shift-chip { -fx-background-radius: 8; -fx-padding: 4 10; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .shift-morning { -fx-background-color: -hms-info-bg; -fx-text-fill: -hms-info; }
 .shift-afternoon { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; }
 .shift-night { -fx-background-color: -hms-inverse; -fx-text-fill: -hms-on-inverse; }
@@ -1047,7 +1047,7 @@
     -fx-background-radius: 10;
     -fx-padding: 6 4;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-text-alignment: center;
     -fx-alignment: center;
     -fx-cursor: hand;
@@ -1057,7 +1057,7 @@
 .shift-cell.shift-off { -fx-border-color: -hms-line; -fx-border-style: segments(4, 3); -fx-border-radius: 10; -fx-background-color: transparent; }
 .shift-today, .shift-cell.shift-off.shift-today { -fx-border-color: -hms-accent; -fx-border-width: 2; -fx-border-radius: 10; -fx-border-style: solid; }
 .th-today { -fx-text-fill: -hms-accent; }
-.hours-over { -fx-text-fill: -hms-error; -fx-font-family: "Figtree Bold"; }
+.hours-over { -fx-text-fill: -hms-error; -fx-font-family: "Aileron Bold"; }
 .coverage-ok { -fx-font-size: 12px; -fx-text-fill: -hms-ok-text; -fx-background-color: -hms-ok-bg; -fx-background-radius: 8; -fx-padding: 4; }
 .coverage-gap { -fx-font-size: 12px; -fx-text-fill: -hms-error; -fx-background-color: -hms-error-bg; -fx-background-radius: 8; -fx-padding: 4; }
 .shift-swatch { -fx-min-width: 14; -fx-min-height: 14; -fx-max-width: 14; -fx-max-height: 14; -fx-background-radius: 4; }
@@ -1074,10 +1074,10 @@
 .chair { -fx-fill: -hms-surface; -fx-stroke: -hms-box-line; -fx-stroke-width: 1.2; }
 .chair-occupied { -fx-fill: -hms-error-bg; -fx-stroke: -hms-taken; }
 .chair-reserved { -fx-fill: -hms-booked-bg; -fx-stroke: -hms-booked; }
-.table-id { -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; }
+.table-id { -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-family: "Aileron Bold"; }
 .table-seats { -fx-text-fill: rgba(255,255,255,0.88); -fx-font-size: 11px; }
 .table-ring { -fx-fill: transparent; -fx-stroke: -hms-accent; -fx-stroke-width: 2.5; -fx-stroke-dash-array: 6 4; }
-.table-sub { -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.table-sub { -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .table-sub-free { -fx-text-fill: -hms-ok-text; }
 .table-sub-reserved { -fx-text-fill: -hms-warn; }
 .table-sub-occupied { -fx-text-fill: -hms-error; }
@@ -1096,7 +1096,7 @@
 .book-card:hover { -fx-background-color: -hms-hover; }
 .book-on { -fx-border-color: -hms-accent; }
 .book-arrived { -fx-opacity: 0.7; }
-.book-time { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.book-time { -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
 .separator .line { -fx-border-color: -hms-line; -fx-border-width: 1 0 0 0; -fx-background-color: transparent; }
 .check-box .text { -fx-fill: -hms-ink; }
 .check-box { -fx-text-fill: -hms-ink; -fx-font-size: 13px; }
@@ -1151,7 +1151,7 @@
 .root.dark .focus-close .icon { -fx-stroke: #170714; }
 
 /* business: two steps */
-.form-step-title { -fx-font-size: 20px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.form-step-title { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .kind-card {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 14;
@@ -1168,7 +1168,7 @@
 .kind-card.kind-last { -fx-border-color: #c17cff; }
 .kind-card > * .icon { -fx-stroke: -hms-ink-2; }
 .kind-chosen { -fx-background-color: -hms-soft; -fx-background-radius: 12; -fx-padding: 10 12; }
-.link-button { -fx-background-color: transparent; -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-cursor: hand; -fx-padding: 4 6; }
+.link-button { -fx-background-color: transparent; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-cursor: hand; -fx-padding: 4 6; }
 .link-button:hover { -fx-underline: true; }
 .ghost-button {
     -fx-background-color: transparent;
@@ -1177,17 +1177,17 @@
     -fx-background-radius: 12;
     -fx-padding: 10 16;
     -fx-text-fill: -hms-ink-2;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 .ghost-button .icon { -fx-stroke: -hms-ink-2; }
 .ghost-button:hover { -fx-background-color: -hms-hover; }
-.step-dot { -fx-background-radius: 999; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.step-dot { -fx-background-radius: 999; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .step-dot.step-on { -fx-background-color: #c17cff; -fx-text-fill: #170714; }
 .step-dot.step-off { -fx-background-color: -hms-track; -fx-text-fill: -hms-muted; }
 .step-bar.step-on { -fx-background-color: #c17cff; }
 .step-bar.step-off { -fx-background-color: -hms-track; }
-.step-name-on { -fx-font-size: 13px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.step-name-on { -fx-font-size: 13px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .stepper { -fx-background-color: -hms-surface-2; -fx-background-radius: 12; -fx-border-color: -hms-line; -fx-border-radius: 12; -fx-padding: 4; }
 .stepper-button {
     -fx-background-color: -hms-surface;
@@ -1199,12 +1199,12 @@
 .stepper-button:hover { -fx-background-color: #c17cff; }
 .stepper-button:hover .icon { -fx-stroke: #170714; }
 .stepper-button:disabled { -fx-opacity: 0.35; }
-.stepper-value { -fx-font-size: 18px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.stepper-value { -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .size-preview { -fx-background-color: #170714; -fx-background-radius: 14; -fx-padding: 16; }
 .preview-door { -fx-fill: #c17cff; }
 .preview-table { -fx-fill: #f8daff; }
 .preview-floor { -fx-text-fill: #a58fae; -fx-font-size: 11px; }
-.size-total { -fx-font-size: 15px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-accent; }
+.size-total { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-text-fill: -hms-accent; }
 
 /* ---------- doors v3: modern, flat ---------- */
 .door { -fx-padding: 6 4 8 4; -fx-background-radius: 14; }
@@ -1232,12 +1232,12 @@
     -fx-padding: 1 6;
     -fx-text-fill: #170714;
     -fx-font-size: 12px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .door-tag {
     -fx-background-radius: 4;
     -fx-font-size: 7.5px;
-    -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-line-spacing: -2;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 0, 1);
 }
@@ -1267,13 +1267,13 @@
 }
 .notes-head .link-button { -fx-text-fill: #e3c2ff; -fx-font-size: 12px; }
 .notes-head .link-button:disabled { -fx-opacity: 0.4; }
-.notes-title { -fx-text-fill: #f8daff; -fx-font-size: 18px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.notes-title { -fx-text-fill: #f8daff; -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .notes-count {
     -fx-background-color: #c17cff;
     -fx-text-fill: #170714;
     -fx-background-radius: 999;
     -fx-padding: 2 9;
-    -fx-font-size: 11px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-size: 11px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
 .notes-tabs { -fx-padding: 12 16 6 16; }
 .notes-tab {
@@ -1281,21 +1281,21 @@
     -fx-background-radius: 999;
     -fx-padding: 5 12;
     -fx-text-fill: -hms-ink-2;
-    -fx-font-size: 12px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-size: 12px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
-.notes-tab:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Figtree SemiBold"; }
+.notes-tab:selected { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; }
 .notes-scroll, .notes-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; }
 .notes-scroll .scroll-bar:vertical { -fx-pref-width: 8; -fx-background-color: transparent; }
 .notes-scroll .scroll-bar .thumb { -fx-background-color: -hms-thumb; -fx-background-radius: 4; }
 .notes-scroll .scroll-bar .increment-arrow, .notes-scroll .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
 .notes-list { -fx-padding: 0 10 8 10; }
-.notes-day { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-padding: 10 8 4 8; }
+.notes-day { -fx-text-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-padding: 10 8 4 8; }
 .note-row { -fx-padding: 10; -fx-background-radius: 14; -fx-cursor: hand; }
 .note-row:hover { -fx-background-color: -hms-hover; }
 .note-unread { -fx-background-color: -hms-surface-2; }
-.note-title { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.note-time { -fx-text-fill: -hms-accent; -fx-font-size: 11px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.note-title { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.note-time { -fx-text-fill: -hms-accent; -fx-font-size: 11px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .note-dot { -fx-background-color: #c17cff; -fx-background-radius: 4; -fx-effect: dropshadow(gaussian, #c17cff, 5, 0.3, 0, 0); }
 .note-x { -fx-background-color: transparent; -fx-background-radius: 999; -fx-padding: 4; -fx-cursor: hand; }
 .note-x .icon { -fx-stroke: -hms-muted; }
@@ -1334,7 +1334,7 @@
 .chair-person { -fx-fill: #170714; }
 .root.dark .chair-person { -fx-fill: #f8daff; }
 .table-crumb { -fx-fill: -hms-muted; }
-.table-id { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -hms-ink; }
+.table-id { -fx-font-size: 17px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
 .table-id-free { -fx-text-fill: -hms-ok-text; }
 .table-id-occupied { -fx-text-fill: -hms-error; }
 .table-id-reserved { -fx-text-fill: -hms-warn; }
@@ -1344,9 +1344,9 @@
     -fx-text-fill: #170714;
     -fx-background-radius: 4;
     -fx-padding: 0 5;
-    -fx-font-size: 10px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-size: 10px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
 }
-.table-count { -fx-text-fill: -hms-error; -fx-font-size: 11px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.table-count { -fx-text-fill: -hms-error; -fx-font-size: 11px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .table-ring { -fx-fill: -hms-soft; -fx-stroke: #c17cff; -fx-stroke-width: 2; -fx-stroke-dash-array: null; }
 
 /* more / search inside cards */
@@ -1358,7 +1358,7 @@
     -fx-background-radius: 10;
     -fx-padding: 8;
     -fx-text-fill: -hms-accent;
-    -fx-font-size: 13px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal;
+    -fx-font-size: 13px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 .more-button .icon { -fx-stroke: -hms-accent; }
@@ -1375,7 +1375,7 @@
     -fx-padding: 4 11 4 9;
     -fx-graphic-text-gap: 7;
     -fx-text-fill: -hms-ink-2;
-    -fx-font-size: 12px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-size: 12px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-cursor: hand;
 }
 .legend-chip:hover { -fx-border-color: #c17cff; }
@@ -1387,16 +1387,16 @@
 /* ---------- a table's order ---------- */
 .order-line { -fx-background-color: -hms-surface-2; -fx-background-radius: 12; -fx-padding: 8 10; }
 .order-line:hover { -fx-background-color: -hms-hover; }
-.order-name { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.order-total { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -hms-accent; }
+.order-name { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.order-total { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-accent; }
 .order-total-row { -fx-padding: 6 2 0 2; -fx-border-color: -hms-line transparent transparent transparent; }
 .qty-box { -fx-background-color: -hms-surface; -fx-background-radius: 10; -fx-border-color: -hms-line; -fx-border-radius: 10; -fx-padding: 2; }
 .qty-button { -fx-background-color: transparent; -fx-background-radius: 8; -fx-min-width: 26; -fx-min-height: 26; -fx-padding: 0; -fx-cursor: hand; }
 .qty-button .icon { -fx-stroke: -hms-accent; -fx-stroke-width: 2; }
 .qty-button:hover { -fx-background-color: #c17cff; }
 .qty-button:hover .icon { -fx-stroke: #170714; }
-.qty-value { -fx-font-size: 14px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
-.step-pill { -fx-background-radius: 999; -fx-padding: 1 8; -fx-font-size: 11px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-cursor: hand; }
+.qty-value { -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
+.step-pill { -fx-background-radius: 999; -fx-padding: 1 8; -fx-font-size: 11px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-cursor: hand; }
 .step-new { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; }
 .step-kitchen { -fx-background-color: -hms-warn-bg; -fx-text-fill: -hms-warn; }
 .step-served { -fx-background-color: -hms-ok-bg; -fx-text-fill: -hms-ok-text; }
@@ -1407,7 +1407,7 @@
     -fx-border-radius: 999;
     -fx-background-radius: 999;
     -fx-padding: 4 10 4 7;
-    -fx-font-size: 12px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal;
+    -fx-font-size: 12px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal;
     -fx-text-fill: -hms-ink-2;
     -fx-cursor: hand;
 }
@@ -1418,7 +1418,7 @@
 .pick-tile:hover { -fx-background-color: -hms-soft; }
 .pick-tile:pressed { -fx-scale-x: 0.97; -fx-scale-y: 0.97; }
 .pick-off { -fx-opacity: 0.45; -fx-cursor: default; }
-.pick-badge { -fx-background-color: #170714; -fx-text-fill: #f8daff; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 12px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.pick-badge { -fx-background-color: #170714; -fx-text-fill: #f8daff; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 
 /* small cards lift a little under the mouse */
 .kpi:hover, .stat:hover, .stock-card:hover, .dish:hover, .state-card:hover, .book-card:hover, .pick-tile:hover {
@@ -1443,7 +1443,7 @@
 .kind-search-box .form-input, .kind-search { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 8 0; }
 .kind-scroll, .kind-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
 .kind-groups { -fx-padding: 2 4 4 0; }
-.kind-group { -fx-font-size: 13px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-accent; }
+.kind-group { -fx-font-size: 13px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-text-fill: -hms-accent; }
 .kind-tile {
     -fx-background-color: -hms-surface-2;
     -fx-background-radius: 14;
@@ -1454,7 +1454,7 @@
 }
 .kind-tile .kind-icon { -fx-background-color: -hms-soft; -fx-background-radius: 11; }
 .kind-tile .icon { -fx-stroke: -hms-ink-2; }
-.kind-tile-name { -fx-font-size: 12.5px; -fx-text-fill: -hms-ink; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.kind-tile-name { -fx-font-size: 12.5px; -fx-text-fill: -hms-ink; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .kind-tile:hover { -fx-background-color: -hms-soft; -fx-border-color: #c17cff; -fx-translate-y: -2; }
 .kind-tile:hover .kind-icon { -fx-background-color: #c17cff; }
 .kind-tile:hover .icon { -fx-stroke: #170714; }
@@ -1468,7 +1468,7 @@
     -fx-text-fill: -hms-ink-2;
     -fx-padding: 8 10;
     -fx-cursor: hand;
-    -fx-font-family: "Figtree SemiBold";
+    -fx-font-family: "Aileron Bold";
     -fx-font-weight: normal;
 }
 .works-option .icon { -fx-stroke: -hms-ink-2; }
@@ -1485,11 +1485,11 @@
 .kind-scroll .increment-arrow, .kind-scroll .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
 
 /* toast with undo, numbers that change */
-.toast-text { -fx-text-fill: -hms-on-inverse; -fx-font-size: 14px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.toast-text { -fx-text-fill: -hms-on-inverse; -fx-font-size: 14px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .toast-undo {
     -fx-background-color: transparent;
     -fx-text-fill: #c17cff;
-    -fx-font-family: "Figtree SemiBold";
+    -fx-font-family: "Aileron Bold";
     -fx-font-weight: normal;
     -fx-font-size: 14px;
     -fx-padding: 2 4;
@@ -1517,14 +1517,14 @@
 .palette-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 8; }
 .palette-scroll .scroll-bar .thumb { -fx-background-color: -hms-thumb; -fx-background-radius: 4; }
 .palette-list { -fx-padding: 6 8 8 8; }
-.palette-group { -fx-font-size: 12px; -fx-text-fill: -hms-muted; -fx-padding: 10 8 4 8; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.palette-group { -fx-font-size: 12px; -fx-text-fill: -hms-muted; -fx-padding: 10 8 4 8; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .palette-row { -fx-padding: 7 10; -fx-background-radius: 10; -fx-cursor: hand; }
 .palette-row:selected { -fx-background-color: -hms-soft; }
 .palette-row:selected .palette-icon { -fx-background-color: #c17cff; }
 .palette-row:selected .palette-icon .icon { -fx-stroke: #170714; }
 .palette-icon { -fx-background-color: -hms-surface-2; -fx-background-radius: 8; }
 .palette-icon .icon { -fx-stroke: -hms-ink-2; }
-.palette-title { -fx-text-fill: -hms-ink; -fx-font-size: 14px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.palette-title { -fx-text-fill: -hms-ink; -fx-font-size: 14px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .palette-empty-title { -fx-text-fill: -hms-ink; -fx-font-size: 14px; }
 .palette-foot { -fx-padding: 10 16; -fx-border-color: -hms-line transparent transparent transparent; }
 .kbd {
@@ -1554,7 +1554,7 @@
 .cal-drop-bad .cal-room { -fx-text-fill: #b91c1c; }
 
 /* kitchen time thresholds, Arka quantity, orders in the kitchen */
-.ticket-warn { -fx-text-fill: #b45309; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.ticket-warn { -fx-text-fill: #b45309; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .time-dot { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 5; }
 .time-ok { -fx-background-color: #21763c; }
 .time-warn { -fx-background-color: #d97706; }
@@ -1567,7 +1567,7 @@
 
 /* ---------- modules: "Si punon?" ---------- */
 .module-picker { -fx-padding: 2 4 2 0; }
-.always-on { -fx-text-fill: -hms-ink; -fx-font-weight: bold; -fx-font-size: 12px; }
+.always-on { -fx-text-fill: -hms-ink; -fx-font-family: "Aileron Bold"; -fx-font-size: 12px; }
 .module-row {
     -fx-background-color: -hms-surface; -fx-background-radius: 12;
     -fx-border-color: -hms-line; -fx-border-radius: 12; -fx-padding: 10 14; -fx-cursor: hand;
@@ -1576,10 +1576,10 @@
 .module-row:off .module-icon { -fx-opacity: 0.45; }
 .module-row:off .module-name { -fx-text-fill: -hms-muted; }
 .module-icon { -fx-background-color: -hms-soft; -fx-background-radius: 10; }
-.module-name { -fx-font-weight: bold; -fx-text-fill: -hms-ink; -fx-font-size: 13px; }
+.module-name { -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; -fx-font-size: 13px; }
 .module-tag {
     -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; -fx-font-size: 10.5px;
-    -fx-background-radius: 20; -fx-padding: 1 8; -fx-font-weight: bold;
+    -fx-background-radius: 20; -fx-padding: 1 8; -fx-font-family: "Aileron Bold";
 }
 .switch { -fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand; }
 .switch .switch-track { -fx-background-color: -hms-line; -fx-background-radius: 11; }
@@ -1596,8 +1596,8 @@
 .ready-mark { -fx-background-color: -hms-btn; -fx-background-radius: 28; -fx-text-fill: -hms-btn-text; }
 .ready-mark SVGPath { -fx-fill: transparent; -fx-stroke: -hms-btn-text; -fx-stroke-width: 2.4; }
 .ready-row { -fx-background-color: -hms-bg; -fx-background-radius: 12; -fx-padding: 10 14; }
-.ready-num { -fx-background-color: -hms-soft; -fx-background-radius: 13; -fx-text-fill: -hms-accent; -fx-font-weight: bold; }
-.ready-title { -fx-font-weight: bold; -fx-text-fill: -hms-ink; }
+.ready-num { -fx-background-color: -hms-soft; -fx-background-radius: 13; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron Bold"; }
+.ready-title { -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
 
 /* ---------- "Fillo këtu" on Kreu ---------- */
 .start-card, .dark .start-card { -fx-border-color: -hms-btn; -fx-border-width: 1.5; -fx-border-radius: 16; }
@@ -1606,10 +1606,10 @@
     -fx-border-color: transparent; -fx-border-radius: 12;
 }
 .start-row:hover { -fx-border-color: -hms-accent; }
-.start-dot { -fx-background-radius: 14; -fx-font-weight: bold; }
+.start-dot { -fx-background-radius: 14; -fx-font-family: "Aileron Bold"; }
 .start-dot-todo { -fx-background-color: -hms-soft; -fx-text-fill: -hms-accent; }
 .start-dot-done { -fx-background-color: -hms-ok; }
-.start-title { -fx-font-weight: bold; -fx-text-fill: -hms-ink; }
+.start-title { -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
 .start-title-done { -fx-text-fill: -hms-muted; -fx-strikethrough: true; }
 .start-row-done { -fx-opacity: 0.75; }
 .start-progress { -fx-pref-height: 8; }
@@ -1619,7 +1619,7 @@
 
 /* ---------- rooms per floor ---------- */
 .floor-row { -fx-background-color: -hms-bg; -fx-background-radius: 10; -fx-padding: 6 12; }
-.floor-name { -fx-font-weight: bold; -fx-text-fill: -hms-ink; }
+.floor-name { -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
 
 /* ---------- own services ---------- */
 .service-add { -fx-padding: 10 0 0 0; }
@@ -1631,18 +1631,18 @@
 .place:focused { -fx-border-color: -hms-accent; }
 .place-free { -fx-background-color: -hms-ok-bg; -fx-border-color: -hms-free; }
 .place-taken { -fx-background-color: -hms-error-bg; -fx-border-color: -hms-taken; }
-.place-num { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -hms-ink; }
+.place-num { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; -fx-text-fill: -hms-ink; }
 .place-state { -fx-font-size: 11px; -fx-text-fill: -hms-muted; }
 .place-dot { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 5; }
 .place-dot-free { -fx-background-color: -hms-free; }
 .place-dot-taken { -fx-background-color: -hms-taken; }
 .sale-row { -fx-padding: 10 4; -fx-border-color: transparent transparent -hms-line transparent; }
-.sale-what { -fx-text-fill: -hms-ink; -fx-font-weight: bold; }
-.sale-price { -fx-text-fill: -hms-ink; -fx-font-weight: bold; }
+.sale-what { -fx-text-fill: -hms-ink; -fx-font-family: "Aileron Bold"; }
+.sale-price { -fx-text-fill: -hms-ink; -fx-font-family: "Aileron Bold"; }
 .service-empty { -fx-padding: 14 0; }
 .welcome-scroll, .welcome-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; -fx-background-insets: 0; }
 .floor-row { -fx-padding: 4 6 4 12; }
-.preview-place { -fx-background-color: -hms-btn; -fx-background-radius: 8; -fx-text-fill: -hms-btn-text; -fx-font-weight: bold; -fx-font-size: 12px; }
+.preview-place { -fx-background-color: -hms-btn; -fx-background-radius: 8; -fx-text-fill: -hms-btn-text; -fx-font-family: "Aileron Bold"; -fx-font-size: 12px; }
 
 
 /* ================= v4: minimal ================= */
@@ -1659,7 +1659,7 @@
 }
 .root.dark .card { -fx-border-color: -hms-line; }
 .card-title { -fx-font-size: 15px; }
-.section-title { -fx-font-size: 13px; -fx-text-fill: -hms-muted; -fx-font-family: "Figtree Medium"; }
+.section-title { -fx-font-size: 13px; -fx-text-fill: -hms-muted; -fx-font-family: "Aileron SemiBold"; }
 .page-title { -fx-font-size: 24px; }
 
 /* sidebar: white column with a hairline, selected item in light grey */
@@ -1701,9 +1701,9 @@
 /* numbers: no icon tiles, sparklines or pills */
 .kpi { -fx-padding: 18 20; }
 .kpi-label { -fx-font-size: 13px; -fx-text-fill: -hms-muted; }
-.kpi-value { -fx-font-size: 26px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.kpi-value { -fx-font-size: 26px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .kpi-note { -fx-font-size: 12px; -fx-text-fill: -hms-muted; }
-.kpi-change { -fx-font-size: 12px; -fx-font-family: "Figtree Medium"; }
+.kpi-change { -fx-font-size: 12px; -fx-font-family: "Aileron SemiBold"; }
 .kpi-change.up { -fx-text-fill: -hms-ok-text; }
 .kpi-change.down { -fx-text-fill: -hms-error; }
 .trend, .trend-up, .trend-down { -fx-background-color: transparent; -fx-padding: 0; }
@@ -1751,9 +1751,9 @@
 .table-mini { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 5; }
 .state-card { -fx-background-color: -hms-surface; -fx-border-color: -hms-line; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: null; }
 .state-card .stat-value { -fx-font-size: 22px; }
-.occ-pct { -fx-font-size: 32px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink; }
+.occ-pct { -fx-font-size: 32px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; -fx-text-fill: -hms-ink; }
 .seg-item { -fx-background-color: transparent; -fx-padding: 4 0; }
-.seg-count { -fx-font-size: 14px; -fx-font-family: "Figtree Medium"; -fx-font-weight: normal; }
+.seg-count { -fx-font-size: 14px; -fx-font-family: "Aileron SemiBold"; -fx-font-weight: normal; }
 .task-who, .pill { -fx-background-color: -hms-hover; -fx-text-fill: -hms-ink-2; }
 .book-time { -fx-text-fill: -hms-ink; -fx-font-size: 16px; }
 .book-card { -fx-background-color: -hms-surface-2; -fx-border-color: -hms-line; -fx-border-radius: 10; -fx-background-radius: 10; }
@@ -1777,14 +1777,14 @@
 .room-tile:hover { -fx-background-color: -hms-hover; }
 .room-tile:focus-visible { -fx-border-color: -hms-accent; }
 .room-selected, .room-selected:hover { -fx-border-color: -hms-accent; -fx-border-width: 1.5; }
-.room-number { -fx-font-family: "Figtree SemiBold"; -fx-font-size: 18px; }
+.room-number { -fx-font-family: "Aileron Bold"; -fx-font-size: 18px; }
 .room-state { -fx-font-size: 12px; -fx-text-fill: -hms-ink-2; }
 .room-dot { -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8; -fx-background-radius: 4; }
 
 /* money: numbers in ink; colour only says which way it went */
 .money-icon, .money-in-card .money-icon, .money-out-card .money-icon, .money-profit-card .money-icon, .money-loss-card .money-icon { -fx-background-color: -hms-hover; }
 .money-icon .icon, .money-in-card .money-icon .icon, .money-out-card .money-icon .icon, .money-profit-card .money-icon .icon, .money-loss-card .money-icon .icon { -fx-stroke: -hms-ink-2; }
-.money-value, .money-in-card .money-value, .money-out-card .money-value { -fx-text-fill: -hms-ink; -fx-font-size: 26px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.money-value, .money-in-card .money-value, .money-out-card .money-value { -fx-text-fill: -hms-ink; -fx-font-size: 26px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .money-profit-card, .money-loss-card { -fx-background-color: -hms-surface; }
 .money-profit-card .card-title, .money-loss-card .card-title { -fx-text-fill: -hms-ink; }
 .money-profit-card .money-value { -fx-text-fill: -hms-ok-text; }
@@ -1806,9 +1806,213 @@
 .col-queue, .col-working, .col-done { -fx-border-color: -hms-line; -fx-border-width: 1; -fx-border-radius: 12; }
 .col-queue .col-icon, .col-working .col-icon, .col-done .col-icon { -fx-background-color: -hms-hover; }
 .col-queue .col-icon .icon, .col-working .col-icon .icon, .col-done .col-icon .icon { -fx-stroke: -hms-ink-2; }
-.col-count { -fx-font-size: 18px; -fx-font-family: "Figtree SemiBold"; -fx-font-weight: normal; }
+.col-count { -fx-font-size: 18px; -fx-font-family: "Aileron Bold"; -fx-font-weight: normal; }
 .clean-working { -fx-border-color: -hms-line; -fx-border-width: 1; }
 
 /* revenue line: no fill under it, no callout box */
 .rev-area { -fx-opacity: 0; }
 .rev-point { -fx-opacity: 0; }
+
+/* doors a little smaller (rooms page) */
+.door-number { -fx-font-size: 10.5px; -fx-padding: 0 5; }
+.door-tag { -fx-font-size: 6.5px; }
+.door-mini { -fx-min-width: 20; -fx-min-height: 28; -fx-max-width: 20; -fx-max-height: 28; }
+
+
+/* ================= v5: liquid glass + KPI analysis ================= */
+/* Soft colour fields lie behind the page; cards and the sidebar are frosted panes over them:
+   translucent white, a bright top edge, a hairline and a soft violet-tinted shadow.
+   JavaFX has no backdrop blur, so the glass is made with translucency and light. */
+
+.app, .welcome {
+    -fx-background-color:
+        -hms-bg,
+        radial-gradient(center 8% 0%, radius 55%, rgba(193,124,255,0.30) 0%, rgba(193,124,255,0) 100%),
+        radial-gradient(center 100% 12%, radius 50%, rgba(248,218,255,0.85) 0%, rgba(248,218,255,0) 100%),
+        radial-gradient(center 62% 105%, radius 60%, rgba(150,170,255,0.20) 0%, rgba(150,170,255,0) 100%);
+}
+.root.dark .app, .root.dark .welcome {
+    -fx-background-color:
+        -hms-bg,
+        radial-gradient(center 8% 0%, radius 55%, rgba(193,124,255,0.20) 0%, rgba(193,124,255,0) 100%),
+        radial-gradient(center 100% 15%, radius 45%, rgba(106,42,158,0.30) 0%, rgba(106,42,158,0) 100%),
+        radial-gradient(center 60% 108%, radius 60%, rgba(90,110,220,0.14) 0%, rgba(90,110,220,0) 100%);
+}
+
+.card, .card:hover, .sidebar {
+    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.58) 100%);
+    -fx-border-color: rgba(106,42,158,0.10), rgba(255,255,255,0.95) rgba(255,255,255,0.35) rgba(255,255,255,0) rgba(255,255,255,0.35);
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 0, 1;
+    -fx-border-radius: 16, 15;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(80,40,120,0.09), 26, 0, 0, 8);
+}
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.50) 100%);
+}
+.root.dark .card, .root.dark .card:hover, .root.dark .sidebar {
+    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.035) 100%);
+    -fx-border-color: rgba(255,255,255,0.09), rgba(255,255,255,0.16) rgba(255,255,255,0.04) rgba(255,255,255,0) rgba(255,255,255,0.04);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 28, 0, 0, 10);
+}
+/* panes inside a card stay quiet so the glass reads as one sheet */
+.card .card { -fx-effect: null; }
+.nav-item:selected, .sidebar .nav-item:selected {
+    -fx-background-color: linear-gradient(to right, rgba(193,124,255,0.22), rgba(193,124,255,0.08));
+    -fx-background-radius: 10;
+}
+.nav-item:hover { -fx-background-color: rgba(106,42,158,0.06); }
+.root.dark .nav-item:hover { -fx-background-color: rgba(255,255,255,0.06); }
+.venue-card { -fx-background-color: rgba(255,255,255,0.45); -fx-border-color: rgba(106,42,158,0.12); }
+.root.dark .venue-card { -fx-background-color: rgba(255,255,255,0.04); -fx-border-color: rgba(255,255,255,0.10); }
+
+/* the window opened over the blurred page is the clearest pane of all */
+.in-focus, .in-focus:hover {
+    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(250,246,253,0.94) 100%);
+    -fx-effect: dropshadow(gaussian, rgba(40,10,60,0.28), 40, 0, 0, 14);
+    -fx-padding: 26 28;
+}
+.root.dark .in-focus, .root.dark .in-focus:hover {
+    -fx-background-color: linear-gradient(to bottom, rgba(38,26,44,0.97) 0%, rgba(26,22,30,0.97) 100%);
+}
+.focus-layer { -fx-background-color: rgba(40,16,56,0.22); }
+.root.dark .focus-layer { -fx-background-color: rgba(0,0,0,0.45); }
+
+/* KPI cards say they open */
+.kpi-clickable { -fx-cursor: hand; }
+.kpi-open { -fx-font-size: 12px; -fx-text-fill: -hms-accent; -fx-font-family: "Aileron SemiBold"; -fx-opacity: 0; }
+.kpi-clickable:hover .kpi-open, .kpi-clickable:focus-visible .kpi-open { -fx-opacity: 1; }
+.kpi-clickable:hover { -fx-border-color: rgba(106,42,158,0.28), rgba(255,255,255,0.95) rgba(255,255,255,0.35) rgba(255,255,255,0) rgba(255,255,255,0.35); }
+.root.dark .kpi-clickable:hover { -fx-border-color: rgba(193,124,255,0.40), rgba(255,255,255,0.16) rgba(255,255,255,0.04) rgba(255,255,255,0) rgba(255,255,255,0.04); }
+.kpi-clickable:focus-visible { -fx-border-color: -hms-accent, transparent; }
+
+/* KPI analysis window */
+.kd-icon { -fx-background-color: linear-gradient(to bottom right, rgba(193,124,255,0.35), rgba(193,124,255,0.12)); -fx-background-radius: 12; }
+.kd-icon .icon { -fx-stroke: -hms-accent; }
+.kd-title { -fx-font-size: 20px; -fx-font-family: "Aileron Bold"; }
+.kd-value { -fx-font-size: 34px; -fx-font-family: "Aileron Bold"; }
+.kd-fact {
+    -fx-background-color: rgba(106,42,158,0.045);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(106,42,158,0.08);
+    -fx-border-radius: 12;
+    -fx-padding: 14 16;
+}
+.root.dark .kd-fact { -fx-background-color: rgba(255,255,255,0.04); -fx-border-color: rgba(255,255,255,0.07); }
+.kd-fact-value { -fx-font-size: 19px; -fx-font-family: "Aileron Bold"; }
+.kd-panel {
+    -fx-background-color: rgba(255,255,255,0.70);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(106,42,158,0.09);
+    -fx-border-radius: 14;
+    -fx-padding: 18 20;
+}
+.root.dark .kd-panel { -fx-background-color: rgba(255,255,255,0.035); -fx-border-color: rgba(255,255,255,0.07); }
+.kd-panel .card-title { -fx-cursor: default; }
+.kd-panel .card-title:hover { -fx-text-fill: -hms-ink; }
+.kd-goal-value { -fx-font-family: "Aileron Bold"; -fx-font-size: 14px; }
+.kd-progress-track { -fx-background-color: -hms-track; -fx-background-radius: 6; }
+.kd-progress-fill { -fx-background-color: linear-gradient(to right, #9b5be0, #c17cff); -fx-background-radius: 6; }
+.kd-progress-fill.kd-done { -fx-background-color: linear-gradient(to right, -hms-ok, #46b06a); }
+.kd-progress-text { -fx-font-family: "Aileron SemiBold"; -fx-font-size: 13px; }
+.kd-rank-row { -fx-padding: 3 0; }
+.kd-rank-day { -fx-font-size: 13px; -fx-text-fill: -hms-ink-2; }
+.kd-rank-value { -fx-font-size: 13px; -fx-font-family: "Aileron SemiBold"; }
+.kd-rank-track { -fx-background-color: -hms-track; -fx-background-radius: 5; }
+.kd-rank-fill { -fx-background-radius: 5; }
+.kd-rank-above { -fx-background-color: linear-gradient(to right, #9b5be0, #c17cff); }
+.kd-rank-below { -fx-background-color: -hms-idle; }
+
+/* calendar: the state written on each bar, under the guest's name */
+.stay-word { -fx-font-size: 10.5px; -fx-font-family: "Aileron SemiBold"; -fx-opacity: 0.85; }
+.stay-left .stay-word { -fx-text-fill: -hms-muted; }
+.stay-in .stay-word { -fx-text-fill: -hms-warn; }
+.stay-coming .stay-word { -fx-text-fill: -hms-ok-text; }
+
+/* rooms: the day ribbon above the doors */
+.day-chip {
+    -fx-background-color: rgba(255,255,255,0.55);
+    -fx-border-color: rgba(106,42,158,0.10);
+    -fx-border-radius: 12; -fx-background-radius: 12;
+    -fx-padding: 8 12; -fx-cursor: hand; -fx-min-width: 0;
+}
+.day-chip:hover { -fx-background-color: rgba(193,124,255,0.10); }
+.day-chip:selected { -fx-background-color: linear-gradient(to bottom, #8a45c9, #6a2a9e); -fx-border-color: transparent; }
+.day-chip:selected .label { -fx-text-fill: #ffffff; }
+.day-chip-today .day-chip-week { -fx-text-fill: -hms-accent; }
+.day-chip-week { -fx-font-size: 11px; -fx-text-fill: -hms-muted; -fx-font-family: "Aileron SemiBold"; }
+.day-chip-num { -fx-font-size: 15px; -fx-font-family: "Aileron Bold"; }
+.day-chip-free { -fx-font-size: 11px; }
+.day-chip-open { -fx-text-fill: -hms-ok-text; }
+.day-chip-full { -fx-text-fill: -hms-error; }
+.root.dark .day-chip { -fx-background-color: rgba(255,255,255,0.04); -fx-border-color: rgba(255,255,255,0.08); }
+.root.dark .day-chip:hover { -fx-background-color: rgba(193,124,255,0.12); }
+.root.dark .day-chip:selected { -fx-background-color: linear-gradient(to bottom, #c17cff, #9b5be0); }
+.root.dark .day-chip:selected .label { -fx-text-fill: #170714; }
+.date-note {
+    -fx-background-color: rgba(193,124,255,0.12); -fx-background-radius: 10;
+    -fx-padding: 8 12; -fx-font-size: 12.5px; -fx-text-fill: -hms-ink-2;
+}
+.date-pick { -fx-background-radius: 8; -fx-border-radius: 8; }
+.date-pick .text-field { -fx-background-color: transparent; -fx-font-size: 13px; }
+.stay-name { -fx-font-size: 12px; -fx-font-family: "Aileron Bold"; }
+.stay-left .stay-name { -fx-text-fill: -hms-muted; }
+.stay-in .stay-name { -fx-text-fill: -hms-warn; }
+.stay-coming .stay-name { -fx-text-fill: -hms-ok-text; }
+.root.dark .date-pick, .root.dark .date-pick .text-field { -fx-background-color: -hms-surface-2; -fx-text-fill: -hms-ink; }
+.root.dark .date-pick { -fx-border-color: -hms-line; }
+.root.dark .date-pick .arrow-button { -fx-background-color: transparent; }
+.root.dark .date-pick .arrow { -fx-background-color: -hms-ink-2; }
+
+/* the soft line chart (KPI analysis) */
+.liquid-grid { -fx-stroke: rgba(106,42,158,0.08); -fx-stroke-width: 1; }
+.liquid-base { -fx-stroke: rgba(106,42,158,0.16); -fx-stroke-width: 1; }
+.root.dark .liquid-grid { -fx-stroke: rgba(255,255,255,0.06); }
+.root.dark .liquid-base { -fx-stroke: rgba(255,255,255,0.12); }
+.liquid-axis { -fx-fill: -hms-muted; -fx-font-size: 12px; -fx-font-family: "Aileron"; }
+.liquid-axis-today { -fx-fill: -hms-ink; -fx-font-family: "Aileron Bold"; }
+.liquid-ref { -fx-stroke: -hms-muted; -fx-stroke-width: 1.4; -fx-opacity: 0.7; }
+.liquid-ref-label {
+    -fx-font-size: 11px; -fx-text-fill: -hms-ink-2;
+    -fx-background-color: rgba(255,255,255,0.85); -fx-background-radius: 999; -fx-padding: 3 9;
+    -fx-border-color: rgba(106,42,158,0.12); -fx-border-radius: 999;
+}
+.root.dark .liquid-ref-label { -fx-background-color: rgba(30,22,36,0.9); -fx-border-color: rgba(255,255,255,0.10); }
+.liquid-guide { -fx-stroke: rgba(106,42,158,0.25); -fx-stroke-width: 1; }
+.root.dark .liquid-guide { -fx-stroke: rgba(255,255,255,0.18); }
+.liquid-tip {
+    -fx-background-color: #1c0f22; -fx-background-radius: 12; -fx-padding: 8 12;
+    -fx-effect: dropshadow(gaussian, rgba(28,15,34,0.35), 16, 0, 0, 4);
+}
+.liquid-tip-day { -fx-text-fill: #cbb7d9; -fx-font-size: 11px; }
+.liquid-tip-value { -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-family: "Aileron Bold"; }
+.root.dark .liquid-tip { -fx-background-color: #f4ecfa; }
+.root.dark .liquid-tip-day { -fx-text-fill: #5b4a66; }
+.root.dark .liquid-tip-value { -fx-text-fill: #170714; }
+
+/* ================= v6: purple page in light mode, rounder shell ================= */
+/* The page behind the glass uses the brand colours: Sugar Pill #F8DAFF as the base,
+   Illicit Purple #C17CFF in soft fields, a touch of Raisin #170714 deep in one corner. */
+.root .app, .root .welcome {
+    -fx-background-color:
+        linear-gradient(to bottom right, #f6dcff 0%, #efd2fb 55%, #e9c9f8 100%),
+        radial-gradient(center 6% 0%, radius 60%, rgba(193,124,255,0.55) 0%, rgba(193,124,255,0) 100%),
+        radial-gradient(center 100% 10%, radius 55%, rgba(248,218,255,0.95) 0%, rgba(248,218,255,0) 100%),
+        radial-gradient(center 70% 105%, radius 65%, rgba(193,124,255,0.45) 0%, rgba(193,124,255,0) 100%),
+        radial-gradient(center 0% 100%, radius 45%, rgba(23,7,20,0.10) 0%, rgba(23,7,20,0) 100%);
+}
+
+/* rounder everywhere: the sidebar, cards and menu items share one soft corner */
+.sidebar { -fx-background-radius: 28; -fx-border-radius: 28, 27; }
+.card, .card:hover { -fx-background-radius: 22; -fx-border-radius: 22, 21; }
+.in-focus, .in-focus:hover { -fx-background-radius: 26; -fx-border-radius: 26, 25; }
+.nav-item, .nav-item:selected, .sidebar .nav-item:selected { -fx-background-radius: 14; }
+.venue-card { -fx-background-radius: 18; -fx-border-radius: 18; }
+.logo-tile { -fx-background-radius: 12; }
+.kd-panel { -fx-background-radius: 18; -fx-border-radius: 18; }
+.kd-fact { -fx-background-radius: 16; -fx-border-radius: 16; }
+.state-card { -fx-background-radius: 18; -fx-border-radius: 18; }
+.day-chip { -fx-background-radius: 16; -fx-border-radius: 16; }
+.search { -fx-background-radius: 14; -fx-border-radius: 14; }
+.primary-button, .soft-button, .white-button, .mini-button { -fx-background-radius: 12; -fx-border-radius: 12; }

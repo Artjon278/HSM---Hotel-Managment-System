@@ -75,7 +75,7 @@ public final class SampleDashboardService implements DashboardService {
                 List.of(new Kpi("Rezervime të reja", "184", Icon.CALENDAR, up("6,2%"), VS_LAST_WEEK, List.of(20, 22, 21, 25, 24, 30, 42)),
                         new Kpi("Mysafirë sot", "236", Icon.CHECK_IN, up("4,1%"), VS_LAST_MONDAY, List.of(180, 196, 170, 210, 228, 260, 236)),
                         new Kpi("Llogari të mbyllura", "142", Icon.CHECK_OUT, down("2,3%"), VS_LAST_MONDAY, List.of(150, 148, 151, 146, 145, 143, 142)),
-                        new Kpi("Të ardhurat", "486.000 L", Icon.CASH, up("5,7%"), VS_LAST_WEEK, List.of(60, 64, 62, 68, 70, 75, 80))),
+                        new Kpi("Të ardhurat", "486.000 L", Icon.CASH, up("5,7%"), VS_LAST_WEEK, List.of(61, 65, 63, 69, 71, 76, 81))),
                 new Occupancy("Gjendja e tavolinave", "36 tavolina", List.of(
                         new Segment("Të zëna", 18, Tone.ACCENT), new Segment("Të rezervuara", 6, Tone.BUTTON),
                         new Segment("Të lira", 10, Tone.FREE), new Segment("Për pastrim", 2, Tone.IDLE))),
@@ -105,10 +105,10 @@ public final class SampleDashboardService implements DashboardService {
                         nav(Section.REGISTER), nav(Section.SHIFTS), manage(Section.MENU),
                         manage(Section.STOCK), manage(Section.STAFF), manage(Section.FINANCE),
                         manage(Section.REVIEWS)),
-                List.of(new Kpi("Porosi të reja", "412", Icon.ORDER, up("9,4%"), VS_LAST_MONDAY, List.of(48, 52, 50, 57, 55, 62, 66)),
+                List.of(new Kpi("Porosi të reja", "412", Icon.ORDER, up("9,4%"), VS_LAST_MONDAY, List.of(352, 371, 365, 388, 379, 401, 412)),
                         new Kpi("Tavolina të hapura", "14", Icon.CHECK_IN, new Trend("+2", true), "më shumë se dje", List.of(8, 10, 9, 11, 12, 12, 14)),
-                        new Kpi("Llogari të mbyllura", "388", Icon.CHECK_OUT, up("7,8%"), VS_LAST_MONDAY, List.of(44, 47, 46, 50, 53, 55, 58)),
-                        new Kpi("Të ardhurat", "214.000 L", Icon.CASH, down("1,9%"), VS_LAST_WEEK, List.of(34, 33, 35, 32, 31, 31, 30))),
+                        new Kpi("Llogari të mbyllura", "388", Icon.CHECK_OUT, up("7,8%"), VS_LAST_MONDAY, List.of(330, 347, 341, 360, 355, 372, 388)),
+                        new Kpi("Të ardhurat", "214.000 L", Icon.CASH, down("1,9%"), VS_LAST_WEEK, List.of(32, 31, 33, 30, 30, 29, 29))),
                 new Occupancy("Gjendja e tavolinave", "28 tavolina", List.of(
                         new Segment("Të zëna", 14, Tone.ACCENT), new Segment("Presin porosinë", 3, Tone.BUTTON),
                         new Segment("Të lira", 9, Tone.FREE), new Segment("Për pastrim", 2, Tone.IDLE))),
@@ -140,7 +140,7 @@ public final class SampleDashboardService implements DashboardService {
                 List.of(new Kpi("Klientë sot", "38", Icon.USER, up("6,1%"), VS_LAST_MONDAY, List.of(28, 31, 30, 33, 34, 36, 38)),
                         new Kpi("Me termin", "24", Icon.CALENDAR, up("4,0%"), VS_LAST_MONDAY, List.of(18, 19, 20, 21, 22, 23, 24)),
                         new Kpi("Pa termin", "14", Icon.CHECK_IN, down("2,0%"), VS_LAST_MONDAY, List.of(16, 15, 15, 14, 15, 14, 14)),
-                        new Kpi("Të ardhurat", "46.500 L", Icon.CASH, up("5,2%"), VS_LAST_WEEK, List.of(36, 38, 40, 41, 42, 44, 46))),
+                        new Kpi("Të ardhurat", "46.500 L", Icon.CASH, up("5,2%"), VS_LAST_MONDAY, List.of(72, 76, 80, 82, 84, 88, 93))),
                 new Occupancy("Gjendja e vendeve", "6 vende", List.of(
                         new Segment("Të zëna", 4, Tone.ACCENT), new Segment("Të lira", 2, Tone.FREE))),
                 new Revenue(MONTHS, List.of(0.9, 1.0, 1.1, 1.05, 1.2, 1.35), 2,

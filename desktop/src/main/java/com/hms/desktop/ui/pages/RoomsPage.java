@@ -7,10 +7,15 @@ import com.hms.desktop.ui.Icons;
 import com.hms.desktop.ui.kit.Kit;
 import com.hms.desktop.ui.kit.Kit.Tone;
 import com.hms.desktop.ui.pages.HotelData.*;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 import java.time.format.DateTimeFormatter;
@@ -20,8 +25,8 @@ import java.util.function.Consumer;
 import static com.hms.desktop.ui.Ui.*;
 
 /**
- * Dhomat: every room is a plain tile with a small state dot (green free, red taken, yellow booked
- * for today, grey waiting for a clean), floor by floor.
+ * Dhomat: every room is a door, coloured by its state (green free, red taken, yellow booked
+ * for today, grey waiting for a clean), floor by floor. A door opens a little under the mouse.
  * Click one to see the guest and what to do next; that card stays in view while scrolling.
  */
 final class RoomsPage {
@@ -40,31 +45,63 @@ final class RoomsPage {
         Room[] selected = {h.rooms.stream().filter(r -> r.state == RoomState.RESERVED).findFirst().orElse(null)};
         Runnable[] render = new Runnable[1];
         HBox stateCards = new HBox(12);
+        // the day the doors show: today by default, any day ahead or behind from the ribbon
+        java.time.LocalDate[] date = {HotelData.TODAY};
+        java.time.LocalDate[] ribbonStart = {HotelData.TODAY};
+        if (Integer.getInteger("hms.roomday") != null) date[0] = HotelData.TODAY.plusDays(Integer.getInteger("hms.roomday")); // check flag
+        HBox ribbon = new HBox(8);
+        Label dayNote = label("", "date-note");
+        boolean[] syncing = {false};
+        DatePicker[] pickRef = {null};
+        dayNote.setWrapText(true);
 
         render[0] = () -> {
             floors.getChildren().clear();
             for (int f = 1; f <= 4; f++) {
                 if (floor[0] != 0 && floor[0] != f) continue;
                 final int fl = f;
-                List<Room> here = h.rooms.stream().filter(r -> r.floor == fl && shown.contains(r.state)
-                        && Kit.matches(query[0], r.number, r.kind, h.current(r).map(s -> s.guest).orElse(""))).toList();
+                java.time.LocalDate d = date[0];
+                List<Room> here = h.rooms.stream().filter(r -> r.floor == fl && shown.contains(stateOn(h, r, d))
+                        && Kit.matches(query[0], r.number, r.kind, guestOn(h, r, d))).toList();
                 if (here.isEmpty()) continue;
-                long free = h.rooms.stream().filter(r -> r.floor == fl && r.state == RoomState.FREE).count();
+                long free = h.rooms.stream().filter(r -> r.floor == fl && stateOn(h, r, d) == RoomState.FREE).count();
                 FlowPane doors = new FlowPane(14, 16);
                 for (Room r : here) {
-                    doors.getChildren().add(door(r, r == selected[0], () -> {
+                    Room shownRoom = d.equals(HotelData.TODAY) ? r : new Room(r.number, r.kind, r.floor, r.beds, r.price, stateOn(h, r, d));
+                    Node dn = door(shownRoom, r == selected[0], () -> {
                         selected[0] = r;
-                        show(detail, r, go, render[0]);
                         render[0].run();
-                    }));
+                    });
+                    if (!d.equals(HotelData.TODAY)) {
+                        Stay on = stayOn(h, r, d);
+                        Tooltip t = new Tooltip(on != null ? on.guest + " · " + DAY.format(on.from) + " – " + DAY.format(on.to)
+                                : "E lirë më " + DAY.format(d) + " · " + Kit.lek(r.price) + " nata");
+                        t.setShowDelay(Duration.millis(350));
+                        Tooltip.install(dn, t);
+                    }
+                    doors.getChildren().add(dn);
                 }
                 HBox head = new HBox(10, label("Kati " + f, "floor-title"), Kit.pill(free + " të lira", free > 0 ? Tone.OK : Tone.NEUTRAL));
                 head.setAlignment(Pos.CENTER_LEFT);
                 floors.getChildren().add(new VBox(12, head, doors));
             }
             if (floors.getChildren().isEmpty()) floors.getChildren().add(Kit.empty("Asnjë dhomë", "Provo një filtër tjetër."));
-            paintStateCards(stateCards, h, shown, render[0]);
-            if (selected[0] != null) show(detail, selected[0], go, render[0]);
+            paintStateCards(stateCards, h, shown, render[0], date[0]);
+            paintRibbon(ribbon, h, date, ribbonStart, render[0]);
+            boolean today = date[0].equals(HotelData.TODAY);
+            dayNote.setText(today ? "" : "Po shikon dhomat për " + LONG.format(date[0])
+                    + ". Check-in, check-out dhe pastrimi bëhen te “Sot”.");
+            if (pickRef[0] != null && !date[0].equals(pickRef[0].getValue())) {
+                syncing[0] = true;
+                pickRef[0].setValue(date[0]);
+                syncing[0] = false;
+            }
+            dayNote.setVisible(!today);
+            dayNote.setManaged(!today);
+            if (selected[0] != null) {
+                if (today) show(detail, selected[0], go, render[0]);
+                else showOn(detail, selected[0], date[0], () -> { date[0] = HotelData.TODAY; ribbonStart[0] = HotelData.TODAY; render[0].run(); });
+            }
         };
         render[0].run();
 
@@ -72,20 +109,127 @@ final class RoomsPage {
             floor[0] = c.startsWith("Kati") ? Integer.parseInt(c.substring(5)) : 0;
             render[0].run();
         });
-        VBox left = card(18, Layouts.toolbar(floorChips, legend()), floors);
+        Button back = Kit.button(null, Icon.CHEVRON_LEFT, "white-button");
+        back.getStyleClass().add("icon-button");
+        back.setAccessibleText("Ditët para");
+        back.setOnAction(e -> { ribbonStart[0] = ribbonStart[0].minusDays(7); render[0].run(); });
+        Button fwd = Kit.button(null, Icon.CHEVRON_RIGHT, "white-button");
+        fwd.getStyleClass().add("icon-button");
+        fwd.setAccessibleText("Ditët pas");
+        fwd.setOnAction(e -> { ribbonStart[0] = ribbonStart[0].plusDays(7); render[0].run(); });
+        Button todayBtn = Kit.button("Sot", null, "soft-button");
+        todayBtn.setOnAction(e -> { date[0] = HotelData.TODAY; ribbonStart[0] = HotelData.TODAY; render[0].run(); });
+        DatePicker pick = new DatePicker(date[0]);
+        pick.getStyleClass().add("date-pick");
+        pick.setPrefWidth(140);
+        DateTimeFormatter dmy = DateTimeFormatter.ofPattern("d.M.yyyy");
+        pick.setConverter(new javafx.util.StringConverter<>() {
+            @Override public String toString(java.time.LocalDate d) { return d == null ? "" : dmy.format(d); }
+            @Override public java.time.LocalDate fromString(String t) {
+                try { return t == null || t.isBlank() ? null : java.time.LocalDate.parse(t.trim(), dmy); }
+                catch (java.time.format.DateTimeParseException ex) { return null; }
+            }
+        });
+        pick.setPromptText("Zgjidh datën");
+        pickRef[0] = pick;
+        pick.setOnAction(e -> {
+            if (syncing[0] || pick.getValue() == null) return;
+            date[0] = pick.getValue();
+            ribbonStart[0] = date[0];
+            render[0].run();
+        });
+        for (Node n : ribbon.getChildren()) HBox.setHgrow(n, Priority.ALWAYS);
+        HBox.setHgrow(ribbon, Priority.ALWAYS);
+        HBox dateHead = new HBox(8, new VBox(2, label("Data", "card-title"), label("Dyert tregojnë gjendjen për ditën që zgjedh", "muted-small")),
+                hgrow(), back, fwd, todayBtn, pick);
+        dateHead.setAlignment(Pos.CENTER_LEFT);
+        VBox dateBox = new VBox(12, dateHead, ribbon, dayNote);
+        VBox left = card(18, dateBox, new Separator(), Layouts.toolbar(floorChips, legend()), floors);
         VBox view = new VBox(16, stateCards, new Columns(HomePage.STACK, new double[]{8, 4}, left, detail));
         return PageSpec.of("Dhomat", view)
                 .search("Kërko dhomë ose mysafir…", q -> { query[0] = q; render[0].run(); })
                 .action("Rezervim i ri", () -> go.accept(Section.RESERVATIONS));
     }
 
+    static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE, d MMMM", Kit.SQ);
+
+    /** The stay that holds the room on the night of {@code d}, if any. */
+    static Stay stayOn(HotelData h, Room r, java.time.LocalDate d) {
+        return h.stays.stream().filter(s -> s.room.equals(r.number) && s.state != StayState.CANCELLED
+                && !s.from.isAfter(d) && s.to.isAfter(d)).findFirst().orElse(null);
+    }
+
+    /** Today: the room's live state. Another day: taken if a guest is (or was) in it, booked if one is coming, else free. */
+    static RoomState stateOn(HotelData h, Room r, java.time.LocalDate d) {
+        if (d.equals(HotelData.TODAY)) return r.state;
+        Stay s = stayOn(h, r, d);
+        if (s == null) return RoomState.FREE;
+        return s.state == StayState.IN_HOUSE || s.state == StayState.LEFT ? RoomState.OCCUPIED : RoomState.RESERVED;
+    }
+
+    private static String guestOn(HotelData h, Room r, java.time.LocalDate d) {
+        if (d.equals(HotelData.TODAY)) return h.current(r).map(s -> s.guest).orElse("");
+        Stay s = stayOn(h, r, d);
+        return s == null ? "" : s.guest;
+    }
+
+    /** Seven days as chips: weekday, date and how many rooms are free that night. */
+    private static void paintRibbon(HBox ribbon, HotelData h, java.time.LocalDate[] date, java.time.LocalDate[] start, Runnable render) {
+        ribbon.getChildren().clear();
+        DateTimeFormatter wd = DateTimeFormatter.ofPattern("EEE", Kit.SQ);
+        for (int i = 0; i < 7; i++) {
+            java.time.LocalDate d = start[0].plusDays(i);
+            long free = h.rooms.stream().filter(r -> stateOn(h, r, d) == RoomState.FREE).count();
+            String w = wd.format(d);
+            Label top = label(d.equals(HotelData.TODAY) ? "Sot" : w.substring(0, 1).toUpperCase(Kit.SQ) + w.substring(1).replace(".", ""), "day-chip-week");
+            Label num = label(d.getDayOfMonth() + " " + DateTimeFormatter.ofPattern("MMM", Kit.SQ).format(d).replace(".", ""), "day-chip-num");
+            Label f = label(free + " të lira", "day-chip-free", free == 0 ? "day-chip-full" : "day-chip-open");
+            VBox c = new VBox(1, top, num, f);
+            c.setAlignment(Pos.CENTER_LEFT);
+            c.setMinWidth(Region.USE_PREF_SIZE);
+            ToggleButton b = new ToggleButton(null, c);
+            b.getStyleClass().add("day-chip");
+            if (d.equals(HotelData.TODAY)) b.getStyleClass().add("day-chip-today");
+            b.setSelected(d.equals(date[0]));
+            b.setMaxWidth(Double.MAX_VALUE);
+            b.setAlignment(Pos.CENTER_LEFT);
+            b.setAccessibleText(LONG.format(d) + ", " + free + " dhoma të lira");
+            HBox.setHgrow(b, Priority.ALWAYS);
+            b.setOnAction(e -> { date[0] = d; render.run(); });
+            ribbon.getChildren().add(b);
+        }
+    }
+
+    /** The room on another day: who holds it then, or that it is free, and when it is taken next. */
+    static void showOn(Layouts.Detail detail, Room r, java.time.LocalDate d, Runnable backToToday) {
+        HotelData h = HotelData.get();
+        RoomState st = stateOn(h, r, d);
+        HBox top = new HBox(10, label("Dhoma " + r.number, "detail-title"), hgrow(), Kit.pill(st.label, st.tone));
+        top.setAlignment(Pos.CENTER_LEFT);
+        Label when = label(LONG.format(d).substring(0, 1).toUpperCase(Kit.SQ) + LONG.format(d).substring(1), "muted");
+        VBox info = new VBox(8, Kit.kv("Lloji", r.kind + " · " + r.beds + (r.beds == 1 ? " shtrat" : " shtretër")),
+                Kit.kv("Çmimi për natë", Kit.lek(r.price)), Kit.kv("Kati", String.valueOf(r.floor)));
+        List<Node> nodes = new ArrayList<>(List.of(top, when, info, new Separator()));
+        Stay s = stayOn(h, r, d);
+        if (s != null) {
+            nodes.add(guestBlock(s));
+        } else {
+            Optional<Stay> after = h.stays.stream().filter(x -> x.room.equals(r.number) && x.state != StayState.CANCELLED && x.from.isAfter(d))
+                    .min(Comparator.comparing(x -> x.from));
+            nodes.add(statusLine(Icon.CHECK, after.map(x -> "E lirë deri më " + DAY.format(x.from) + " (" + x.guest + ")")
+                    .orElse("E lirë, pa rezervime më pas")));
+        }
+        nodes.add(wide(Kit.button("Kthehu te sot", Icon.CALENDAR, "soft-button"), b -> backToToday.run()));
+        detail.show(nodes.toArray(Node[]::new));
+    }
+
     /** The four states as large toggles: count, a small door, and a click shows or hides them. */
-    private static void paintStateCards(HBox box, HotelData h, Set<RoomState> shown, Runnable render) {
+    private static void paintStateCards(HBox box, HotelData h, Set<RoomState> shown, Runnable render, java.time.LocalDate d) {
         box.getChildren().clear();
         for (RoomState st : RoomState.values()) {
             Region mini = new Region();
-            mini.getStyleClass().addAll("room-dot", "door-" + st.name().toLowerCase());
-            VBox text = new VBox(2, label(st.label, "stat-label"), Kit.countUp(label(String.valueOf(h.count(st)), "stat-value"), "rooms:" + st.label));
+            mini.getStyleClass().addAll("door-mini", "door-" + st.name().toLowerCase());
+            VBox text = new VBox(2, label(st.label, "stat-label"), Kit.countUp(label(String.valueOf(count(h, st, d)), "stat-value"), "rooms:" + st.label));
             HBox g = new HBox(14, mini, text);
             g.setAlignment(Pos.CENTER_LEFT);
             ToggleButton b = new ToggleButton(null, g);
@@ -93,7 +237,7 @@ final class RoomsPage {
             b.setSelected(shown.contains(st));
             b.setMaxWidth(Double.MAX_VALUE);
             b.setAlignment(Pos.CENTER_LEFT);
-            b.setAccessibleText(st.label + ": " + h.count(st) + (b.isSelected() ? ", shfaqen" : ", fshehur"));
+            b.setAccessibleText(st.label + ": " + count(h, st, d) + (b.isSelected() ? ", shfaqen" : ", fshehur"));
             Tooltip.install(b, new Tooltip(b.isSelected() ? "Kliko për t'i fshehur" : "Kliko për t'i shfaqur"));
             HBox.setHgrow(b, Priority.ALWAYS);
             b.setOnAction(e -> {
@@ -104,11 +248,15 @@ final class RoomsPage {
         }
     }
 
+    private static long count(HotelData h, RoomState st, java.time.LocalDate d) {
+        return h.rooms.stream().filter(r -> stateOn(h, r, d) == st).count();
+    }
+
     private static Node legend() {
         HBox l = new HBox(14);
         for (RoomState st : RoomState.values()) {
             Region d = new Region();
-            d.getStyleClass().addAll("room-dot", "door-" + st.name().toLowerCase());
+            d.getStyleClass().addAll("legend-door", "door-" + st.name().toLowerCase());
             HBox item = new HBox(6, d, label(st.label, "muted-small"));
             item.setAlignment(Pos.CENTER_LEFT);
             l.getChildren().add(item);
@@ -117,25 +265,135 @@ final class RoomsPage {
         return l;
     }
 
+    private static final double LEAF_W = 54, LEAF_H = 80;
+
     /**
-     * A room as a plain tile: the number, a small dot and word for its state, and its type.
-     * The tooltip says who is in it or what it costs.
+     * A modern flat door: a slim frame, the room behind, a leaf with two grooves, a bar handle and a
+     * number plate, and a small light above that shows the state. Under the mouse it answers by state:
+     * a free room opens wide (the room is lit), a booked one opens half, a taken one stays shut and its
+     * "Mos shqetëso" tag swings, a room waiting for a clean stays shut and its tag swings too.
      */
     static Node door(Room r, boolean selected, Runnable onClick) {
         String st = r.state.name().toLowerCase();
-        Region dot = new Region();
-        dot.getStyleClass().addAll("room-dot", "door-" + st);
-        Label number = label(r.number, "room-number");
-        HBox state = new HBox(6, dot, label(r.state.label, "room-state"));
-        state.setAlignment(Pos.CENTER_LEFT);
-        VBox box = new VBox(6, number, state, label(r.kind, "muted-small"));
-        box.getStyleClass().add("room-tile");
-        if (selected) box.getStyleClass().add("room-selected");
+
+        Region inside = new Region();
+        inside.getStyleClass().addAll("door-inside", "door-inside-" + st);
+        Region floorLight = new Region();
+        floorLight.getStyleClass().add("door-floor-light");
+        floorLight.setMaxHeight(14);
+        StackPane.setAlignment(floorLight, Pos.BOTTOM_CENTER);
+        floorLight.setOpacity(0);
+        StackPane room = new StackPane(inside, floorLight);
+
+        // the leaf
+        Region groove1 = new Region(), groove2 = new Region();
+        groove1.getStyleClass().add("door-groove");
+        groove2.getStyleClass().add("door-groove");
+        groove1.setPrefSize(LEAF_W - 18, 26);
+        groove2.setPrefSize(LEAF_W - 18, 26);
+        groove1.setMaxSize(LEAF_W - 18, 26);
+        groove2.setMaxSize(LEAF_W - 18, 26);
+        StackPane.setAlignment(groove1, Pos.TOP_CENTER);
+        StackPane.setAlignment(groove2, Pos.BOTTOM_CENTER);
+        StackPane.setMargin(groove1, new javafx.geometry.Insets(24, 0, 0, 0));
+        StackPane.setMargin(groove2, new javafx.geometry.Insets(0, 0, 8, 0));
+        Label plate = label(r.number, "door-number");
+        StackPane.setAlignment(plate, Pos.TOP_CENTER);
+        StackPane.setMargin(plate, new javafx.geometry.Insets(6, 0, 0, 0));
+        Region handle = new Region();
+        handle.getStyleClass().add("door-handle");
+        handle.setMaxSize(3, 18);
+        handle.setPrefSize(3, 18);
+        StackPane.setAlignment(handle, Pos.CENTER_RIGHT);
+        StackPane.setMargin(handle, new javafx.geometry.Insets(5, 6, 0, 0));
+        StackPane leaf = new StackPane(groove1, groove2, plate, handle);
+        leaf.getStyleClass().addAll("door-leaf", "door-" + st);
+        leaf.setMinSize(LEAF_W, LEAF_H);
+        leaf.setPrefSize(LEAF_W, LEAF_H);
+        leaf.setMaxSize(LEAF_W, LEAF_H);
+        StackPane.setAlignment(leaf, Pos.TOP_LEFT);
+
+        // the tag on the handle, for rooms that should stay closed
+        Label tag = null;
+        if (r.state == RoomState.OCCUPIED || r.state == RoomState.DIRTY) {
+            tag = label(r.state == RoomState.OCCUPIED ? "Mos\nshqetëso" : "Për\npastrim", "door-tag", "door-tag-" + st);
+            tag.setAlignment(Pos.CENTER);
+            tag.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+            tag.setMinSize(30, 22);
+            tag.setMaxSize(30, 22);
+            StackPane.setAlignment(tag, Pos.CENTER_RIGHT);
+            StackPane.setMargin(tag, new javafx.geometry.Insets(32, -9, 0, 0));
+        }
+
+        StackPane frame = new StackPane(room, leaf);
+        if (tag != null) frame.getChildren().add(tag);
+        frame.getStyleClass().add("door-frame");
+        if (selected) frame.getStyleClass().add("door-selected");
+        frame.setMinSize(LEAF_W + 8, LEAF_H + 8);
+        frame.setPrefSize(LEAF_W + 8, LEAF_H + 8);
+        frame.setMaxSize(LEAF_W + 8, LEAF_H + 8);
+
+        Region lamp = new Region();
+        lamp.getStyleClass().addAll("door-lamp", "door-lamp-" + st);
+        lamp.setMinSize(14, 3);
+        lamp.setMaxSize(14, 3);
+
+        Label state = label(r.state.label, "door-state", "door-state-" + st);
+        Label kind = label(r.kind, "muted-small");
+        VBox box = new VBox(5, lamp, frame, state, kind);
+        box.setAlignment(Pos.TOP_CENTER);
+        box.getStyleClass().add("door");
         box.setFocusTraversable(true);
         box.setAccessibleRole(javafx.scene.AccessibleRole.BUTTON);
         box.setAccessibleText("Dhoma " + r.number + ", " + r.state.label);
-        box.setPrefWidth(112);
-        box.setMinWidth(112);
+        box.setPrefWidth(80);
+
+        // the swing: a perspective so the leaf comes towards you as it opens
+        javafx.beans.property.DoubleProperty open = new javafx.beans.property.SimpleDoubleProperty(0);
+        javafx.scene.effect.ColorAdjust shade = new javafx.scene.effect.ColorAdjust();
+        javafx.scene.effect.PerspectiveTransform pt = new javafx.scene.effect.PerspectiveTransform();
+        pt.setInput(shade);
+        Runnable apply = () -> {
+            double p = open.get();
+            if (p <= 0.001) { leaf.setEffect(null); floorLight.setOpacity(0); return; }
+            double right = LEAF_W * (1 - 0.86 * p);
+            double lift = 7 * p;
+            pt.setUlx(0); pt.setUly(0);
+            pt.setLlx(0); pt.setLly(LEAF_H);
+            pt.setUrx(right); pt.setUry(-lift);
+            pt.setLrx(right); pt.setLry(LEAF_H + lift);
+            shade.setBrightness(-0.28 * p);
+            leaf.setEffect(pt);
+            floorLight.setOpacity(p);
+        };
+        open.addListener((o, x, y) -> apply.run());
+
+        double target = switch (r.state) { case FREE -> 1.0; case RESERVED -> 0.5; default -> 0; };
+        Timeline[] anim = {null};
+        Label swingTag = tag;
+        javafx.scene.transform.Rotate tagTurn = new javafx.scene.transform.Rotate(0, 15, 0);
+        if (swingTag != null) swingTag.getTransforms().add(tagTurn);
+        box.setOnMouseEntered(e -> {
+            if (anim[0] != null) anim[0].stop();
+            if (target > 0) {
+                anim[0] = new Timeline(new KeyFrame(Duration.millis(380), new KeyValue(open, target, Interpolator.SPLINE(0.2, 0.8, 0.2, 1))));
+            } else {
+                // stays shut: the tag swings and the door gives a small locked shake
+                anim[0] = new Timeline(
+                        new KeyFrame(Duration.ZERO, new KeyValue(tagTurn.angleProperty(), 0), new KeyValue(frame.translateXProperty(), 0)),
+                        new KeyFrame(Duration.millis(90), new KeyValue(tagTurn.angleProperty(), 14), new KeyValue(frame.translateXProperty(), 1.5)),
+                        new KeyFrame(Duration.millis(200), new KeyValue(tagTurn.angleProperty(), -10), new KeyValue(frame.translateXProperty(), -1.5)),
+                        new KeyFrame(Duration.millis(320), new KeyValue(tagTurn.angleProperty(), 6), new KeyValue(frame.translateXProperty(), 0.8)),
+                        new KeyFrame(Duration.millis(460), new KeyValue(tagTurn.angleProperty(), 0, Interpolator.EASE_OUT), new KeyValue(frame.translateXProperty(), 0)));
+            }
+            anim[0].play();
+        });
+        box.setOnMouseExited(e -> {
+            if (target <= 0) return;
+            if (anim[0] != null) anim[0].stop();
+            anim[0] = new Timeline(new KeyFrame(Duration.millis(260), new KeyValue(open, 0, Interpolator.EASE_IN)));
+            anim[0].play();
+        });
         box.setOnMouseClicked(e -> { box.requestFocus(); onClick.run(); });
         box.setOnKeyPressed(e -> {
             switch (e.getCode()) {
@@ -143,6 +401,7 @@ final class RoomsPage {
                 default -> { }
             }
         });
+        if (Boolean.getBoolean("hms.doors")) open.set(target); // check flag: show every door as under the mouse
         String tip = HotelData.get().current(r).map(s -> s.guest + " · " + DAY.format(s.from) + " – " + DAY.format(s.to))
                 .orElse(r.state == RoomState.FREE ? "E lirë · " + Kit.lek(r.price) + " nata" : r.state.label);
         Tooltip t = new Tooltip(tip);

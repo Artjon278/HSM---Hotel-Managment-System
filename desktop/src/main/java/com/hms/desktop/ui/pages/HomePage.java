@@ -30,7 +30,18 @@ final class HomePage extends VBox {
         // staff do not see the money
         var shown = d.kpis().stream().filter(k -> owner || k.icon() != com.hms.desktop.model.Icon.CASH).toList();
         for (int i = 0; i < shown.size(); i++) {
-            kpis.add(new KpiCard(shown.get(i), i == 0), i, 0);
+            Dashboard.Kpi k = shown.get(i);
+            Runnable openK = () -> com.hms.desktop.ui.cards.KpiDetail.show(k, d.activity().days());
+            KpiCard kc = new KpiCard(k, i == 0);
+            if (com.hms.desktop.ui.cards.KpiDetail.canOpen(k)) kc.onOpen(openK);
+            kpis.add(kc, i, 0);
+            // check flag: -Dhms.kpi=<index> opens that card's detail once the window is up
+            if (String.valueOf(i).equals(System.getProperty("hms.kpi"))) {
+                System.clearProperty("hms.kpi");
+                var later = new javafx.animation.PauseTransition(javafx.util.Duration.millis(900));
+                later.setOnFinished(e -> openK.run());
+                later.play();
+            }
         }
         int full = shown.size();
         layoutKpis(full);

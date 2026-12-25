@@ -83,7 +83,7 @@ public final class Picture {
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Foto", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
         File f = fc.showOpenDialog(owner.getScene() == null ? null : owner.getScene().getWindow());
         if (f == null) return Optional.empty();
-        Image img = new Image(f.toURI().toString(), 600, 600, true, true);
+        Image img = new Image(f.toURI().toString(), 2048, 2048, true, true); // sharp on 4K screens (2x and 3x scale)
         return img.isError() ? Optional.empty() : Optional.of(img);
     }
 

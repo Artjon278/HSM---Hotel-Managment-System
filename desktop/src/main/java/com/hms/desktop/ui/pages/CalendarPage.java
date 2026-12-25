@@ -87,7 +87,7 @@ final class CalendarPage {
             floor[0] = c.startsWith("Kati") ? Integer.parseInt(c.substring(5)) : 0;
             render[0].run();
         });
-        HBox legend = new HBox(16, legendItem("stay-left", "Ka ikur"), legendItem("stay-in", "Brenda tani"), legendItem("stay-coming", "Pritet të vijë"));
+        HBox legend = new HBox(16, legendItem("stay-left", "Mbaruar"), legendItem("stay-in", "Brenda"), legendItem("stay-coming", "Rezervuar"));
         legend.setAlignment(Pos.CENTER_LEFT);
 
         HBox bar = new HBox(16, nav, hgrow(), legend);
@@ -165,7 +165,27 @@ final class CalendarPage {
                 case IN_HOUSE -> "stay-in";
                 default -> "stay-coming";
             };
-            Label bar = label(s.guest, "stay-bar", cls);
+            Label bar = label(null, "stay-bar", cls);
+            Label nameL = label(s.guest, "stay-name");
+            nameL.setMinWidth(0);
+            nameL.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
+            // the state is written on the bar too, under the name
+            Label word = label(switch (s.state) {
+                case LEFT -> "Mbaruar";
+                case IN_HOUSE -> "Brenda";
+                case PENDING -> "Pa konfirmuar";
+                default -> "Rezervuar";
+            }, "stay-word");
+            word.setMinWidth(0);
+            word.setTextOverrun(javafx.scene.control.OverrunStyle.CLIP);
+            VBox lines = new VBox(1, nameL, word);
+            lines.setAlignment(Pos.CENTER_LEFT);
+            lines.setMinWidth(0);
+            bar.setGraphic(lines);
+            bar.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
+            bar.setAlignment(Pos.CENTER_LEFT);
+            bar.getProperties().put("name", nameL);
+            bar.getProperties().put("word", word);
             if (s == picked) bar.getStyleClass().add("stay-picked");
             if (s.state == StayState.PENDING) bar.getStyleClass().add("stay-pending");
             bar.setMinWidth(0);
@@ -209,8 +229,8 @@ final class CalendarPage {
 
         Days() {
             setMinWidth(0);
-            setPrefHeight(46);
-            setMinHeight(46);
+            setPrefHeight(56);
+            setMinHeight(56);
         }
 
         @Override
@@ -220,11 +240,15 @@ final class CalendarPage {
                 Node n = getChildren().get(i);
                 double[] s = spans.get(i);
                 boolean bar = n.getStyleClass().contains("stay-bar");
-                double pad = bar ? 7 : 0;
+                double pad = bar ? 6 : 0;
                 n.resizeRelocate(s[0] * w + (bar ? 2 : 0), pad, s[1] * w - (bar ? 4 : 0), h - pad * 2);
                 // a short stay shows initials ("E.H."); the full name is in the tooltip
                 if (bar && n instanceof Label l && l.getProperties().get("full") instanceof String full)
-                    l.setText(s[1] * w - 4 < 74 ? initials(full) : full);
+                {
+                    boolean narrow = s[1] * w - 4 < 74;
+                    if (l.getProperties().get("name") instanceof Label nl) nl.setText(narrow ? initials(full) : full);
+                    if (l.getProperties().get("word") instanceof Label wl) { wl.setVisible(!narrow); wl.setManaged(!narrow); }
+                }
             }
         }
     }

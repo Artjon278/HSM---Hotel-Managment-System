@@ -16,8 +16,9 @@ public class HmsApp extends Application {
 
     @Override
     public void start(Stage stage) {
-        for (String w : new String[]{"Regular", "Medium", "SemiBold", "Bold"}) {
-            Font.loadFont(HmsApp.class.getResourceAsStream("fonts/Figtree-" + w + ".ttf"), 14);
+        // Aileron (CC0): the app's typeface, Regular, SemiBold and Bold
+        for (String w : new String[]{"Regular", "Light", "SemiBold", "Bold"}) {
+            Font.loadFont(HmsApp.class.getResourceAsStream("fonts/Aileron-" + w + ".otf"), 14);
         }
 
         DashboardView view = new DashboardView(new SampleDashboardService());
@@ -25,7 +26,11 @@ public class HmsApp extends Application {
         Theme.get().bind(root);
         com.hms.desktop.ui.Focus.install(root);
 
-        int w = Integer.getInteger("hms.width", 1440), h = Integer.getInteger("hms.height", 900);
+        // a normal window, not the whole screen: about 82% of the free screen area, centred, at most 1440 x 900
+        javafx.geometry.Rectangle2D screen = javafx.stage.Screen.getPrimary().getVisualBounds();
+        int fitW = (int) Math.min(1440, Math.max(1100, screen.getWidth() * 0.82));
+        int fitH = (int) Math.min(900, Math.max(700, screen.getHeight() * 0.82));
+        int w = Integer.getInteger("hms.width", fitW), h = Integer.getInteger("hms.height", fitH);
         Scene scene = new Scene(root, w, h);
         scene.getStylesheets().add(Objects.requireNonNull(
                 HmsApp.class.getResource("styles/dashboard.css")).toExternalForm());
@@ -34,6 +39,9 @@ public class HmsApp extends Application {
         stage.setMinWidth(1100);
         stage.setMinHeight(700);
         stage.setScene(scene);
+        stage.setMaximized(false);
+        stage.setFullScreen(false);
+        stage.centerOnScreen();
         stage.show();
     }
 
