@@ -84,7 +84,7 @@ final class HousekeepingPage {
         render[0].run();
 
         HBox chips = Kit.chips(List.of("Të gjithë", "Mira", "Teuta", "Arta"), p -> { person[0] = p; render[0].run(); });
-        VBox view = new VBox(16, card(0, Layouts.toolbar(chips, label("Radha rregullohet vetë nga dhomat e zëna dhe largimet", "muted-small"))), body);
+        VBox view = new VBox(24, card(0, Layouts.toolbar(chips, label("Radha rregullohet vetë nga dhomat e zëna dhe largimet", "muted-small"))), body);
         return PageSpec.of("Pastrimi", view)
                 .action("Hap dhomat", () -> go.accept(Section.ROOMS));
     }

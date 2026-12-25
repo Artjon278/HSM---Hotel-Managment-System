@@ -144,8 +144,10 @@ final class RoomsPage {
                 hgrow(), back, fwd, todayBtn, pick);
         dateHead.setAlignment(Pos.CENTER_LEFT);
         VBox dateBox = new VBox(12, dateHead, ribbon, dayNote);
-        VBox left = card(18, dateBox, new Separator(), Layouts.toolbar(floorChips, legend()), floors);
-        VBox view = new VBox(16, stateCards, new Columns(HomePage.STACK, new double[]{8, 4}, left, detail));
+        HBox legendRow = (HBox) legend();
+        legendRow.setAlignment(Pos.CENTER_LEFT);
+        VBox left = card(18, dateBox, new Separator(), new VBox(12, floorChips, legendRow), floors);
+        VBox view = new VBox(24, stateCards, new Columns(HomePage.STACK, new double[]{8, 4}, left, detail));
         return PageSpec.of("Dhomat", view)
                 .search("Kërko dhomë ose mysafir…", q -> { query[0] = q; render[0].run(); })
                 .action("Rezervim i ri", () -> go.accept(Section.RESERVATIONS));

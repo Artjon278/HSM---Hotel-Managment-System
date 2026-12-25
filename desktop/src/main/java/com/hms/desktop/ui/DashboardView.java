@@ -50,7 +50,7 @@ public final class DashboardView extends BorderPane {
         this.service = service;
         getStyleClass().add("app");
 
-        page.setPadding(new Insets(16, 20, 24, 4));
+        page.setPadding(new Insets(24, 28, 40, 8));
         scroll.setFitToWidth(true);
         scroll.getStyleClass().add("page-scroll");
         // a new page grows while it lays out (tile grids, charts) and focus can pull the view down
@@ -59,7 +59,7 @@ public final class DashboardView extends BorderPane {
         scroll.addEventFilter(ScrollEvent.SCROLL, e -> pinTop = false);
         scroll.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> pinTop = false);
         scroll.addEventFilter(KeyEvent.KEY_PRESSED, e -> pinTop = false);
-        BorderPane.setMargin(sidebar, new Insets(16));
+        BorderPane.setMargin(sidebar, new Insets(20));
 
         String start = System.getProperty("hms.page");
         if (start != null) {

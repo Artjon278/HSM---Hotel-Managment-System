@@ -191,7 +191,7 @@ final class StockPage {
         lowOnly.setMinWidth(Region.USE_PREF_SIZE);
         lowOnly.setOnAction(e -> { onlyLow[0] = lowOnly.isSelected(); render[0].run(); });
         VBox gridCard = card(16, Layouts.toolbar(catChips, lowOnly), grid);
-        VBox view = new VBox(16, stats,
+        VBox view = new VBox(24, stats,
                 new Columns(HomePage.STACK, new double[]{4.2, 4.4, 3.6}, valueCard, usage, lowCard),
                 new Columns(HomePage.STACK, new double[]{8.4, 3.6}, gridCard, cart));
         return PageSpec.of("Stoku", view)

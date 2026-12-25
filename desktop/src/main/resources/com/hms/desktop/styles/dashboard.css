@@ -2016,3 +2016,56 @@
 .day-chip { -fx-background-radius: 16; -fx-border-radius: 16; }
 .search { -fx-background-radius: 14; -fx-border-radius: 14; }
 .primary-button, .soft-button, .white-button, .mini-button { -fx-background-radius: 12; -fx-border-radius: 12; }
+
+/* ================= v7: room to breathe, larger type, clear actions ================= */
+/* Type scale: 13.5 small notes, 15 body, 18 card titles, 30 page titles. Nothing readable is under 12.5px. */
+.root { -fx-font-size: 15px; }
+.page-title { -fx-font-size: 30px; -fx-font-family: "Aileron Bold"; }
+.header-date, .page-sub { -fx-font-size: 14px; }
+.card-title { -fx-font-size: 18px; }
+.section-title { -fx-font-size: 15px; -fx-text-fill: -hms-ink-2; -fx-font-family: "Aileron SemiBold"; }
+.muted { -fx-font-size: 15px; }
+.muted-small, .kpi-note, .task-meta, .bcard-note, .brand-sub, .venue-name, .coverage-gap, .coverage-ok,
+.always-on, .notes-day, .palette-group, .menu-header, .time-late, .typing, .tooltip, .th, .week-day,
+.room-state, .tile-state, .shift-chip, .times-pill, .liquid-axis, .kpi-open { -fx-font-size: 13.5px; }
+.kpi-change { -fx-font-size: 13.5px; }
+.bubble-time, .conv-channel, .channel, .note-time, .day-sep, .nav-group, .day-chip-week, .day-chip-free,
+.liquid-tip-day, .donut-unit, .axis-text, .axis-strong { -fx-font-size: 12.5px; }
+.stay-name { -fx-font-size: 13px; }
+.stay-word { -fx-font-size: 11.5px; }
+.kpi-label, .stat-label { -fx-font-size: 14.5px; }
+.kpi-value { -fx-font-size: 32px; }
+.stat-value { -fx-font-size: 28px; }
+.nav-text, .nav-item { -fx-font-size: 15px; }
+.nav-item { -fx-min-height: 42; -fx-padding: 0 14; }
+.nav-group { -fx-padding: 14 0 4 6; }
+.chip, .tab, .notes-tab { -fx-font-size: 14px; -fx-padding: 7 14; }
+.pill { -fx-font-size: 13px; -fx-padding: 3 10; }
+.label.detail-title { -fx-font-size: 22px; }
+.search, .text-field, .text-area, .combo-box, .date-pick { -fx-font-size: 14.5px; }
+.search { -fx-pref-height: 46; }
+
+/* cards: more air inside, the same edge for everything */
+.card, .card:hover { -fx-padding: 24 26; }
+.in-focus, .in-focus:hover { -fx-padding: 30 32; }
+.kd-panel { -fx-padding: 22 24; }
+.kd-fact { -fx-padding: 16 18; }
+
+/* actions: one clear main button, quieter secondary ones, all the same height */
+.primary-button {
+    -fx-pref-height: 46; -fx-min-height: 46;
+    -fx-padding: 0 22;
+    -fx-font-size: 15px; -fx-font-family: "Aileron Bold";
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(106,42,158,0.28), 14, 0, 0, 4);
+}
+.primary-button:hover { -fx-effect: dropshadow(gaussian, rgba(106,42,158,0.38), 18, 0, 0, 6); }
+.soft-button, .white-button {
+    -fx-pref-height: 42; -fx-min-height: 42;
+    -fx-padding: 0 18;
+    -fx-font-size: 14.5px; -fx-font-family: "Aileron SemiBold";
+    -fx-background-radius: 12; -fx-border-radius: 12;
+}
+.mini-button { -fx-pref-height: 34; -fx-min-height: 34; -fx-padding: 0 14; -fx-font-size: 13.5px; -fx-font-family: "Aileron SemiBold"; }
+.icon-button { -fx-padding: 0; -fx-pref-width: 42; -fx-min-width: 42; }
+.link-button { -fx-font-size: 14px; }

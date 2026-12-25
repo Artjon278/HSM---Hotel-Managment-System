@@ -120,7 +120,7 @@ final class ReviewsPage {
         VBox stars = card(12, Kit.head("Si ndahen yjet"), label("Kliko një rresht për t'i parë vetëm ato", "muted-small"), distribution);
         VBox listCard = card(16, Layouts.toolbar(filter, Kit.pill(waiting + " presin përgjigje", waiting > 0 ? Tone.WARN : Tone.OK)), list);
         VBox side = new VBox(16, stars, new ChartCard("Mesatarja çdo muaj", "Nga të gjitha platformat", trend));
-        VBox view = new VBox(16, platformRow, new Columns(HomePage.STACK, new double[]{8, 4.4}, listCard, side));
+        VBox view = new VBox(24, platformRow, new Columns(HomePage.STACK, new double[]{8, 4.4}, listCard, side));
         return PageSpec.of("Vlerësimet", view)
                 .search("Kërko në vlerësime…", q -> {
                     list.getChildren().forEach(n -> { n.setVisible(Kit.matches(q, String.valueOf(n.getUserData()))); n.setManaged(n.isVisible()); });

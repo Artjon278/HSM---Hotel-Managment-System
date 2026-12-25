@@ -126,7 +126,7 @@ final class BoardPages {
                 (person[0].equals(people.get(0)) || j.who.equals(person[0]) || j.sub.equals(person[0]))
                         && (query[0].isBlank() || j.title.toLowerCase(Locale.ROOT).contains(query[0].toLowerCase(Locale.ROOT))));
         HBox chips = Kit.chips(people, p -> { person[0] = p; apply.run(); });
-        VBox view = new VBox(16, stats, card(0, Layouts.toolbar(chips, label(jobs == restaurant
+        VBox view = new VBox(24, stats, card(0, Layouts.toolbar(chips, label(jobs == restaurant
                 ? (com.hms.desktop.data.Workspace.get().isOn(com.hms.desktop.model.Section.KITCHEN)
                     ? "\u201cPrano\u201d e çon porosinë te Kuzhina. Kur kuzhina e bën gati, del te \u201cGati\u201d."
                     : "Ekrani i kuzhinës është i fikur: kliko \u201cGati\u201d te karta kur pjatat dalin.")

@@ -153,7 +153,7 @@ final class MessagesPage {
                 Kit.stat("Pa lexuar", String.valueOf(threads.stream().mapToInt(t -> t.unread).sum()), "Mesazhe të reja", Tone.ACCENT),
                 Kit.stat("Koha e përgjigjes", "12 min", "Mesatarja e sotme", Tone.OK),
                 Kit.stat("Nga platformat", "4", "Booking, Airbnb, Expedia, WhatsApp", Tone.INFO));
-        VBox view = new VBox(16, stats, new Columns(1100, new double[]{3.6, 6, 3.2}, left, chat, guest));
+        VBox view = new VBox(24, stats, new Columns(1100, new double[]{4.4, 5.6, 3.4}, left, chat, guest));
         return PageSpec.of("Mesazhet", view)
                 .search("Kërko mysafir, dhomë…", q -> { query[0] = q; renderList[0].run(); })
                 .action("Mesazh i ri", () -> Kit.toast(view, "Zgjidh një mysafir nga Rezervimet për t'i shkruar"));

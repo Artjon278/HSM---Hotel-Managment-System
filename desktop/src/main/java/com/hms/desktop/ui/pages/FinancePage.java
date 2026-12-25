@@ -191,7 +191,7 @@ final class FinancePage {
 
         HBox period = Kit.chips(List.of("Ky muaj", "6 muajt e fundit"), p -> { half[0] = p.startsWith("6"); render[0].run(); });
         VBox expensesCard = card(14, Kit.head("Shpenzimet e dhjetorit", label("Shuma me minus del nga fitimi", "muted-small")), list);
-        VBox view = new VBox(16, card(0, Layouts.toolbar(period, label("Të gjitha shumat janë në lekë", "muted-small"))),
+        VBox view = new VBox(24, card(0, Layouts.toolbar(period, label("Të gjitha shumat janë në lekë", "muted-small"))),
                 summary, HomePage.section("Muaj pas muaji"), charts,
                 HomePage.section("Të ardhurat dhe shpenzimet"), breakdown, expensesCard);
         return PageSpec.of("Financat", view)

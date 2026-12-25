@@ -132,7 +132,7 @@ final class MenuPages {
         VBox side = card(14, Kit.head("Më të shiturat sot"), label("Kliko një për ta gjetur në menu", "muted-small"), best,
                 new Separator(), Kit.kv("Shitje nga menuja sot", Kit.lek(sales)), Kit.kv("Artikuj në menu", String.valueOf(dishes.size())));
         VBox main = card(16, Layouts.toolbar(catTabs, offCount), grid);
-        VBox view = new VBox(16, new Columns(HomePage.STACK, new double[]{8.6, 3.6}, main, side));
+        VBox view = new VBox(24, new Columns(HomePage.STACK, new double[]{8.6, 3.6}, main, side));
         return PageSpec.of("Menuja", view)
                 .search("Kërko pjatë, pije…", q -> { query[0] = q; render[0].run(); })
                 .action("Artikull i ri", () -> editDish(view, null, dishes, render[0]));
@@ -338,7 +338,7 @@ final class MenuPages {
         Node stats = Kit.stats(Kit.stat("Turni", "Ina Marku", "Hapur nga 07:00", Tone.OK),
                 Kit.stat("Në arkë", "48.200 L", "Para në dorë", Tone.ACCENT),
                 Kit.stat("Fatura sot", "186", null, Tone.INFO));
-        VBox view = new VBox(16, stats, new Columns(HomePage.STACK, new double[]{7, 4.4}, left, right));
+        VBox view = new VBox(24, stats, new Columns(HomePage.STACK, new double[]{7, 4.4}, left, right));
         PageSpec spec = PageSpec.of("Arka", view)
                 .action("Mbyll turnin", () -> Kit.toast(view, "Raporti i turnit u përgatit"));
         for (int i = 2; i <= 9; i++) {

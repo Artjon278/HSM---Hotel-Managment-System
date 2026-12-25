@@ -50,7 +50,7 @@ final class ServicePage {
 
     static PageSpec create(String business, Service sv) {
         State st = state(business, sv);
-        VBox view = new VBox(16);
+        VBox view = new VBox(24);
         TextField what = new TextField();
         Runnable[] render = new Runnable[1];
 

@@ -105,7 +105,7 @@ final class ReservationsPage {
         VBox listCard = card(14, Kit.head("Lista e rezervimeve", found), findBox, Layouts.toolbar(chips), tableScroll);
         listCard.getStyleClass().addListener((javafx.collections.ListChangeListener<String>) c ->
                 tableScroll.setPrefViewportHeight(listCard.getStyleClass().contains("in-focus") ? 620 : 560));
-        VBox view = new VBox(16, HomePage.section("Sot"), today,
+        VBox view = new VBox(24, HomePage.section("Sot"), today,
                 HomePage.section("Java që vjen"), charts(h),
                 new Columns(HomePage.STACK, new double[]{8, 4}, listCard, detail));
         return PageSpec.of("Rezervimet", view)

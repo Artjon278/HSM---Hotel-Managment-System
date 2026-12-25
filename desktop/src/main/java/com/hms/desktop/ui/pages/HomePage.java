@@ -23,9 +23,9 @@ final class HomePage extends VBox {
     private final GridPane kpis = new GridPane();
 
     HomePage(Dashboard d, java.util.function.Consumer<com.hms.desktop.model.Section> go) {
-        super(28);
-        kpis.setHgap(16);
-        kpis.setVgap(16);
+        super(32);
+        kpis.setHgap(24);
+        kpis.setVgap(24);
         boolean owner = com.hms.desktop.data.Workspace.get().role() == com.hms.desktop.model.Role.OWNER;
         // staff do not see the money
         var shown = d.kpis().stream().filter(k -> owner || k.icon() != com.hms.desktop.model.Icon.CASH).toList();
@@ -178,7 +178,7 @@ final class HomePage extends VBox {
 
     static Node section(String title) {
         Node l = label(title, "section-title");
-        VBox.setMargin(l, new Insets(0, 0, -4, 4));
+        VBox.setMargin(l, new Insets(8, 0, -12, 4));
         return l;
     }
 

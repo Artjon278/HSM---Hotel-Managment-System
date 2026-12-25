@@ -158,7 +158,7 @@ final class KitchenPage {
         HBox legend = new HBox(14, label("Koha e porosisë:", "muted-small"), timeDot("time-ok", "normale"),
                 timeDot("time-warn", "kujdes"), timeDot("time-late-dot", "vonë"), hgrow(), label("Tastet 1–9 çojnë porosinë përpara", "muted-small"));
         legend.setAlignment(Pos.CENTER_LEFT);
-        VBox view = new VBox(16, stats, card(12, Layouts.toolbar(limit, legend)), board, new ChartCard("Porositë sipas orës", "Sot, në kuzhinë", perHour));
+        VBox view = new VBox(24, stats, card(12, Layouts.toolbar(limit, legend)), board, new ChartCard("Porositë sipas orës", "Sot, në kuzhinë", perHour));
         PageSpec spec = PageSpec.of("Kuzhina", view)
                 .action("Shto porosi", () -> addTicket(view, list, render[0]));
         for (int i = 1; i <= 9; i++) {

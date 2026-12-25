@@ -10,7 +10,7 @@ import javafx.scene.layout.Region;
  */
 public final class Columns extends Region {
 
-    private static final double GAP = 16;
+    private static final double GAP = 24;
     /** Put this key in a card's properties to keep it at its own height instead of the row's. */
     public static final String OWN_HEIGHT = "columns.ownHeight";
 

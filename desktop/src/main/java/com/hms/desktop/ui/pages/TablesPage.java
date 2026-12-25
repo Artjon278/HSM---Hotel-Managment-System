@@ -261,7 +261,7 @@ final class TablesPage {
             legend.getChildren().add(it);
         }
         VBox floorCard = card(18, Kit.head("Salla", legend), floor);
-        VBox view = new VBox(16, stateCards);
+        VBox view = new VBox(24, stateCards);
         if (!cafe) {
             ScrollPane s = new ScrollPane(strip);
             s.getStyleClass().add("page-scroll");

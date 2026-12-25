@@ -126,7 +126,7 @@ final class StaffPage {
                 Kit.stat("Punojnë sot", String.valueOf(working), (people.size() - working) + " me pushim", Tone.OK),
                 Kit.stat("Rrogat e muajit", Kit.lek(payroll), "Bruto, me orët shtesë", Tone.INFO),
                 Kit.stat("Pa paguar", String.valueOf(people.stream().filter(p -> !p.paid).count()), "Paguhen më 30 dhj", Tone.WARN));
-        VBox view = new VBox(16, stats, tabs, body);
+        VBox view = new VBox(24, stats, tabs, body);
         return PageSpec.of("Stafi", view)
                 .search("Kërko punonjës…", q -> body.lookupAll(".person-card").forEach(n -> {
                     n.setVisible(Kit.matches(q, String.valueOf(n.getUserData())));
@@ -139,7 +139,7 @@ final class StaffPage {
     static PageSpec schedule(VenueType type) {
         List<Person> people = team(type);
         Label note = label("Orarin e cakton pronari. Për ndryshime, fol me të.", "muted");
-        VBox view = new VBox(16, card(0, Layouts.toolbar(Kit.pill("Java " + weekLabel(), Tone.ACCENT), note)), scheduleView(people, false, () -> {}));
+        VBox view = new VBox(24, card(0, Layouts.toolbar(Kit.pill("Java " + weekLabel(), Tone.ACCENT), note)), scheduleView(people, false, () -> {}));
         return PageSpec.of("Orari", view);
     }
 

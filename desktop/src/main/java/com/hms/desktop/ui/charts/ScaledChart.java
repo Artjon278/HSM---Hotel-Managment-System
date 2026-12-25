@@ -44,8 +44,11 @@ public abstract class ScaledChart extends Region {
         requestLayout();
     }
 
+    /** Text and lines never shrink below this: a narrow card gets a narrower drawing instead. */
+    private static final double MIN_SCALE = 0.86;
+
     private double scaleFor(double width) {
-        return Math.min(width / designWidth, MAX_SCALE);
+        return Math.max(MIN_SCALE, Math.min(width / designWidth, MAX_SCALE));
     }
 
     @Override
@@ -74,7 +77,7 @@ public abstract class ScaledChart extends Region {
         double w = getWidth();
         if (w <= 0) return;
         double k = scaleFor(w);
-        double logical = Math.max(designWidth, w / k);
+        double logical = Math.max(designWidth * 0.62, w / k);
         if (Math.abs(logical - drawnWidth) > 0.5) {
             content.getChildren().clear();
             draw(logical);

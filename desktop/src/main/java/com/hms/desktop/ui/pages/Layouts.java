@@ -31,7 +31,7 @@ final class Layouts {
     /** The side card that shows one selected item; pages fill it with {@link #show}. */
     static final class Detail extends VBox {
         Detail(String emptyText) {
-            super(14);
+            super(16);
             getStyleClass().addAll("card", "detail");
             setMinWidth(0);
             com.hms.desktop.ui.Sticky.install(this);

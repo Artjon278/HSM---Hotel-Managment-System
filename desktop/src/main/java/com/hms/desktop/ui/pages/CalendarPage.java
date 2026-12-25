@@ -95,7 +95,7 @@ final class CalendarPage {
         HBox floorRow = new HBox(12, floors, hgrow(), label("Tërhiq rezervimin për ta lëvizur, skajin për ta zgjatur", "muted-small"));
         floorRow.setAlignment(Pos.CENTER_LEFT);
         VBox calendar = card(16, bar, floorRow, grid);
-        VBox view = new VBox(16, summary(h), new Columns(1100, new double[]{9, 3.4}, calendar, detail));
+        VBox view = new VBox(24, summary(h), new Columns(1100, new double[]{9, 3.4}, calendar, detail));
         return PageSpec.of("Kalendari", view)
                 .search("Kërko mysafir ose dhomë…", q -> { query[0] = q; render[0].run(); })
                 .action("Rezervim i ri", () -> go.accept(Section.RESERVATIONS))
