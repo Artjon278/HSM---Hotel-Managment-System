@@ -25,7 +25,7 @@ import static com.hms.desktop.ui.Ui.*;
  * running out, and every item as a card with its picture, level and +/- buttons. Clicking a card
  * shows its week of use; "Porosit" puts it on the order list on the right.
  */
-final class StockPage {
+public final class StockPage {
 
     private StockPage() {}
 
@@ -50,6 +50,11 @@ final class StockPage {
 
     private static List<Integer> w(int... v) {
         return Arrays.stream(v).boxed().toList();
+    }
+
+    /** Names the setup form offers as quick picks: name, category, unit. Names only, no amounts. */
+    public static List<String[]> suggestions(VenueType type) {
+        return sample(type).stream().map(i -> new String[]{i.name, i.category, i.unit}).toList();
     }
 
     static List<Item> sample(VenueType type) {
@@ -102,8 +107,27 @@ final class StockPage {
         });
     }
 
+    /** The owner's own stock from the setup step, when they entered some; otherwise the examples. */
+    private static List<Item> items(VenueType type) {
+        var b = com.hms.desktop.data.Workspace.get().currentProperty().get();
+        var set = b == null ? null : com.hms.desktop.data.Workspace.get().setup(b);
+        if (set == null || set.stock.isEmpty()) return sample(type);
+        List<Item> known = sample(type);
+        List<Item> out = new java.util.ArrayList<>();
+        for (var x : set.stock) {
+            Item like = known.stream().filter(k -> k.name.equalsIgnoreCase(x.name())).findFirst().orElse(null);
+            int min = Math.max(0, x.min());
+            // max only sets how full the bar looks: twice the larger of what is there and the minimum
+            int max = Math.max(1, Math.max(x.qty(), min) * 2);
+            out.add(new Item(x.category() == null || x.category().isBlank() ? "Të tjera" : x.category(), x.name(),
+                    like != null ? like.icon : Icon.BOX, like != null ? like.tint : Tint.GREY, x.qty(), min, max, x.unit(),
+                    Math.max(0, x.price()), List.of(0, 0, 0, 0, 0, 0, 0)));
+        }
+        return out;
+    }
+
     static PageSpec create(VenueType type) {
-        List<Item> items = sample(type);
+        List<Item> items = items(type);
         Map<Item, Integer> order = new LinkedHashMap<>();
         List<String> cats = items.stream().map(i -> i.category).distinct().toList();
         String[] cat = {null};
@@ -134,6 +158,10 @@ final class StockPage {
             Item f = focus[0];
             List<Double> used = f.week.stream().map(Integer::doubleValue).toList();
             double max = Math.max(3, Math.ceil(used.stream().mapToDouble(Double::doubleValue).max().orElse(3) * 1.15 / 3) * 3);
+            if (used.stream().allMatch(v -> v == 0)) {
+                usage.getChildren().setAll(card(14, Kit.head("Përdorimi i javës: " + f.name),
+                        Kit.empty("Ende pa përdorim", "Shëno sasitë që dalin çdo ditë.")));
+            } else
             usage.getChildren().setAll(new ChartCard("Përdorimi i javës: " + f.name, "Sa " + f.unit + " dolën çdo ditë",
                     new Bars(List.of("Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"),
                             List.of(new Bars.Series("Të përdorura", "bar-a", used)), 0, max,
@@ -153,7 +181,8 @@ final class StockPage {
             long value = items.stream().mapToLong(i -> i.qty * i.unitPrice).sum();
             long low = items.stream().filter(Item::low).count();
             stats.getChildren().setAll(Kit.stats(
-                    Kit.stat("Vlera e stokut", Kit.lek(value), items.size() + " artikuj", Tone.ACCENT),
+                    Kit.stat("Vlera e stokut", Kit.lek(value), items.size() + " artikuj"
+                            + (items.stream().anyMatch(i -> i.unitPrice == 0) ? " · " + items.stream().filter(i -> i.unitPrice == 0).count() + " pa çmim" : ""), Tone.ACCENT),
                     Kit.stat("Po mbarojnë", String.valueOf(low), "Nën sasinë minimale", low > 0 ? Tone.WARN : Tone.OK),
                     Kit.stat("Kanë mbaruar", String.valueOf(items.stream().filter(i -> i.qty == 0).count()), "Porositi sot", Tone.DANGER),
                     Kit.stat("Lista e porosisë", String.valueOf(order.size()), order.isEmpty() ? "Bosh" : Kit.lek(orderTotal(order)), Tone.INFO)));
@@ -183,7 +212,9 @@ final class StockPage {
         HBox.setHgrow(legend, Priority.ALWAYS);
         HBox ringBody = new HBox(18, ring, legend);
         ringBody.setAlignment(Pos.CENTER_LEFT);
-        VBox valueCard = card(14, Kit.head("Vlera sipas kategorisë"), label("Kliko një pjesë për të parë vetëm atë", "muted-small"), ringBody);
+        VBox valueCard = worth == 0
+                ? card(14, Kit.head("Vlera sipas kategorisë"), Kit.empty("Pa çmime ende", "Shto çmimin e artikujve për të parë vlerën e stokut."))
+                : card(14, Kit.head("Vlera sipas kategorisë"), label("Kliko një pjesë për të parë vetëm atë", "muted-small"), ringBody);
         VBox lowCard = card(14, Kit.head("Po mbarojnë"), lowList);
 
         render[0].run();

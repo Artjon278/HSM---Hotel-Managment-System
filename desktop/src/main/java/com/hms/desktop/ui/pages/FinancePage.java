@@ -79,8 +79,30 @@ final class FinancePage {
         };
     }
 
+    /**
+     * With fixed costs from the setup step the page shows only what the owner entered: those costs
+     * this month, and no income until sales are recorded. Without them it keeps the examples.
+     */
+    private static Book bookFor(VenueType type) {
+        var biz = com.hms.desktop.data.Workspace.get().currentProperty().get();
+        var set = biz == null ? null : com.hms.desktop.data.Workspace.get().setup(biz);
+        if (set == null || set.costs.isEmpty()) return book(type);
+        List<Expense> month = set.costs.stream().map(c -> new Expense("01 dhj", c.name(), category(c.name()), c.amount())).toList();
+        return new Book(new long[6], new long[6], List.of(), List.of(), month);
+    }
+
+    private static String category(String cost) {
+        return switch (cost) {
+            case "Qiraja" -> "Qiraja";
+            case "Rrogat" -> "Rrogat";
+            case "Energjia", "Uji", "Interneti" -> "Energjia dhe shërbimet";
+            case "Taksat" -> "Taksat";
+            default -> "Të tjera";
+        };
+    }
+
     static PageSpec create(VenueType type) {
-        Book b = book(type);
+        Book b = bookFor(type);
         List<Expense> month = new ArrayList<>(b.month());
         boolean[] half = {false};
         VBox summary = new VBox();
@@ -141,7 +163,9 @@ final class FinancePage {
             HBox.setHgrow(srcLegend, Priority.ALWAYS);
             HBox srcBody = new HBox(20, ring, srcLegend);
             srcBody.setAlignment(Pos.CENTER_LEFT);
-            VBox incomeCard = card(16, Kit.head("Nga vijnë paratë", label("Dhjetor", "pill")), srcBody);
+            VBox incomeCard = monthIn == 0
+                    ? card(16, Kit.head("Nga vijnë paratë", label("Dhjetor", "pill")), Kit.empty("Ende pa të ardhura", "Do dalin këtu kur të shënosh shitjet e para."))
+                    : card(16, Kit.head("Nga vijnë paratë", label("Dhjetor", "pill")), srcBody);
             incomeCard.getStyleClass().add("money-card-in");
 
             Map<String, Long> byCat = new LinkedHashMap<>();

@@ -199,6 +199,40 @@ public final class Workspace {
         setMark("start-hidden:" + b.name());
     }
 
+    /** What the owner set up after adding the business (stock, contact, fixed costs); null when skipped. */
+    private final java.util.Map<Business, com.hms.desktop.model.Setup> setups = new java.util.HashMap<>();
+
+    public com.hms.desktop.model.Setup setup(Business b) {
+        com.hms.desktop.model.Setup s = setups.get(b);
+        if (s == null && !flagged) {
+            String raw = prefs.get("setup:" + b.name(), null);
+            if (raw != null) { s = com.hms.desktop.model.Setup.decode(raw); setups.put(b, s); }
+        }
+        if (s == null && flagged && Boolean.getBoolean("hms.setupdemo")) { s = demoSetup(b); setups.put(b, s); }
+        return s;
+    }
+
+    /** For a business about to be added; saved with it by add(). */
+    public void presetSetup(Business b, com.hms.desktop.model.Setup s) {
+        if (s == null || s.isEmpty()) setups.remove(b); else setups.put(b, s.copy());
+    }
+
+    /** Check runs only ({@code -Dhms.setupdemo=true}): what a user might type, to see the pages with it. */
+    private static com.hms.desktop.model.Setup demoSetup(Business b) {
+        com.hms.desktop.model.Setup s = new com.hms.desktop.model.Setup();
+        s.stock.add(new com.hms.desktop.model.Setup.Stock("Peshqirë banje", "Tekstile", "copë", 120, 60, 900));
+        s.stock.add(new com.hms.desktop.model.Setup.Stock("Shampo 30 ml", "Higjienë", "copë", 40, 100, -1));
+        s.stock.add(new com.hms.desktop.model.Setup.Stock("Kafe në kokrra", "Mëngjesi", "kg", 8, -1, 2200));
+        s.channels.add(new com.hms.desktop.model.Setup.Channel("WhatsApp", "+355 69 400 1200"));
+        s.channels.add(new com.hms.desktop.model.Setup.Channel("Email", "info@hotelvjosa.al"));
+        s.replies.add("Mirë se vini! Dhoma do jetë gati në 14:00.");
+        s.replies.add("Faleminderit për mesazhin, ju shkruajmë së shpejti.");
+        s.costs.add(new com.hms.desktop.model.Setup.Cost("Qiraja", 150_000));
+        s.costs.add(new com.hms.desktop.model.Setup.Cost("Rrogat", 640_000));
+        s.costs.add(new com.hms.desktop.model.Setup.Cost("Energjia", 90_000));
+        return s;
+    }
+
     public void showStart(Business b) {
         String k = "start-hidden:" + b.name();
         marks.remove(k);
@@ -206,11 +240,14 @@ public final class Workspace {
     }
 
     public void add(Business b) {
+        if (!flagged && setups.containsKey(b)) prefs.put("setup:" + b.name(), setups.get(b).encode());
         businesses.add(b);
         current.set(b);
     }
 
     public void remove(Business b) {
+        if (!flagged) prefs.remove("setup:" + b.name());
+        setups.remove(b);
         int i = businesses.indexOf(b);
         businesses.remove(b);
         if (current.get() == b) current.set(businesses.isEmpty() ? null : businesses.get(Math.max(0, i - 1)));

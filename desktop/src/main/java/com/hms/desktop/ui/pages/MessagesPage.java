@@ -93,6 +93,38 @@ final class MessagesPage {
             "Italisht", List.of("Benvenuti! La camera sarà pronta alle 14:00.", "La reception è aperta 24 ore su 24.",
                     "Il parcheggio è gratuito per gli ospiti.", "La colazione è servita dalle 07:00 alle 10:30.", "Lo sistemiamo subito."));
 
+    private static com.hms.desktop.model.Setup setup() {
+        var b = com.hms.desktop.data.Workspace.get().currentProperty().get();
+        return b == null ? null : com.hms.desktop.data.Workspace.get().setup(b);
+    }
+
+    private static List<String> ownReplies() {
+        var s = setup();
+        if (s == null) return null;
+        List<String> l = s.replies.stream().filter(x -> !x.isBlank()).toList();
+        return l.isEmpty() ? null : l;
+    }
+
+    /** "Klientët të gjejnë te": the channels the owner gave in the setup step. */
+    private static Node channels() {
+        var s = setup();
+        if (s == null || s.channels.stream().allMatch(c -> c.value().isBlank())) return null;
+        FlowPane chips = new FlowPane(10, 8);
+        for (var c : s.channels) {
+            if (c.value().isBlank()) continue;
+            HBox chip = new HBox(8, label(c.name(), "legend-name"), label(c.value(), "channel-value"));
+            chip.setAlignment(Pos.CENTER_LEFT);
+            chip.getStyleClass().add("channel-chip");
+            chips.getChildren().add(chip);
+        }
+        HBox row = new HBox(16, label("Klientët të gjejnë te", "card-title"), chips);
+        row.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(chips, javafx.scene.layout.Priority.ALWAYS);
+        VBox card = card(0, row);
+        card.getStyleClass().add("channels-card");
+        return card;
+    }
+
     static PageSpec create(Consumer<Section> go) {
         List<Thread> threads = sample();
         VBox list = new VBox(4);
@@ -153,7 +185,10 @@ final class MessagesPage {
                 Kit.stat("Pa lexuar", String.valueOf(threads.stream().mapToInt(t -> t.unread).sum()), "Mesazhe të reja", Tone.ACCENT),
                 Kit.stat("Koha e përgjigjes", "12 min", "Mesatarja e sotme", Tone.OK),
                 Kit.stat("Nga platformat", "4", "Booking, Airbnb, Expedia, WhatsApp", Tone.INFO));
-        VBox view = new VBox(24, stats, new Columns(1100, new double[]{4.4, 5.6, 3.4}, left, chat, guest));
+        VBox view = new VBox(24, stats);
+        Node ch = channels();
+        if (ch != null) view.getChildren().add(ch);
+        view.getChildren().add(new Columns(1100, new double[]{4.4, 5.6, 3.4}, left, chat, guest));
         return PageSpec.of("Mesazhet", view)
                 .search("Kërko mysafir, dhomë…", q -> { query[0] = q; renderList[0].run(); })
                 .action("Mesazh i ri", () -> Kit.toast(view, "Zgjidh një mysafir nga Rezervimet për t'i shkruar"));
@@ -291,12 +326,14 @@ final class MessagesPage {
         send.disableProperty().bind(input.textProperty().isEmpty());
 
         FlowPane quick = new FlowPane(6, 6);
-        List<String> inLang = QUICK_IN.getOrDefault(t.lang, QUICK);
+        List<String> own = ownReplies();
+        // the owner's own replies (from the setup step) replace the examples; they are in their words, not translated
+        List<String> inLang = own != null ? own : QUICK_IN.getOrDefault(t.lang, QUICK);
         for (int qi = 0; qi < inLang.size(); qi++) {
             String q = inLang.get(qi);
             Button b = new Button(q);
             b.getStyleClass().add("quick-reply");
-            if (inLang != QUICK) {
+            if (own == null && inLang != QUICK) {
                 Tooltip tip = new Tooltip("Shqip: " + QUICK.get(qi));
                 tip.setShowDelay(javafx.util.Duration.millis(200));
                 b.setTooltip(tip);
@@ -306,7 +343,7 @@ final class MessagesPage {
         }
         HBox composer = new HBox(8, input, send);
         composer.setAlignment(Pos.CENTER_LEFT);
-        chat.getChildren().setAll(head, new Separator(), scroll, new VBox(6, label(inLang == QUICK ? "Përgjigje të gatshme" : "Përgjigje të gatshme në " + t.lang.toLowerCase(Kit.SQ) + " · kalo miun për shqipen", "muted-small"), quick), composer);
+        chat.getChildren().setAll(head, new Separator(), scroll, new VBox(6, label(own != null || inLang == QUICK ? "Përgjigje të gatshme" : "Përgjigje të gatshme në " + t.lang.toLowerCase(Kit.SQ) + " · kalo miun për shqipen", "muted-small"), quick), composer);
         Platform.runLater(input::requestFocus);
     }
 

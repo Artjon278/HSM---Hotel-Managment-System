@@ -56,6 +56,8 @@ public final class BusinessForm extends StackPane {
     /** Rooms on each floor, one entry per floor; follows {@code floors}. */
     private final java.util.List<IntegerProperty> perFloor = new java.util.ArrayList<>();
     private Runnable onPlanChange = () -> {};
+    /** What the user sets up in step 4; kept while they go back and forth. */
+    private com.hms.desktop.model.Setup setup = new com.hms.desktop.model.Setup();
 
     /** {@code onCancel} null: no way back out (the welcome screen). */
     public BusinessForm(Consumer<Business> onDone, Runnable onCancel) {
@@ -276,7 +278,11 @@ public final class BusinessForm extends StackPane {
     public void jump(int step) {
         if (name.getText().isBlank()) name.setText(kind == null ? "Hotel Drita" : kind.example().replace("p.sh. ", ""));
         if (city.getText().isBlank()) city.setText("Sarandë");
-        result().ifPresent(b -> { if (step >= 4) { showHow(b); showReady(b); } else showHow(b); });
+        result().ifPresent(b -> {
+            showHow(b);
+            if (step == 4) showSetup(b, Integer.getInteger("hms.setuptab", 0));
+            if (step >= 5) showReady(b);
+        });
     }
 
     private void showHow(Business b) {
@@ -305,16 +311,49 @@ public final class BusinessForm extends StackPane {
 
         Button back = Kit.button("Kthehu", Icon.CHEVRON_LEFT, "ghost-button");
         back.setOnAction(e -> { modules = picker.selected(); extra = new java.util.ArrayList<>(picker.services()); showDetails(kind); });
-        Button go = Kit.button("Krijo biznesin", Icon.CHECK, "primary-button");
+        Button go = Kit.button("Vazhdo", Icon.CHEVRON_RIGHT, "primary-button");
         go.setDefaultButton(true);
-        go.setOnAction(e -> { modules = picker.selected(); extra = new java.util.ArrayList<>(picker.services()); showReady(b); });
+        go.setOnAction(e -> { modules = picker.selected(); extra = new java.util.ArrayList<>(picker.services()); showSetup(b, 0); });
         HBox foot = new HBox(10, back, hgrow(), go);
         foot.setAlignment(Pos.CENTER_LEFT);
         VBox step = new VBox(14, steps(3), new VBox(4, title, sub), scroll, foot);
         swap(step, 1);
     }
 
-    // ---------- step 4: ready ----------
+    // ---------- step 4: set up (stock, contact, fixed costs) ----------
+
+    private void showSetup(Business b, int tab) {
+        Label title = label("Konfiguro " + b.name(), "form-step-title");
+        Label sub = label("Plotëso tani sa di. Çdo pjesë mund ta lësh për më vonë dhe ta bësh nga faqja e saj.", "muted");
+        sub.setWrapText(true);
+        SetupPanel panel = new SetupPanel(b, type, modules, setup);
+        panel.show(tab);
+
+        Button back = Kit.button("Kthehu", Icon.CHEVRON_LEFT, "ghost-button");
+        Button later = Kit.button("Më vonë", null, "ghost-button");
+        later.setTooltip(new Tooltip("Kalo te hapi i fundit; çfarë ke shkruar ruhet"));
+        Button go = Kit.button("", Icon.CHEVRON_RIGHT, "primary-button");
+        go.setDefaultButton(true);
+        Runnable label = () -> go.setText(panel.isLast() ? "Krijo biznesin" : "Vazhdo");
+        label.run();
+        back.setOnAction(e -> {
+            if (panel.index() > 0) { panel.show(panel.index() - 1); label.run(); }
+            else showHow(b);
+        });
+        later.setOnAction(e -> showReady(b));
+        go.setOnAction(e -> {
+            if (panel.isLast()) showReady(b);
+            else { panel.show(panel.index() + 1); label.run(); }
+        });
+        // a tab clicked at the top changes the button too
+        panel.getChildren().get(0).addEventHandler(javafx.event.ActionEvent.ACTION, e -> label.run());
+        HBox foot = new HBox(10, back, hgrow(), later, go);
+        foot.setAlignment(Pos.CENTER_LEFT);
+        VBox step = new VBox(14, steps(4), new VBox(4, title, sub), panel, foot);
+        swap(step, 1);
+    }
+
+    // ---------- step 5: ready ----------
 
     private void showReady(Business b) {
         Label mark = new Label(null, Icons.of(Icon.CHECK, 26));
@@ -322,8 +361,12 @@ public final class BusinessForm extends StackPane {
         mark.setMinSize(56, 56);
         mark.setAlignment(Pos.CENTER);
         Label title = label(b.name() + " është gati", "form-step-title");
+        String set = SetupPanel.summary(setup);
         Label sub = label(b.kindAndCity() + " · " + modules.size() + (modules.size() == 1 ? " modul i ndezur" : " module të ndezura")
-                + (extra.isEmpty() ? "" : " · " + extra.size() + (extra.size() == 1 ? " shërbim" : " shërbime")), "muted");
+                + (extra.isEmpty() ? "" : " · " + extra.size() + (extra.size() == 1 ? " shërbim" : " shërbime"))
+                + (set.isEmpty() ? "" : "\n" + set), "muted");
+        sub.setWrapText(true);
+        sub.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
         VBox words = new VBox(4, title, sub);
         words.setAlignment(Pos.CENTER);
         VBox head = new VBox(10, mark, words);
@@ -344,18 +387,27 @@ public final class BusinessForm extends StackPane {
         Label later = label("Do t'i gjesh edhe te Kreu, te karta \"Fillo këtu\".", "muted-small");
 
         Button back = Kit.button("Kthehu", Icon.CHEVRON_LEFT, "ghost-button");
-        back.setOnAction(e -> showHow(b));
+        back.setOnAction(e -> showSetup(b, 0));
         Button open = Kit.button("Hap panelin", Icon.CHEVRON_RIGHT, "primary-button");
         open.setDefaultButton(true);
         open.setOnAction(e -> {
             Workspace.get().presetModules(b, modules);
             if (type == VenueType.HOTEL) Workspace.get().presetFloorPlan(b, plan());
             Workspace.get().setServices(b, extra, true);
+            // keep only replies with words in them, then save the setup with the business
+            setup.replies.removeIf(String::isBlank);
+            Workspace.get().presetSetup(b, setup);
+            List<String[]> first = firstSteps(type, modules);
+            for (int k = 0; k < first.size(); k++) {
+                String sec = first.get(k)[2];
+                if ((sec.equals(Section.STOCK.name()) && !setup.stock.isEmpty())
+                        || (sec.equals(Section.FINANCE.name()) && !setup.costs.isEmpty())) Workspace.get().markStep(b, k);
+            }
             onDone.accept(b);
         });
         HBox foot = new HBox(10, back, hgrow(), open);
         foot.setAlignment(Pos.CENTER_LEFT);
-        VBox step = new VBox(18, steps(4), head, list, later, foot);
+        VBox step = new VBox(18, steps(5), head, list, later, foot);
         swap(step, 1);
         if (Kit.motion()) {
             mark.setScaleX(0.6);
@@ -602,7 +654,7 @@ public final class BusinessForm extends StackPane {
     private Node steps(int at) {
         HBox h = new HBox(8);
         h.setAlignment(Pos.CENTER_LEFT);
-        List<String> names = List.of("Lloji", "Detajet", "Si punon?", "Gati");
+        List<String> names = List.of("Lloji", "Detajet", "Si punon?", "Konfigurimi", "Gati");
         for (int i = 0; i < names.size(); i++) {
             Label n = label(i + 1 < at ? "✓" : String.valueOf(i + 1), "step-dot", i + 1 <= at ? "step-on" : "step-off");
             n.setMinSize(24, 24);

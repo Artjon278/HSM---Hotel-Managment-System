@@ -24,9 +24,9 @@ public final class KpiCard extends VBox {
         title.setMinWidth(0);
         title.setTooltip(new Tooltip(kpi.label()));
 
-        Label value = com.hms.desktop.ui.kit.Kit.countUp(label(kpi.value(), "kpi-value"), kpi.label());
+        Label value = com.hms.desktop.ui.kit.Kit.countUp(com.hms.desktop.ui.kit.Kit.fit(label(kpi.value(), "kpi-value")), kpi.label());
         value.setMinWidth(0);
-        value.setTextOverrun(OverrunStyle.CLIP);
+        value.setMaxWidth(Double.MAX_VALUE);
 
         Label trend = label(kpi.trend().text(), "kpi-change", kpi.trend().positive() ? "up" : "down");
         trend.setMinWidth(Label.USE_PREF_SIZE);

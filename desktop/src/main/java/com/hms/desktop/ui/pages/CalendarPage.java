@@ -9,6 +9,7 @@ import com.hms.desktop.ui.pages.HotelData.*;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.*;
@@ -50,9 +51,11 @@ final class CalendarPage {
         Runnable[] render = new Runnable[1];
 
         List<HBox> rows = new ArrayList<>();
+        StackPane summaryBox = new StackPane();
         render[0] = () -> {
+            summaryBox.getChildren().setAll(summary(h));
             range.setText(RANGE.format(start[0]) + " – " + RANGE.format(start[0].plusDays(DAYS - 1)));
-            grid.getChildren().setAll(header(start[0]));
+            grid.getChildren().setAll(header(h, start[0]));
             rows.clear();
             for (Room r : h.rooms) {
                 if (floor[0] != 0 && r.floor != floor[0]) continue;
@@ -62,13 +65,38 @@ final class CalendarPage {
                     picked[0] = s;
                     ReservationsPage.show(detail, s, go, render[0]);
                     render[0].run();
-                }, new Drag(h, rows, start[0], render[0]));
+                }, new Drag(h, rows, start[0], render[0]), (from, to) -> book(grid, h, r, from, to, made -> {
+                    picked[0] = made;
+                    render[0].run();
+                    if (made != null) ReservationsPage.show(detail, made, go, render[0]);
+                }));
                 rows.add(row);
                 grid.getChildren().add(row);
             }
             if (grid.getChildren().size() == 1) grid.getChildren().add(Kit.empty("Asnjë dhomë", "Provo një kat tjetër."));
         };
         render[0].run();
+        String calCheck = System.getProperty("hms.calcheck", "");
+        if (!calCheck.isEmpty()) {
+            javafx.animation.PauseTransition t = new javafx.animation.PauseTransition(javafx.util.Duration.millis(900));
+            t.setOnFinished(ev -> {
+                for (HBox rw : rows) {
+                    Room r = (Room) rw.getProperties().get("room");
+                    if (!freeFor(h, r.number, TODAY.plusDays(1), TODAY.plusDays(calCheck.equals("bad") ? 9 : 4))) {
+                        if (!calCheck.equals("bad")) continue;
+                    } else if (calCheck.equals("bad")) continue;
+                    if (calCheck.equals("form")) {
+                        javafx.application.Platform.runLater(() -> book(grid, h, r, TODAY.plusDays(1), TODAY.plusDays(4), m -> render[0].run()));
+                    } else {
+                        Node d = rw.getChildren().get(1);
+                        @SuppressWarnings("unchecked") var pick = (java.util.function.BiConsumer<Integer, Integer>) d.getProperties().get("pick");
+                        pick.accept(4, calCheck.equals("bad") ? 11 : 6);
+                    }
+                    break;
+                }
+            });
+            t.play();
+        }
 
         Button prev = Kit.button(null, Icon.CHEVRON_LEFT, "white-button");
         prev.getStyleClass().add("icon-button");
@@ -80,6 +108,16 @@ final class CalendarPage {
         next.setOnAction(e -> { start[0] = start[0].plusDays(7); render[0].run(); });
         Button today = Kit.button("Sot", null, "soft-button");
         today.setOnAction(e -> { start[0] = TODAY.minusDays(3); render[0].run(); });
+        DatePicker jump = datePicker(null);
+        jump.setPromptText("Shko te data…");
+        jump.getStyleClass().add("date-pick");
+        jump.setPrefWidth(150);
+        jump.setOnAction(e -> {
+            if (jump.getValue() == null) return;
+            start[0] = jump.getValue().minusDays(3);
+            render[0].run();
+        });
+        range.setMinWidth(Region.USE_PREF_SIZE);
         HBox nav = new HBox(8, prev, range, next, today);
         nav.setAlignment(Pos.CENTER_LEFT);
 
@@ -90,15 +128,22 @@ final class CalendarPage {
         HBox legend = new HBox(16, legendItem("stay-left", "Mbaruar"), legendItem("stay-in", "Brenda"), legendItem("stay-coming", "Rezervuar"));
         legend.setAlignment(Pos.CENTER_LEFT);
 
-        HBox bar = new HBox(16, nav, hgrow(), legend);
+        HBox bar = new HBox(16, nav, hgrow(), jump);
         bar.setAlignment(Pos.CENTER_LEFT);
-        HBox floorRow = new HBox(12, floors, hgrow(), label("Tërhiq rezervimin për ta lëvizur, skajin për ta zgjatur", "muted-small"));
+        HBox floorRow = new HBox(12, floors, hgrow(), legend);
         floorRow.setAlignment(Pos.CENTER_LEFT);
-        VBox calendar = card(16, bar, floorRow, grid);
-        VBox view = new VBox(24, summary(h), new Columns(1100, new double[]{9, 3.4}, calendar, detail));
+        Label hint = label("Kliko ose tërhiq mbi ditët e lira të një dhome për rezervim të ri. Tërhiq një rezervim për ta lëvizur, skajin për ta zgjatur.", "muted-small");
+        hint.setWrapText(true);
+        VBox calendar = card(16, bar, floorRow, hint, grid);
+        VBox view = new VBox(24, summaryBox, new Columns(1100, new double[]{9, 3.4}, calendar, detail));
         return PageSpec.of("Kalendari", view)
                 .search("Kërko mysafir ose dhomë…", q -> { query[0] = q; render[0].run(); })
-                .action("Rezervim i ri", () -> go.accept(Section.RESERVATIONS))
+                .action("Rezervim i ri", () -> book(grid, h, null, TODAY, TODAY.plusDays(1), made -> {
+                    picked[0] = made;
+                    if (made != null) start[0] = made.from.minusDays(3);
+                    render[0].run();
+                    if (made != null) ReservationsPage.show(detail, made, go, render[0]);
+                }))
                 .key("LEFT", prev::fire)
                 .key("RIGHT", next::fire)
                 .key("T", today::fire);
@@ -122,29 +167,78 @@ final class CalendarPage {
         return b;
     }
 
-    private static Node header(LocalDate start) {
+    private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("LLLL yyyy", Kit.SQ);
+
+    /** Months on top, then each day with how full the hotel is that night (a small bar and the share). */
+    private static Node header(HotelData h, LocalDate start) {
+        Days months = new Days();
+        months.setMinHeight(26);
+        months.setPrefHeight(26);
+        int i0 = 0;
+        for (int i = 1; i <= DAYS; i++) {
+            if (i == DAYS || start.plusDays(i).getMonthValue() != start.plusDays(i0).getMonthValue()) {
+                String m = MONTH.format(start.plusDays(i0));
+                Label l = label(m.substring(0, 1).toUpperCase(Kit.SQ) + m.substring(1), "cal-month");
+                l.setMinWidth(0);
+                l.setMaxWidth(Double.MAX_VALUE);
+                l.setMaxHeight(Double.MAX_VALUE);
+                months.add(i0, i - i0, l);
+                i0 = i;
+            }
+        }
         Days days = new Days();
+        days.setMinHeight(84);
+        days.setPrefHeight(84);
+        int total = Math.max(1, h.rooms.size());
         for (int i = 0; i < DAYS; i++) {
             LocalDate d = start.plusDays(i);
             String wd = WD.format(d);
-            VBox cell = new VBox(0, label(wd.substring(0, 1).toUpperCase(Kit.SQ) + wd.substring(1), "week-day"), label(String.valueOf(d.getDayOfMonth()), "week-num"));
+            long taken = h.occupiedOn(d);
+            int pct = (int) Math.round(100.0 * taken / total);
+            Region fill = new Region();
+            fill.getStyleClass().addAll("cal-load-fill", pct >= 90 ? "cal-load-high" : pct >= 60 ? "cal-load-mid" : "cal-load-low");
+            fill.setMaxWidth(Region.USE_PREF_SIZE);
+            Region track = new Region();
+            track.getStyleClass().add("cal-load-track");
+            StackPane load = new StackPane(track, fill);
+            load.setAlignment(Pos.CENTER_LEFT);
+            load.setMaxWidth(30);
+            load.setPrefWidth(30);
+            fill.prefWidthProperty().bind(load.widthProperty().multiply(Math.min(1, pct / 100.0)));
+            Label share = label(pct + "%", "cal-load-pct");
+            VBox cell = new VBox(1, label(wd.substring(0, 1).toUpperCase(Kit.SQ) + wd.substring(1), "week-day"),
+                    label(String.valueOf(d.getDayOfMonth()), "week-num"), load, share);
+            VBox.setMargin(load, new javafx.geometry.Insets(5, 0, 0, 0));
             cell.setAlignment(Pos.CENTER);
             cell.getStyleClass().add("cal-head");
+            Tooltip t = new Tooltip(RoomsPage.DAY.format(d) + " · " + taken + " nga " + total + " dhoma të zëna");
+            t.setShowDelay(javafx.util.Duration.millis(120));
+            Tooltip.install(cell, t);
             if (d.equals(TODAY)) cell.getStyleClass().add("cal-today-head");
             if (d.getDayOfWeek().getValue() >= 6) cell.getStyleClass().add("cal-weekend");
             days.add(i, 1, cell);
         }
         Label corner = label("Dhoma", "th");
-        corner.setMinWidth(NAME_W);
-        corner.setPrefWidth(NAME_W);
+        Label load = label("E zënë", "muted-small");
+        VBox cornerBox = new VBox(2, corner, load);
+        cornerBox.setAlignment(Pos.BOTTOM_LEFT);
+        cornerBox.setPadding(new javafx.geometry.Insets(0, 0, 8, 0));
+        cornerBox.setMinWidth(NAME_W);
+        cornerBox.setPrefWidth(NAME_W);
         HBox.setHgrow(days, Priority.ALWAYS);
-        HBox h = new HBox(corner, days);
-        h.setAlignment(Pos.BOTTOM_LEFT);
-        h.getStyleClass().add("cal-header");
-        return h;
+        HBox.setHgrow(months, Priority.ALWAYS);
+        Region pad = new Region();
+        pad.setMinWidth(NAME_W);
+        HBox top = new HBox(pad, months);
+        HBox row = new HBox(cornerBox, days);
+        row.setAlignment(Pos.BOTTOM_LEFT);
+        VBox head = new VBox(4, top, row);
+        head.getStyleClass().add("cal-header");
+        return head;
     }
 
-    private static HBox row(Room r, List<Stay> stays, LocalDate start, Stay picked, Consumer<Stay> onPick, Drag drag) {
+    private static HBox row(Room r, List<Stay> stays, LocalDate start, Stay picked, Consumer<Stay> onPick, Drag drag,
+                            java.util.function.BiConsumer<LocalDate, LocalDate> onBook) {
         Days days = new Days();
         for (int i = 0; i < DAYS; i++) {
             Region cell = new Region();
@@ -152,8 +246,54 @@ final class CalendarPage {
             LocalDate d = start.plusDays(i);
             if (d.equals(TODAY)) cell.getStyleClass().add("cal-today");
             if (d.getDayOfWeek().getValue() >= 6) cell.getStyleClass().add("cal-weekend");
+            if (d.isBefore(TODAY)) cell.getStyleClass().add("cal-past");
             days.add(i, 1, cell);
         }
+        // click a free day, or drag across free days, to book this room for those nights
+        Label band = label("", "cal-pick");
+        band.setMouseTransparent(true);
+        band.setVisible(false);
+        band.setMinWidth(0);
+        band.setMaxWidth(Double.MAX_VALUE);
+        band.setMaxHeight(Double.MAX_VALUE);
+        band.setTextOverrun(javafx.scene.control.OverrunStyle.CLIP);
+        int[] sel = {-1, -1};
+        java.util.function.ToIntFunction<javafx.scene.input.MouseEvent> dayAt = e -> {
+            double x = days.sceneToLocal(e.getSceneX(), e.getSceneY()).getX();
+            return (int) Math.max(0, Math.min(DAYS - 1, Math.floor(x / days.dayWidth())));
+        };
+        Runnable paint = () -> {
+            int a = Math.min(sel[0], sel[1]), b = Math.max(sel[0], sel[1]);
+            LocalDate from = start.plusDays(a), to = start.plusDays(b + 1);
+            boolean clash = from.isBefore(TODAY) || stays.stream().anyMatch(x -> x.from.isBefore(to) && x.to.isAfter(from));
+            double[] span = (double[]) band.getProperties().get("span");
+            span[0] = a + 0.5;
+            span[1] = Math.min(DAYS, b + 1.5) - span[0];
+            int n = b - a + 1;
+            band.setText(clash ? (from.isBefore(TODAY) ? "Data ka kaluar" : "E zënë") : n + (n == 1 ? " natë" : " netë"));
+            band.getStyleClass().setAll("label", "cal-pick", clash ? "cal-pick-bad" : "cal-pick-ok");
+            band.setVisible(true);
+            days.requestLayout();
+        };
+        // check flag hms.calcheck: shows the band as if the user dragged over these days
+        days.getProperties().put("pick", (java.util.function.BiConsumer<Integer, Integer>) (a, b) -> { sel[0] = a; sel[1] = b; paint.run(); });
+        days.setOnMousePressed(e -> {
+            if (insideBar(e) || e.getButton() != javafx.scene.input.MouseButton.PRIMARY) return;
+            sel[0] = sel[1] = dayAt.applyAsInt(e);
+            paint.run();
+        });
+        days.setOnMouseDragged(e -> {
+            if (sel[0] < 0) return;
+            sel[1] = dayAt.applyAsInt(e);
+            paint.run();
+        });
+        days.setOnMouseReleased(e -> {
+            if (sel[0] < 0) return;
+            int a = Math.min(sel[0], sel[1]), b = Math.max(sel[0], sel[1]);
+            sel[0] = sel[1] = -1;
+            band.setVisible(false);
+            onBook.accept(start.plusDays(a), start.plusDays(b + 1));
+        });
         LocalDate end = start.plusDays(DAYS);
         for (Stay s : stays) {
             if (!s.to.isAfter(start) || !s.from.isBefore(end)) continue;
@@ -177,11 +317,19 @@ final class CalendarPage {
                 default -> "Rezervuar";
             }, "stay-word");
             word.setMinWidth(0);
-            word.setTextOverrun(javafx.scene.control.OverrunStyle.CLIP);
+            word.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
             VBox lines = new VBox(1, nameL, word);
             lines.setAlignment(Pos.CENTER_LEFT);
             lines.setMinWidth(0);
-            bar.setGraphic(lines);
+            Label avatar = label(initials(s.guest).replace(".", ""), "stay-avatar");
+            avatar.setMinSize(26, 26);
+            avatar.setMaxSize(26, 26);
+            avatar.setAlignment(Pos.CENTER);
+            HBox inner = new HBox(8, avatar, lines);
+            inner.setAlignment(Pos.CENTER_LEFT);
+            inner.setMinWidth(0);
+            bar.getProperties().put("avatar", avatar);
+            bar.setGraphic(inner);
             bar.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
             bar.setAlignment(Pos.CENTER_LEFT);
             bar.getProperties().put("name", nameL);
@@ -198,6 +346,7 @@ final class CalendarPage {
             days.add(a, b - a, bar);
             drag.attach(bar, s, days, onPick);
         }
+        days.add(0, 0, band); // last, so the band shows over the bookings it would clash with
         Label name = label(r.number, "cal-room");
         Region dot = new Region();
         dot.getStyleClass().addAll("legend-door", "door-" + r.state.name().toLowerCase());
@@ -208,8 +357,141 @@ final class CalendarPage {
         HBox.setHgrow(days, Priority.ALWAYS);
         HBox row = new HBox(nameBox, days);
         row.getStyleClass().add("cal-row");
+        days.getStyleClass().add("cal-days");
         row.getProperties().put("room", r);
         return row;
+    }
+
+    private static boolean insideBar(javafx.scene.input.MouseEvent e) {
+        for (Node n = e.getPickResult().getIntersectedNode(); n != null; n = n.getParent())
+            if (n.getStyleClass().contains("stay-bar")) return true;
+        return false;
+    }
+
+    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("d.M.yyyy");
+
+    static DatePicker datePicker(LocalDate value) {
+        DatePicker p = new DatePicker(value);
+        p.setConverter(new javafx.util.StringConverter<>() {
+            @Override public String toString(LocalDate d) { return d == null ? "" : DMY.format(d); }
+            @Override public LocalDate fromString(String t) {
+                try { return t == null || t.isBlank() ? null : LocalDate.parse(t.trim(), DMY); }
+                catch (java.time.format.DateTimeParseException ex) { return null; }
+            }
+        });
+        p.setPromptText("d.M.vvvv");
+        return p;
+    }
+
+    private static boolean freeFor(HotelData h, String room, LocalDate from, LocalDate to) {
+        return h.stays.stream().noneMatch(x -> x.room.equals(room) && x.state != StayState.CANCELLED
+                && x.from.isBefore(to) && x.to.isAfter(from));
+    }
+
+    /**
+     * The booking form opened from the calendar: the room and the dates come from where the user
+     * clicked or dragged, and can still be changed here. Nights and price update as they change.
+     */
+    private static void book(Node owner, HotelData h, Room clicked, LocalDate from0, LocalDate to0, Consumer<Stay> done) {
+        if (from0.isBefore(TODAY)) {
+            Kit.toast(owner, "Nuk bëhet rezervim për një datë që ka kaluar");
+            return;
+        }
+        if (clicked != null && !freeFor(h, clicked.number, from0, to0)) {
+            Kit.toast(owner, "Dhoma " + clicked.number + " është e zënë në këto data. Zgjidh ditë të lira.");
+            return;
+        }
+        javafx.scene.control.TextField name = new javafx.scene.control.TextField();
+        name.setPromptText("Emri dhe mbiemri");
+        javafx.scene.control.ComboBox<Room> room = new javafx.scene.control.ComboBox<>();
+        room.getItems().setAll(h.rooms);
+        room.setConverter(new javafx.util.StringConverter<>() {
+            @Override public String toString(Room r) { return r == null ? "" : r.number + " · " + r.kind; }
+            @Override public Room fromString(String t) { return null; }
+        });
+        room.setValue(clicked != null ? clicked : h.rooms.stream()
+                .filter(x -> freeFor(h, x.number, from0, to0)).findFirst().orElse(h.rooms.get(0)));
+        DatePicker from = datePicker(from0), to = datePicker(to0);
+        javafx.scene.control.Spinner<Integer> people = new javafx.scene.control.Spinner<>(1, 12, Math.min(2, room.getValue().beds));
+        javafx.scene.control.ComboBox<String> channel = new javafx.scene.control.ComboBox<>();
+        channel.getItems().addAll("Direkt", "Telefon", "Booking.com", "Airbnb", "Expedia");
+        channel.getSelectionModel().selectFirst();
+        javafx.scene.control.ComboBox<String> state = new javafx.scene.control.ComboBox<>();
+        state.getItems().addAll("Rezervuar", "Pa konfirmuar");
+        state.getSelectionModel().selectFirst();
+        Label sum = label("", "book-sum");
+        Label warn = label("", "book-warn");
+        warn.setWrapText(true);
+        Runnable update = () -> {
+            Room r = room.getValue();
+            LocalDate a = from.getValue(), b = to.getValue();
+            if (r == null || a == null || b == null || !b.isAfter(a)) {
+                sum.setText("—");
+                warn.setText("Data e largimit duhet të jetë pas mbërritjes.");
+                return;
+            }
+            long n = java.time.temporal.ChronoUnit.DAYS.between(a, b);
+            sum.setText(n + (n == 1 ? " natë" : " netë") + "  ·  " + Kit.lek(r.price * n));
+            warn.setText(a.isBefore(TODAY) ? "Mbërritja ka kaluar."
+                    : freeFor(h, r.number, a, b) ? "" : "Dhoma " + r.number + " është e zënë në këto data.");
+        };
+        room.valueProperty().addListener((o, x, y) -> update.run());
+        from.valueProperty().addListener((o, x, y) -> {
+            if (y != null && to.getValue() != null && !to.getValue().isAfter(y)) to.setValue(y.plusDays(1));
+            update.run();
+        });
+        to.valueProperty().addListener((o, x, y) -> update.run());
+        update.run();
+
+        javafx.scene.layout.GridPane g = new javafx.scene.layout.GridPane();
+        g.setHgap(14);
+        g.setVgap(14);
+        g.add(Kit.field("Mysafiri", name), 0, 0, 2, 1);
+        g.add(Kit.field("Dhoma", room), 0, 1);
+        g.add(Kit.field("Persona", people), 1, 1);
+        g.add(Kit.field("Mbërrin", from), 0, 2);
+        g.add(Kit.field("Largohet", to), 1, 2);
+        g.add(Kit.field("Kanali", channel), 0, 3);
+        g.add(Kit.field("Gjendja", state), 1, 3);
+        HBox total = new HBox(10, label("Gjithsej", "muted-small"), hgrow(), sum);
+        total.setAlignment(Pos.CENTER_LEFT);
+        total.getStyleClass().add("book-total");
+        g.add(new VBox(8, total, warn), 0, 4, 2, 1);
+        javafx.application.Platform.runLater(name::requestFocus);
+
+        // check flag hms.popup=date|combo|spin: opens that control's popup once the form is up
+        String pop = System.getProperty("hms.popup", "");
+        if (!pop.isEmpty()) {
+            javafx.animation.PauseTransition t = new javafx.animation.PauseTransition(javafx.util.Duration.millis(900));
+            t.setOnFinished(ev -> { if (pop.equals("date")) from.show(); else if (pop.equals("combo")) channel.show(); else room.show(); });
+            t.play();
+        }
+        String head = "Rezervim i ri · Dhoma " + room.getValue().number;
+        if (!Kit.ask(owner, "Rezervim i ri", head, g, "Ruaj rezervimin")) return;
+        Room r = room.getValue();
+        LocalDate a = from.getValue(), b = to.getValue();
+        if (name.getText().isBlank() || r == null || a == null || b == null || !b.isAfter(a)) {
+            Kit.toast(owner, "Plotëso emrin dhe datat");
+            return;
+        }
+        if (a.isBefore(TODAY) || !freeFor(h, r.number, a, b)) {
+            Kit.toast(owner, "Dhoma " + r.number + " nuk është e lirë në këto data. Rezervimi nuk u ruajt.");
+            return;
+        }
+        long n = java.time.temporal.ChronoUnit.DAYS.between(a, b);
+        Stay s = new Stay("R-" + (5000 + h.stays.size()), name.getText().trim(), "Shqipëri", r.number, a, b,
+                people.getValue(), channel.getValue(), r.price * n,
+                state.getValue().equals("Rezervuar") ? StayState.CONFIRMED : StayState.PENDING, "", "");
+        h.stays.add(0, s);
+        RoomState before = r.state;
+        // same rule as the booking form on Rezervimet: arriving tonight makes the door "E rezervuar"
+        if (a.equals(TODAY) && r.state == RoomState.FREE) r.state = RoomState.RESERVED;
+        done.accept(s);
+        Kit.toast(owner, "Rezervimi për " + s.guest + " u ruajt · Dhoma " + r.number + ", " + DMY.format(a) + " – " + DMY.format(b), () -> {
+            h.stays.remove(s);
+            r.state = before;
+            done.accept(null);
+        });
     }
 
     /** Lays children over day columns: each child has a start (in days) and a length. */
@@ -239,7 +521,7 @@ final class CalendarPage {
             for (int i = 0; i < getChildren().size(); i++) {
                 Node n = getChildren().get(i);
                 double[] s = spans.get(i);
-                boolean bar = n.getStyleClass().contains("stay-bar");
+                boolean bar = n.getStyleClass().contains("stay-bar") || n.getStyleClass().contains("cal-pick");
                 double pad = bar ? 6 : 0;
                 n.resizeRelocate(s[0] * w + (bar ? 2 : 0), pad, s[1] * w - (bar ? 4 : 0), h - pad * 2);
                 // a short stay shows initials ("E.H."); the full name is in the tooltip
@@ -248,6 +530,8 @@ final class CalendarPage {
                     boolean narrow = s[1] * w - 4 < 74;
                     if (l.getProperties().get("name") instanceof Label nl) nl.setText(narrow ? initials(full) : full);
                     if (l.getProperties().get("word") instanceof Label wl) { wl.setVisible(!narrow); wl.setManaged(!narrow); }
+                    // the round initials only where the full name still has room beside them
+                    if (l.getProperties().get("avatar") instanceof Label av) { boolean room = s[1] * w - 4 >= 120; av.setVisible(room); av.setManaged(room); }
                 }
             }
         }

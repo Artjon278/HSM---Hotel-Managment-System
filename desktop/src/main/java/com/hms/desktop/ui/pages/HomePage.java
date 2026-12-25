@@ -114,7 +114,12 @@ final class HomePage extends VBox {
             dot.getStyleClass().addAll("start-dot", ok ? "start-dot-done" : "start-dot-todo");
             dot.setMinSize(28, 28);
             dot.setAlignment(Pos.CENTER);
-            VBox text = new VBox(2, label(f[0], ok ? "start-title-done" : "start-title"), label(ok ? "U bë" : "Hap " + f[1], "muted-small"));
+            Label stepTitle = label(f[0], ok ? "start-title-done" : "start-title");
+            stepTitle.setWrapText(true); // long steps go to a second line instead of ending in "…"
+            stepTitle.setMinHeight(Region.USE_PREF_SIZE);
+            VBox text = new VBox(2, stepTitle, label(ok ? "U bë" : "Hap " + f[1], "muted-small"));
+            HBox.setHgrow(text, Priority.ALWAYS);
+            text.setMinWidth(0);
             HBox row = new HBox(10, dot, text, hgrow(), com.hms.desktop.ui.Icons.of(com.hms.desktop.model.Icon.CHEVRON_RIGHT, 14));
             row.setAlignment(Pos.CENTER_LEFT);
             row.getStyleClass().add("start-row");

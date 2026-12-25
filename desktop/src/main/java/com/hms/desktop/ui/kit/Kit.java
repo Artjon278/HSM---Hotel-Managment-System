@@ -163,13 +163,43 @@ public final class Kit {
         return Double.parseDouble(m.group(1).replace(".", "") + (m.group(3) == null ? "" : "." + m.group(3)));
     }
 
+    /**
+     * A big number that never gets cut: when its card is too narrow the text shrinks (down to 60%)
+     * instead of ending in "…". Figures must always be read whole.
+     */
+    public static Label fit(Label l) {
+        double[] base = {-1};
+        Runnable f = () -> {
+            double w = l.getWidth() - l.snappedLeftInset() - l.snappedRightInset();
+            if (w <= 0 || l.getText() == null) return;
+            if (base[0] < 0) base[0] = l.getFont().getSize();
+            javafx.scene.text.Text t = new javafx.scene.text.Text(l.getText());
+            t.setFont(javafx.scene.text.Font.font(l.getFont().getFamily(), base[0]));
+            double need = t.getLayoutBounds().getWidth() + 2;
+            double size = need <= w ? base[0] : Math.max(base[0] * 0.6, Math.floor(base[0] * w / need));
+            if (Math.abs(size - l.getFont().getSize()) > 0.4) l.setStyle("-fx-font-size: " + size + "px;");
+        };
+        l.widthProperty().addListener((o, x, y) -> f.run());
+        l.textProperty().addListener((o, x, y) -> f.run());
+        l.setTextOverrun(javafx.scene.control.OverrunStyle.CLIP);
+        return l;
+    }
+
     public static VBox stat(String label, String value, String note, Tone tone) {
         Region dot = new Region();
         dot.getStyleClass().addAll("stat-dot", "status-" + tone.name().toLowerCase());
         HBox top = new HBox(8, dot, label(label, "stat-label"));
         top.setAlignment(Pos.CENTER_LEFT);
-        VBox v = new VBox(6, top, countUp(label(value, "stat-value"), label));
-        if (note != null) v.getChildren().add(label(note, "muted-small"));
+        Label big = fit(label(value, "stat-value"));
+        big.setMinWidth(0);
+        big.setMaxWidth(Double.MAX_VALUE);
+        VBox v = new VBox(6, top, countUp(big, label));
+        if (note != null) {
+            Label n = label(note, "muted-small");
+            n.setWrapText(true);
+            n.setMinHeight(Region.USE_PREF_SIZE);
+            v.getChildren().add(n);
+        }
         v.getStyleClass().addAll("card", "stat");
         v.setMinWidth(0);
         return v;
@@ -406,7 +436,7 @@ public final class Kit {
         a.setMinWidth(0);
         Label b = label(sub, "muted-small");
         b.setMinWidth(0);
-        return new VBox(1, a, b);
+        return new VBox(3, a, b);
     }
 
     /** Avatar with a name and a second line. */

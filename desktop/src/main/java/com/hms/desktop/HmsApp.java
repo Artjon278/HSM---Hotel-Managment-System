@@ -16,6 +16,8 @@ public class HmsApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        // date pickers and other built-in controls speak Albanian: "dhjetor", week from Monday
+        java.util.Locale.setDefault(java.util.Locale.Category.FORMAT, com.hms.desktop.ui.kit.Kit.SQ);
         // Aileron (CC0): the app's typeface, Regular, SemiBold and Bold
         for (String w : new String[]{"Regular", "Light", "SemiBold", "Bold"}) {
             Font.loadFont(HmsApp.class.getResourceAsStream("fonts/Aileron-" + w + ".otf"), 14);
